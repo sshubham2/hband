@@ -107,18 +107,18 @@ button.danger:hover, .remove form button:hover, .block form button:hover, form[a
 .quiet, .site-header button { padding: 0 var(--space-3); border: 0; background-color: transparent; color: var(--text); }
 .quiet:hover, .site-header button:hover { background-color: var(--surface-2); }
 
-/* Disclosures: a summary and the replies toggle are quiet text actions. The replies toggle keeps a chevron; Reply, Remove and Block read as words, not as a tree. The toggle never sets display; the hidden guard owns it. */
+/* Disclosures: a summary and the replies toggle are quiet text actions. The replies toggle keeps a chevron; Reply, Remove, Block and Delete read as words, not as a tree. The toggle never sets display; the hidden guard owns it. */
 summary { display: flex; align-items: center; width: fit-content; max-width: 100%; min-height: var(--disclosure-h); color: var(--text-muted); font-size: var(--text-sm); font-weight: 600; line-height: var(--leading-tight); list-style: none; cursor: pointer; }
 summary::-webkit-details-marker { display: none; }
 .toggle { min-height: var(--disclosure-h); margin: var(--space-1) 0; padding: 0; border: 0; background-color: transparent; color: var(--text-muted); }
 summary::before, .toggle::before, .back::before { content: ''; display: inline-block; flex: none; width: .45em; height: .45em; margin-right: var(--space-2); vertical-align: middle; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
-.reply > summary::before, .remove > summary::before, .block > summary::before { content: none; }
+.reply > summary::before, .remove > summary::before, .block > summary::before, .delete > summary::before { content: none; }
 details[open] > summary::before, .toggle[aria-expanded='true']::before { transform: rotate(45deg); }
 .back::before { transform: rotate(135deg); }
 summary:hover, .toggle:hover { color: var(--text); text-decoration-line: underline; text-underline-offset: .2em; background-color: transparent; }
 .reply[open] > summary, .reply[open] > summary:hover { color: var(--accent); }
-.remove > summary, .block > summary, .remove > summary:hover, .block > summary:hover { color: var(--danger); }
-.remove > form, .block > form { width: fit-content; max-width: 100%; margin: var(--space-1) 0 var(--space-3); padding: var(--space-3); background-color: var(--danger-soft); border: 1px solid; border-color: var(--danger); border-radius: var(--radius-sm); }
+.remove > summary, .block > summary, .delete > summary, .remove > summary:hover, .block > summary:hover, .delete > summary:hover { color: var(--danger); }
+.remove > form, .block > form, .delete > form { width: fit-content; max-width: 100%; margin: var(--space-1) 0 var(--space-3); padding: var(--space-3); background-color: var(--danger-soft); border: 1px solid; border-color: var(--danger); border-radius: var(--radius-sm); }
 
 /* Data. A table is quiet: no fill, hairline rules, a muted header row. */
 table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 0; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }

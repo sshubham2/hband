@@ -1,0 +1,180 @@
+{
+ "schema": "slice-record@1",
+ "slice": "SL-021",
+ "title": "Give 'Delete this report permanently' the same two-step guard as Remove and Block: a red 'Delete' summary that opens to the red confirm button",
+ "status": "active",
+ "branch": "slice/SL-021",
+ "opened_at": "2026-11-30T22:46:45.569Z",
+ "merge_commit": null,
+ "how_to_read": "Each attempt is one line and a `details` filename in this same directory. Open a detail file ONLY when this index points you at one -- the summaries are here so you do not have to. `caused_by` is what sent the stage back; `changed` is what the attempt then touched, counted by kind. Several attempts in a row that were caused by the same stage and changed no `src` is a loop, not progress.",
+ "open": [
+  {
+   "stage": "build-check",
+   "issue": "Delete is a <details> two-step whose summary reads 'Delete' (same pattern as Remove and Block): missing"
+  },
+  {
+   "stage": "build-check",
+   "issue": "The 'Delete' summary is red (the danger text colour), as Remove's and Block's are: missing"
+  },
+  {
+   "stage": "build-slice",
+   "issue": "Q-049 was decided by a model while the author was away (#128). It reverses if the author wants one-click deletes, for example for bulk cleanup, and the author's own acceptance is left to validation."
+  },
+  {
+   "stage": "build-slice",
+   "issue": "The `screens` entry reaches the admin report through /auth/github/login?next=…, which I took from the sign-in link in layout.html and did not drive in a browser. The engine's photograph step should confirm that path lands on the admin report after 'Continue as the owner'."
+  },
+  {
+   "stage": "code-review",
+   "issue": "not read (measured): internal/server/admin_reports_test.go (not seen: lines 26-149, 265-543 of 543) -- partly-opened: a Read returned only part of it; seen only as 5 Grep lines; seen only through a shell command: $s, git --no-pager, git log (measured by the engine from the review's own tool record)"
+  },
+  {
+   "stage": "code-review",
+   "issue": "not read (measured): internal/server/look_test.go (not seen: lines 1-119, 140-519, 670-777 of 777) -- partly-opened: a Read returned only part of it; seen only as 31 Grep lines; seen only through a shell command: $s, git --no-pager, git log (measured by the engine from the review's own tool record)"
+  },
+  {
+   "stage": "code-review",
+   "issue": "not read (measured): internal/server/testdata/look/probe.js (not seen: lines 200-303 of 303) -- partly-opened: a Read returned only part of it; seen only as 4 Grep lines; seen only through a shell command: git --no-pager, git log (measured by the engine from the review's own tool record)"
+  },
+  {
+   "stage": "validate-slice",
+   "issue": "not reached: the running application -- a minor-lane batch is judged by its tests, not by using it"
+  }
+ ],
+ "stages": [
+  {
+   "stage": "repro",
+   "title": "Repro",
+   "order": 1,
+   "state": "passed",
+   "attempts": []
+  },
+  {
+   "stage": "build-check",
+   "title": "Build check",
+   "order": 2,
+   "state": "passed",
+   "attempts": []
+  },
+  {
+   "stage": "risk-spike",
+   "title": "Risk spike",
+   "order": 3,
+   "state": "passed",
+   "attempts": []
+  },
+  {
+   "stage": "design-slice",
+   "title": "Design",
+   "order": 4,
+   "state": "passed",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "passed",
+     "at": "2026-11-30T22:59:40.880Z",
+     "head": "b8db265231b430c9b58122752f8a39ddd6fd11db",
+     "summary": "Composed by the engine from the slice manager's verdict on SC-058 (review 1194): it judged the change clear from the candidate and the code, size XS, so there was nothing for a tournament to choose between.",
+     "caused_by": null,
+     "changed": {},
+     "details": "design-slice-1.json"
+    }
+   ]
+  },
+  {
+   "stage": "critique",
+   "title": "Critique",
+   "order": 5,
+   "state": "passed",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "passed",
+     "at": "2026-11-30T22:59:41.686Z",
+     "head": "b8db265231b430c9b58122752f8a39ddd6fd11db",
+     "summary": "",
+     "caused_by": null,
+     "changed": {},
+     "details": "critique-1.json"
+    }
+   ]
+  },
+  {
+   "stage": "critique-review",
+   "title": "Critique review",
+   "order": 6,
+   "state": "passed",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "passed",
+     "at": "2026-11-30T22:59:42.491Z",
+     "head": "b8db265231b430c9b58122752f8a39ddd6fd11db",
+     "summary": "",
+     "caused_by": null,
+     "changed": {},
+     "details": "critique-review-1.json"
+    }
+   ]
+  },
+  {
+   "stage": "build-slice",
+   "title": "Build",
+   "order": 7,
+   "state": "passed",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "passed",
+     "at": "2026-11-30T22:59:43.480Z",
+     "head": "c6ed0b0aff8066277979722ae7bd32c5ad7f38d4",
+     "summary": "'Delete this report permanently' on /admin/reports/{slug} now sits inside `<details class=\"delete\"><summary>Delete</summary>…</details>`, closed by default, with the same form and action as before.",
+     "caused_by": null,
+     "changed": {
+      "src": 4,
+      "tests": 1,
+      "listed": 5,
+      "measured_by_git": 9
+     },
+     "details": "build-slice-1.json"
+    }
+   ]
+  },
+  {
+   "stage": "code-review",
+   "title": "Code review",
+   "order": 8,
+   "state": "passed",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "passed",
+     "at": "2026-11-30T23:04:15.419Z",
+     "head": "c6ed0b0aff8066277979722ae7bd32c5ad7f38d4",
+     "summary": "The build matches SC-058 and Q-049.",
+     "caused_by": null,
+     "changed": {},
+     "details": "code-review-1.json"
+    }
+   ]
+  },
+  {
+   "stage": "validate-slice",
+   "title": "Validate",
+   "order": 9,
+   "state": "passed",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "passed",
+     "at": "2026-11-30T23:13:19.766Z",
+     "head": "755be838443d2039099d0ecefb3ead99fc63b4c7",
+     "summary": "Validated by the engine on the minor lane: the full suite, the fitness rules and the bug catalog all passed in the slice's own tree.",
+     "caused_by": null,
+     "changed": {},
+     "details": "validate-slice-1.json"
+    }
+   ]
+  }
+ ]
+}

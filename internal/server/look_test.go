@@ -129,7 +129,7 @@ const refuseUpload = `(() => { const f = document.querySelector('form[action="/a
 // a role nothing measured.
 var roleSeen = []string{"danger confirm in .remove", "danger confirm in .block", "danger delete", "accent sign in",
 	"accent post comment", "accent post reply", "accent send feedback", "accent send reply", "accent upload",
-	"danger summary of .remove", "danger summary of .block",
+	"danger summary of .remove", "danger summary of .block", "danger summary of .delete",
 	"accent page-head action", "neutral page-head action", "current admin nav item"}
 
 type probeResult struct {
@@ -594,8 +594,9 @@ func TestEveryScreenIsDesigned(t *testing.T) {
 			problems = append(problems, "role never measured on any screen: "+role)
 		}
 	}
-	// An avatar in the header, in a byline and in a Blocked users heading (2rem, not
-	// 24 px) was each looked at, or the pixel check judged nothing of that kind.
+	// An avatar in the header, in a comment byline, in the author byline under the
+	// title and in a Blocked users heading was each looked at, or the pixel check
+	// judged nothing of that kind.
 	for _, kind := range []string{"header", "byline", "meta", "heading"} {
 		if avatarSeen[kind] == 0 {
 			problems = append(problems, "avatar never measured in the "+kind+" of any screen")

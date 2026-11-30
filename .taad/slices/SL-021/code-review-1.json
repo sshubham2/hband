@@ -1,0 +1,141 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-021",
+ "stage": "code-review",
+ "attempt": 1,
+ "at": "2026-11-30T23:04:15.419Z",
+ "head": "c6ed0b0aff8066277979722ae7bd32c5ad7f38d4",
+ "run_id": 12587,
+ "summary": "The build matches SC-058 and Q-049. On /admin/reports/{slug} the delete form now sits inside `<details class=\"delete\"><summary>Delete</summary>…</details>` (admin_report.html:73-76). The form, its action and the button wording are unchanged, the details is closed by default and the page has no script. adminDelete and reports.Delete are untouched. site.css adds `.delete` to three rules: the chevron-hiding rule (115), the danger summary colour and its hover (120), and the danger-soft confirm panel (121). The danger summary colour beats `summary:hover` on specificity. The build declared the third rule, the chevron one. probe.js:171 adds the 'danger summary of .delete' role, and look_test.go:132 lists it in roleSeen.\n\nTestDeleteIsBehindATwoStepConfirm drives the real shape. It uploads as the owner, GETs the admin page, and pins one closed control and no /delete form outside a details. It then POSTs the unchanged route and checks the 303 to /admin and that the row and the file are gone. Against the old template its control regexp finds 0 matches, so it fails there.\n\nWhat I ran (CHROME_BIN Chrome, TAAD3_HOME set to a scratch folder): TestDeleteIsBehindATwoStepConfirm, TestOwnerReportLifecycle, TestEveryScreenIsDesigned (20 states, roles 'danger delete:16' and 'danger summary of .delete:16'), TestLookProbeSeesTheStylesheetBeforeTheDesign and TestStylesheetTokens/Corpus all pass. The whole internal/server package passes, as do tests/acceptance e001_1 and e001_3. go vet is clean, gofmt on the HEAD blob is clean, and Fitness op=check holds all 45 rules.\n\nNothing is half-wired, duplicated or configured at only one end. The slice is not looping: one build, caused by nothing.\n\nTwo notes, neither a defect in what was written:\n1. The look test cannot see that a closed details hides its confirm. probe.js:73 `visible()` counts the content of a closed `<details>` as drawn. The proof is in the counts: the confirm count equals the summary count for every disclosure (176/176, 104/104, 16/16), and 'danger delete' went from 12 to 16 when it moved into a details. So half of the builder's \"16 measured with details open\" are closed-pass measurements of a hidden button. The closed state is pinned only by the markup test.\n2. The new test's comment calls Delete \"the one irreversible action on the report's admin page\". Remove for everyone, on the same page, has no undo either.\n\nSecond reader, for inputs: I reviewed for inputs and found nothing to file. The change wraps the existing delete form in `<details class=\"delete\">` with a `<summary>Delete</summary>`. It adds `.delete` to the three existing disclosure rules in site.css, one probe.js role and one roleSeen entry, and adds TestDeleteIsBehindATwoStepConfirm. I read all five changed files and ran the tests.\n\n**Where input reaches the change:**\n- **The slug in the action.** It goes through html/template, the same as before the change. The action still ends in the literal `/delete`, so `form[action$='/delete'] button` still matches.\n- **The `delete` class.** No other template uses it. Reports render inside the sandboxed iframe, so a report cannot pick up `.delete > summary` or `.delete > form`.\n- **Other forms on the page.** No other form's action ends in /delete, so the danger button rule does not reach them.\n- **Pressing Enter in the Replace form's fields.** That submits the upload form, not the delete form, which has no inputs. The delete form sits outside every other form.\n- **Hover.** `.delete > summary:hover` (0,2,1) outranks `summary:hover` (0,1,1), so the summary stays red on hover.\n- **The server route.** It is unchanged by design (Q-049), so a direct POST still deletes in one request. That is the decided behaviour, not a gap.\n\n**The new test against odd inputs:**\n- Its \"outside any details\" check strips `(?s)<details\\b.*?</details>` non-greedily. This page has no nested details, and a nested one would make the test fail, not pass falsely.\n- Its ` open` and `<input` checks run only on the delete details' own text, and a slug cannot contain a space.\n\n**What I ran,** with TAAD3_HOME set to a scratch folder and CHROME_BIN pointing at Chrome, all passing:\n- TestDeleteIsBehindATwoStepConfirm\n- TestOwnerReportLifecycle\n- TestEveryScreenIsDesigned: 20 states × 2 widths × 2 schemes, 'danger delete' 16 and 'danger summary of .delete' 16, lowest contrast 5.01:1. The fit check runs at 360 px with every details open, so the opened delete panel fits at phone width.\n- TestLookProbeSeesTheStylesheetBeforeTheDesign\n- TestStylesheetTokens\n- TestStylesheetCorpus",
+ "payload": {
+  "status": "complete",
+  "verdict": "clean",
+  "summary": "The build matches SC-058 and Q-049. On /admin/reports/{slug} the delete form now sits inside `<details class=\"delete\"><summary>Delete</summary>…</details>` (admin_report.html:73-76). The form, its action and the button wording are unchanged, the details is closed by default and the page has no script. adminDelete and reports.Delete are untouched. site.css adds `.delete` to three rules: the chevron-hiding rule (115), the danger summary colour and its hover (120), and the danger-soft confirm panel (121). The danger summary colour beats `summary:hover` on specificity. The build declared the third rule, the chevron one. probe.js:171 adds the 'danger summary of .delete' role, and look_test.go:132 lists it in roleSeen.\n\nTestDeleteIsBehindATwoStepConfirm drives the real shape. It uploads as the owner, GETs the admin page, and pins one closed control and no /delete form outside a details. It then POSTs the unchanged route and checks the 303 to /admin and that the row and the file are gone. Against the old template its control regexp finds 0 matches, so it fails there.\n\nWhat I ran (CHROME_BIN Chrome, TAAD3_HOME set to a scratch folder): TestDeleteIsBehindATwoStepConfirm, TestOwnerReportLifecycle, TestEveryScreenIsDesigned (20 states, roles 'danger delete:16' and 'danger summary of .delete:16'), TestLookProbeSeesTheStylesheetBeforeTheDesign and TestStylesheetTokens/Corpus all pass. The whole internal/server package passes, as do tests/acceptance e001_1 and e001_3. go vet is clean, gofmt on the HEAD blob is clean, and Fitness op=check holds all 45 rules.\n\nNothing is half-wired, duplicated or configured at only one end. The slice is not looping: one build, caused by nothing.\n\nTwo notes, neither a defect in what was written:\n1. The look test cannot see that a closed details hides its confirm. probe.js:73 `visible()` counts the content of a closed `<details>` as drawn. The proof is in the counts: the confirm count equals the summary count for every disclosure (176/176, 104/104, 16/16), and 'danger delete' went from 12 to 16 when it moved into a details. So half of the builder's \"16 measured with details open\" are closed-pass measurements of a hidden button. The closed state is pinned only by the markup test.\n2. The new test's comment calls Delete \"the one irreversible action on the report's admin page\". Remove for everyone, on the same page, has no undo either.\n\nSecond reader, for inputs: I reviewed for inputs and found nothing to file. The change wraps the existing delete form in `<details class=\"delete\">` with a `<summary>Delete</summary>`. It adds `.delete` to the three existing disclosure rules in site.css, one probe.js role and one roleSeen entry, and adds TestDeleteIsBehindATwoStepConfirm. I read all five changed files and ran the tests.\n\n**Where input reaches the change:**\n- **The slug in the action.** It goes through html/template, the same as before the change. The action still ends in the literal `/delete`, so `form[action$='/delete'] button` still matches.\n- **The `delete` class.** No other template uses it. Reports render inside the sandboxed iframe, so a report cannot pick up `.delete > summary` or `.delete > form`.\n- **Other forms on the page.** No other form's action ends in /delete, so the danger button rule does not reach them.\n- **Pressing Enter in the Replace form's fields.** That submits the upload form, not the delete form, which has no inputs. The delete form sits outside every other form.\n- **Hover.** `.delete > summary:hover` (0,2,1) outranks `summary:hover` (0,1,1), so the summary stays red on hover.\n- **The server route.** It is unchanged by design (Q-049), so a direct POST still deletes in one request. That is the decided behaviour, not a gap.\n\n**The new test against odd inputs:**\n- Its \"outside any details\" check strips `(?s)<details\\b.*?</details>` non-greedily. This page has no nested details, and a nested one would make the test fail, not pass falsely.\n- Its ` open` and `<input` checks run only on the delete details' own text, and a slug cannot contain a space.\n\n**What I ran,** with TAAD3_HOME set to a scratch folder and CHROME_BIN pointing at Chrome, all passing:\n- TestDeleteIsBehindATwoStepConfirm\n- TestOwnerReportLifecycle\n- TestEveryScreenIsDesigned: 20 states × 2 widths × 2 schemes, 'danger delete' 16 and 'danger summary of .delete' 16, lowest contrast 5.01:1. The fit check runs at 360 px with every details open, so the opened delete panel fits at phone width.\n- TestLookProbeSeesTheStylesheetBeforeTheDesign\n- TestStylesheetTokens\n- TestStylesheetCorpus",
+  "findings": [
+   {
+    "id": "m1",
+    "severity": "minor",
+    "dimension": "test-coverage",
+    "nature": "extra",
+    "claim": "The look probe treats the content of a closed <details> as drawn, so no browser check shows that the Delete confirm is hidden until 'Delete' is pressed. That hiding is the guard this slice adds. visible() is `getClientRects().length > 0 && visibility === 'visible'`. In this Chrome, a closed details hides its content with content-visibility rather than display:none, and that test does not see the difference. My run of TestEveryScreenIsDesigned shows it: 'danger confirm in .remove:176' equals 'danger summary of .remove:176', '.block' is 104/104, and 'danger delete:16' equals 'danger summary of .delete:16'. Before the slice, build-check measured 'danger delete:12': x counted closed plus open, 8, and the draft page, which had no details, counted closed only, 4. If the closed pass skipped hidden content, the count after the slice would be 8, not 16. So the 'closed' record measures the hidden button as if it were shown. The builder's O-001 wording, '16 times with every details open', is half closed-pass. The closed state rests only on TestDeleteIsBehindATwoStepConfirm's check for a missing `open` attribute. This is the real-browser closed/open check that lesson #978 asks for, and nothing has done it yet. The flaw in visible() predates this slice. The design did not require a closed-state browser check.",
+    "file": "internal/server/testdata/look/probe.js",
+    "line": 73,
+    "evidence": "probe.js:73 visible(). Role counts from `go test -count=1 -v -run TestEveryScreenIsDesigned ./internal/server` on c6ed0b0: danger delete:16 = danger summary of .delete:16; danger confirm in .remove:176 = danger summary of .remove:176. Build-check's pre-slice measurement: danger delete:12. look_test.go:534 records 'closed' before 545 opens the details.",
+    "quote": {
+     "path": "internal/server/testdata/look/probe.js",
+     "line": 73,
+     "text": "    const visible = (el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility === \"visible\";"
+    },
+    "fix": "Make visible() also false for anything inside a closed details other than its summary, e.g. `&& !(el.closest('details:not([open])') && !el.closest('details:not([open]) > summary'))`, or use `el.checkVisibility()`. Then assert in TestEveryScreenIsDesigned that 'danger delete' is never seen in a 'closed' pass and is seen in the 'details open' pass."
+   },
+   {
+    "id": "t1",
+    "severity": "minor",
+    "dimension": "contract-gaps",
+    "nature": "text",
+    "claim": "The comment on the new test calls Delete \"the one irreversible action on the report's admin page\". Remove for everyone, on the same page (admin_report.html:48-54, POST /admin/comments/{n}/remove), is irreversible too. No route or code clears removed_at; only a block can be lifted. What the slice fixed is that Delete was the only irreversible action without a second press.",
+    "file": "internal/server/admin_reports_test.go",
+    "line": 206,
+    "evidence": "admin.go routes: /admin/comments/{n}/remove has no inverse, while /admin/users/{u}/block has /unblock (admin.go:51,57,58). Grep finds no `removed_at = NULL` anywhere under internal/.",
+    "quote": {
+     "path": "internal/server/admin_reports_test.go",
+     "line": 206,
+     "text": "// Q-049 (SC-058): the one irreversible action on the report's admin page asks for a"
+    },
+    "fix": "Reword to: \"Q-049 (SC-058): Delete, the one irreversible action on the report's admin page that lacked a second press, now asks for one, as Remove and Block do.\""
+   }
+  ],
+  "obligations": [
+   {
+    "key": "O-001",
+    "discharged": "yes",
+    "evidence": "admin_report.html:73-76 wraps the unchanged delete form and button in a closed `<details class=\"delete\"><summary>Delete</summary>`. site.css:115/120/121 add .delete to the chevron, danger-summary (with hover) and danger-soft panel rules. probe.js:171 adds the 'danger summary of .delete' role and look_test.go:132 lists it in roleSeen. admin_reports_test.go:210-261 is TestDeleteIsBehindATwoStepConfirm, run green by me. Against the old bare form its control regexp finds 0 matches, so it fails there. TestOwnerReportLifecycle:191-201 is unchanged and passes. My TestEveryScreenIsDesigned run measured danger delete:16 and danger summary of .delete:16. Correction to the claim: half of those 16 come from the closed pass, because probe.js visible() counts closed-details content (finding m1). The open-pass measurement the obligation asks for does exist (8 of the 16)."
+   }
+  ],
+  "cases": [
+   {
+    "key": "C-001",
+    "exercised": "yes",
+    "evidence": "internal/server/admin_reports_test.go:210-261 uploads a real report as testOwnerID and GETs /admin/reports/my-report through the server harness. It pins exactly one closed `<details class=\"delete\"><summary>Delete</summary><form action=\".../my-report/delete\"><button>Delete this report permanently</button>` and no '/delete' outside any details. It checks the control has one form, no `open` and no input, and is not the remove or block class, and that the page has no `<script`. It then POSTs /delete and checks the 303 to /admin and that the row and file are gone. TestEveryScreenIsDesigned (look_test.go:468-469 states 'owner admin report' and 'of a draft') opens every details in headless Chrome and measures the 'danger delete' fill and the 'danger summary of .delete' text against the tokens. Both pass in my run."
+   }
+  ],
+  "matches_design": true,
+  "drift": [],
+  "unreviewed": [],
+  "second_round": {
+   "run_id": 12588,
+   "filed": 0,
+   "reader": "inputs"
+  },
+  "reading_pass": {
+   "state": "none",
+   "why": [],
+   "lens": null,
+   "cut_off": false,
+   "cut_runs": {
+    "line": false,
+    "inputs": false,
+    "any": false
+   },
+   "run_id": null,
+   "session": null,
+   "resumed": null,
+   "asked": [],
+   "asked_hunks": 0,
+   "named": [],
+   "before": {
+    "read_whole": 2,
+    "changed": 5,
+    "listed": 3
+   },
+   "filed": 0,
+   "read_after": 0,
+   "still_unread": []
+  },
+  "unread_measured": {
+   "measured": true,
+   "why": "",
+   "changed": 5,
+   "read_whole": 2,
+   "deleted": [],
+   "runs": [
+    12587,
+    12588
+   ],
+   "range": {
+    "base": "b8db265231b430c9b58122752f8a39ddd6fd11db",
+    "head": "c6ed0b0aff8066277979722ae7bd32c5ad7f38d4",
+    "source": "commits",
+    "hunk_base": "b8db265231b430c9b58122752f8a39ddd6fd11db",
+    "hunk_base_from": "the merge base with the integration branch"
+   },
+   "items": [
+    {
+     "path": "internal/server/admin_reports_test.go",
+     "state": "partly-opened",
+     "section": "lines 26-149, 265-543 of 543",
+     "reason": "a Read returned only part of it; seen only as 5 Grep lines; seen only through a shell command: $s, git --no-pager, git log",
+     "size_lines": 543,
+     "hunks": []
+    },
+    {
+     "path": "internal/server/look_test.go",
+     "state": "partly-opened",
+     "section": "lines 1-119, 140-519, 670-777 of 777",
+     "reason": "a Read returned only part of it; seen only as 31 Grep lines; seen only through a shell command: $s, git --no-pager, git log",
+     "size_lines": 777,
+     "hunks": []
+    },
+    {
+     "path": "internal/server/testdata/look/probe.js",
+     "state": "partly-opened",
+     "section": "lines 200-303 of 303",
+     "reason": "a Read returned only part of it; seen only as 4 Grep lines; seen only through a shell command: git --no-pager, git log",
+     "size_lines": 303,
+     "hunks": []
+    }
+   ],
+   "notes": []
+  }
+ }
+}

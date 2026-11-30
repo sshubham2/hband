@@ -168,6 +168,7 @@
         ["accent upload", "form[action=\"/admin/reports\"] button", "accent", "onAccent", "fill"],
         ["danger summary of .remove", ".remove > summary", "", "danger", "text"],
         ["danger summary of .block", ".block > summary", "", "danger", "text"],
+        ["danger summary of .delete", ".delete > summary", "", "danger", "text"],
       ];
       for (const [name, sel, bgKey, fgKey, kind] of roles) {
         for (const el of document.querySelectorAll(sel)) {
