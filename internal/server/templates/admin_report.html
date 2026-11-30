@@ -70,7 +70,10 @@
 {{template "uploadform" .Form}}
 
 <h2>Delete</h2>
+<details class="delete">
+<summary>Delete</summary>
 <form method="post" action="/admin/reports/{{.Report.Slug}}/delete"><button type="submit">Delete this report permanently</button></form>
+</details>
 </main>
 </div>
 {{template "page-end" .}}

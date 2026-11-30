@@ -1,0 +1,43 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-021",
+ "stage": "design-slice",
+ "attempt": 1,
+ "at": "2026-11-30T22:59:40.880Z",
+ "head": "b8db265231b430c9b58122752f8a39ddd6fd11db",
+ "run_id": null,
+ "summary": "",
+ "payload": {
+  "status": "complete",
+  "selection_rationale": "Composed by the engine from the slice manager's verdict on SC-058 (review 1194): it judged the change clear from the candidate and the code, size XS, so there was nothing for a tournament to choose between.",
+  "whats_new": [],
+  "whats_reused": [],
+  "components": [],
+  "key_decisions": [
+   {
+    "decision": "SC-058: Give 'Delete this report permanently' the same two-step guard as Remove and Block: a red 'Delete' summary that opens to the red confirm button",
+    "reversibility": "cheap",
+    "rationale": "Q-049 settled the check: yes, Delete gets the two-step guard. So this row is now a small template and stylesheet change TAAD can build, not a check for a person. The defect is still in the tree. internal/server/templates/admin_report.html:73 is a bare `<form action=/admin/reports/{slug}/delete>` with one button and no guard, while Remove (lines 48-54) and Block (55-60) are `<details>` two-steps. reports.Delete (internal/reports/reports.go:437) removes the row and the file. The migrations cascade the delete to votes, comments, feedback, feedback replies and opens (0003_votes.sql:14, 0004_comments.sql:36, 0005_feedback.sql:36,46, 0006_opens.sql:21). Nothing in the history since SL-019 touched the form. The look test (look_test.go:545,580) already opens every details before it probes. So its 'danger delete' role (probe.js:162, roleSeen at look_test.go:130) is still measured once the button sits inside a details, and no acceptance test under tests/ names the delete form."
+   }
+  ],
+  "proposals": [],
+  "coherence_check": "One direct change, built as the candidate describes it -- with anything bundled into it, which its description lists. A part that no longer holds (already fixed, or misread) is left alone, and the build says so.",
+  "cases": [
+   {
+    "behaviour": "SC-058: On GET /admin/reports/<slug> as the owner, no form that posts to /admin/reports/<slug>/delete sits outside a <details>. The delete form is the only form inside a <details> (its own class, not 'remove' or 'block') whose <summary> reads 'Delete', and its submit button reads 'Delete this report permanently'. The page gains no script. POST /admin/reports/<slug>/delete still answers 303 to /admin and removes the row and the file (admin_reports_test.go:191-201 unchanged). In the look test, with every details open, the confirm button still computes the danger fill and on-danger text (role 'danger delete'). A new role for the delete summary computes the danger text colour and is listed in roleSeen. site.css adds the new class to the existing `.remove > summary, .block > summary` and `.remove > form, .block > form` rules, so the stylesheet lint and contrast pins still pass.",
+    "shape": "what SC-058 asks for",
+    "why": "the slice manager named the behaviour a test must pin",
+    "material": true
+   }
+  ],
+  "direct_change": {
+   "key": "SC-058",
+   "title": "Give 'Delete this report permanently' the same two-step guard as Remove and Block: a red 'Delete' summary that opens to the red confirm button",
+   "description": "It is the only irreversible action with no misclick guard (#978), but adding a step is new behaviour, which the brief excludes. This slice gives it the danger look only.\n\nPut outside SL-019 by its design (#239): only a person can check this, so it is not a criterion any build of that slice could meet.\n\nANSWERED AS Q-049 by model:question-chat, which put this back on the backlog: Yes. 'Delete this report permanently' gets the same two-step guard as Remove and Block. It becomes a <details> whose red summary reads 'Delete' and opens to a red submit button, 'Delete this report permanently', which posts to the existing /admin/reports/{slug}/delete. No JavaScript, and no change to adminDelete or reports.Delete. Decided by TAAD while the author was away: reports.Delete removes the report's row and its file with no way to get them back, and the schema deletes its votes, comments, feedback, feedback replies and view counts with it (0003:14, 0004:36, 0005:36,46, 0006:21). The page already has the pattern. This would change if the author wants one-click deletes, for example for bulk cleanup.\n\nThe question was: Should 'Delete this report permanently' (at the bottom of each report's admin page) ask for a second click before it deletes, the way Remove and Block already do? Today one click deletes the report, and with it every vote, comment, private feedback message, your replies to them and its view counts. There is no undo. If yes: Delete would become a red 'Delete' summary that opens to a red confirm button, with no JavaScript, as Remove does now. That is a small template change. If no: it stays as one click.\n\nDo this within what the answer says -- its conditions are part of the work.",
+   "worth": "The author is the one hurt. One stray click on the last button of every report's admin page (just below the Replace upload form) deletes that report for good, with every reader comment, vote, private feedback message, the author's replies and the view counts, and there is no undo. Nothing in the ledger shows this has happened. Ordinary use reaches it: it is a button the screen offers, and every other destructive control on the same page already asks for a second click.",
+   "why": "Q-049 settled the check: yes, Delete gets the two-step guard. So this row is now a small template and stylesheet change TAAD can build, not a check for a person. The defect is still in the tree. internal/server/templates/admin_report.html:73 is a bare `<form action=/admin/reports/{slug}/delete>` with one button and no guard, while Remove (lines 48-54) and Block (55-60) are `<details>` two-steps. reports.Delete (internal/reports/reports.go:437) removes the row and the file. The migrations cascade the delete to votes, comments, feedback, feedback replies and opens (0003_votes.sql:14, 0004_comments.sql:36, 0005_feedback.sql:36,46, 0006_opens.sql:21). Nothing in the history since SL-019 touched the form. The look test (look_test.go:545,580) already opens every details before it probes. So its 'danger delete' role (probe.js:162, roleSeen at look_test.go:130) is still measured once the button sits inside a details, and no acceptance test under tests/ names the delete form.",
+   "size": "XS",
+   "test": "On GET /admin/reports/<slug> as the owner, no form that posts to /admin/reports/<slug>/delete sits outside a <details>. The delete form is the only form inside a <details> (its own class, not 'remove' or 'block') whose <summary> reads 'Delete', and its submit button reads 'Delete this report permanently'. The page gains no script. POST /admin/reports/<slug>/delete still answers 303 to /admin and removes the row and the file (admin_reports_test.go:191-201 unchanged). In the look test, with every details open, the confirm button still computes the danger fill and on-danger text (role 'danger delete'). A new role for the delete summary computes the danger text colour and is listed in roleSeen. site.css adds the new class to the existing `.remove > summary, .block > summary` and `.remove > form, .block > form` rules, so the stylesheet lint and contrast pins still pass."
+  }
+ }
+}

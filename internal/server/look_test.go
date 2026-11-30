@@ -129,7 +129,7 @@ const refuseUpload = `(() => { const f = document.querySelector('form[action="/a
 // a role nothing measured.
 var roleSeen = []string{"danger confirm in .remove", "danger confirm in .block", "danger delete", "accent sign in",
 	"accent post comment", "accent post reply", "accent send feedback", "accent send reply", "accent upload",
-	"danger summary of .remove", "danger summary of .block",
+	"danger summary of .remove", "danger summary of .block", "danger summary of .delete",
 	"accent page-head action", "neutral page-head action", "current admin nav item"}
 
 type probeResult struct {

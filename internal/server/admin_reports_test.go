@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"strconv"
 	"strings"
@@ -199,6 +200,63 @@ func TestOwnerReportLifecycle(t *testing.T) {
 	}
 	if res := h.serve("GET", "/admin/reports/my-report/raw", h.withSID(sid)); res.Status != 404 {
 		t.Fatalf("preview of a deleted report: %d", res.Status)
+	}
+}
+
+// Q-049 (SC-058): the one irreversible action on the report's admin page asks for a
+// second press, as Remove and Block do. Delete is a closed <details> of its own class
+// whose summary reads Delete and which holds the one form that posts to the delete
+// route; the page draws no script; and the route itself is unchanged.
+func TestDeleteIsBehindATwoStepConfirm(t *testing.T) {
+	h := newHarness(t, false)
+	sid := h.mint(testOwnerID, "the-owner")
+	if res := h.upload(sid, "my-report", "My report", "published", reportHTML(600, "v1")); res.Status != 303 {
+		t.Fatalf("upload: %d %s", res.Status, res.Body)
+	}
+	id, _, _, _ := h.reportRow("my-report")
+	page := h.serve("GET", "/admin/reports/my-report", h.withSID(sid))
+	if page.Status != 200 || !hasMarker(page.Body) {
+		t.Fatalf("GET /admin/reports/my-report: %d", page.Status)
+	}
+
+	control := regexp.MustCompile(`<details class="delete">\s*<summary>Delete</summary>\s*<form method="post" action="/admin/reports/my-report/delete">\s*` +
+		`<button type="submit">Delete this report permanently</button>\s*</form>\s*</details>`)
+	if n := len(control.FindAllString(page.Body, -1)); n != 1 {
+		t.Fatalf("the page has %d closed two-step Delete controls, want exactly 1:\n%s", n, page.Body)
+	}
+
+	// No form that posts to the delete route sits outside a <details>.
+	outside := regexp.MustCompile(`(?s)<details\b.*?</details>`).ReplaceAllString(page.Body, "")
+	if strings.Contains(outside, "/delete") {
+		t.Errorf("a delete form sits outside any <details>:\n%s", outside)
+	}
+	// The delete form is the only form inside the delete <details>, and that
+	// <details> is not open by default and is not the Remove or Block one.
+	d := regexp.MustCompile(`(?s)<details class="delete">.*?</details>`).FindString(page.Body)
+	if n := strings.Count(d, "<form"); n != 1 {
+		t.Errorf("the Delete control holds %d forms, want 1:\n%s", n, d)
+	}
+	if strings.Contains(d, " open") || strings.Contains(d, "<input") {
+		t.Errorf("the Delete control is open by default or carries a field:\n%s", d)
+	}
+	for _, class := range []string{"remove", "block"} {
+		if strings.Contains(d, `class="`+class+`"`) {
+			t.Errorf("the Delete control wears the %s class:\n%s", class, d)
+		}
+	}
+	if strings.Contains(strings.ToLower(page.Body), "<script") {
+		t.Error("the admin report page draws a script")
+	}
+
+	// The route is the same as before the second press was added.
+	if res := h.serve("POST", "/admin/reports/my-report/delete", h.withSID(sid)); res.Status != 303 || res.Location() != "/admin" {
+		t.Fatalf("delete: %d %q, want a 303 to /admin", res.Status, res.Location())
+	}
+	if _, _, _, ok := h.reportRow("my-report"); ok {
+		t.Error("the row survives a delete")
+	}
+	if _, err := h.reportFile(id); !os.IsNotExist(err) {
+		t.Errorf("the file survives a delete: %v", err)
 	}
 }
 
