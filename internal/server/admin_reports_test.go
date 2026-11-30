@@ -203,10 +203,11 @@ func TestOwnerReportLifecycle(t *testing.T) {
 	}
 }
 
-// Q-049 (SC-058): the one irreversible action on the report's admin page asks for a
-// second press, as Remove and Block do. Delete is a closed <details> of its own class
-// whose summary reads Delete and which holds the one form that posts to the delete
-// route; the page draws no script; and the route itself is unchanged.
+// Q-049 (SC-058): Delete, the one irreversible action on the report's admin page that
+// lacked a second press, now asks for one, as Remove and Block do. Delete is a closed
+// <details> of its own class whose summary reads Delete and which holds the one form
+// that posts to the delete route; the page draws no script; and the route itself is
+// unchanged.
 func TestDeleteIsBehindATwoStepConfirm(t *testing.T) {
 	h := newHarness(t, false)
 	sid := h.mint(testOwnerID, "the-owner")

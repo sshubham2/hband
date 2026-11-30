@@ -594,8 +594,9 @@ func TestEveryScreenIsDesigned(t *testing.T) {
 			problems = append(problems, "role never measured on any screen: "+role)
 		}
 	}
-	// An avatar in the header, in a byline and in a Blocked users heading (2rem, not
-	// 24 px) was each looked at, or the pixel check judged nothing of that kind.
+	// An avatar in the header, in a comment byline, in the author byline under the
+	// title and in a Blocked users heading was each looked at, or the pixel check
+	// judged nothing of that kind.
 	for _, kind := range []string{"header", "byline", "meta", "heading"} {
 		if avatarSeen[kind] == 0 {
 			problems = append(problems, "avatar never measured in the "+kind+" of any screen")
