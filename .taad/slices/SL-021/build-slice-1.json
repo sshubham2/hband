@@ -1,0 +1,113 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-021",
+ "stage": "build-slice",
+ "attempt": 1,
+ "at": "2026-11-30T22:59:43.480Z",
+ "head": "c6ed0b0aff8066277979722ae7bd32c5ad7f38d4",
+ "run_id": 12586,
+ "summary": "'Delete this report permanently' on /admin/reports/{slug} now sits inside `<details class=\"delete\"><summary>Delete</summary>…</details>`, closed by default, with the same form and action as before. site.css gains `.delete` in the three rules that give Remove and Block their red summary, hidden chevron and danger-soft confirm panel; the confirm button was already red through `form[action$='/delete'] button`. A new server test (written first and seen to fail) pins the markup, and the look probe gains a 'danger summary of .delete' role listed in roleSeen. Full `go test -count=1 ./...` passes. The shipped launcher served the control on both seeded reports as the owner.",
+ "payload": {
+  "status": "complete",
+  "summary": "'Delete this report permanently' on /admin/reports/{slug} now sits inside `<details class=\"delete\"><summary>Delete</summary>…</details>`, closed by default, with the same form and action as before. site.css gains `.delete` in the three rules that give Remove and Block their red summary, hidden chevron and danger-soft confirm panel; the confirm button was already red through `form[action$='/delete'] button`. A new server test (written first and seen to fail) pins the markup, and the look probe gains a 'danger summary of .delete' role listed in roleSeen. Full `go test -count=1 ./...` passes. The shipped launcher served the control on both seeded reports as the owner.",
+  "files": [
+   {
+    "path": "internal/server/templates/admin_report.html",
+    "change": "modified",
+    "why": "wrap the existing delete form in <details class=\"delete\"> with a <summary>Delete</summary>; the h2, the form, its action and the button wording are unchanged"
+   },
+   {
+    "path": "internal/server/static/site.css",
+    "change": "modified",
+    "why": "add .delete to the three existing disclosure rules (chevron hidden, danger summary colour and hover, danger-soft confirm panel) and name Delete in the section comment"
+   },
+   {
+    "path": "internal/server/testdata/look/probe.js",
+    "change": "modified",
+    "why": "add the role 'danger summary of .delete' (.delete > summary computes the danger text colour)"
+   },
+   {
+    "path": "internal/server/look_test.go",
+    "change": "modified",
+    "why": "list 'danger summary of .delete' in roleSeen so a run that never measured it fails"
+   },
+   {
+    "path": "internal/server/admin_reports_test.go",
+    "change": "modified",
+    "why": "add TestDeleteIsBehindATwoStepConfirm (SC-058) and the regexp import it needs"
+   }
+  ],
+  "obligations": [
+   {
+    "key": "O-001",
+    "done": true,
+    "how": "TestDeleteIsBehindATwoStepConfirm (internal/server/admin_reports_test.go) uploads a report and GETs its admin page as the owner. It checks that exactly one closed `<details class=\"delete\">` with summary 'Delete' holds the one form posting to /admin/reports/my-report/delete, with the button 'Delete this report permanently'. It checks no /delete form sits outside any <details>, the control has no 'open' attribute or input and is not the remove or block class, and the page has no <script>. It then POSTs the delete route and checks the 303 to /admin and that the row and file are gone. It failed before the template change (0 controls) and passes after. In the look test, with every details open, 'danger delete' is still measured (now 16 times) and the new 'danger summary of .delete' role is seen 16 times. With `.delete > summary` taken out of the colour rule, TestEveryScreenIsDesigned fails with text rgb(106,100,91) against want rgb(180,35,24).",
+    "mutation": {
+     "file": "internal/server/templates/admin_report.html",
+     "find": "<details class=\"delete\">",
+     "replace": "<details class=\"remove\">",
+     "test_command": "go test -count=1 -run TestDeleteIsBehindATwoStepConfirm ./internal/server"
+    }
+   }
+  ],
+  "cases": [
+   {
+    "key": "C-001",
+    "test_name": "github.com/sshubham2/hband/internal/server.TestDeleteIsBehindATwoStepConfirm",
+    "test_command": "go test -count=1 -run TestDeleteIsBehindATwoStepConfirm ./internal/server"
+   }
+  ],
+  "screens": [
+   {
+    "name": "Admin report, Delete two-step (opened)",
+    "open": "/auth/github/login?next=%2Fadmin%2Freports%2Fe004-look",
+    "steps": [
+     "Continue as the owner",
+     "Delete"
+    ]
+   }
+  ],
+  "app": {
+   "command": "go run ./internal/testutil/seeded -port {port}",
+   "url": "http://127.0.0.1:{port}/"
+  },
+  "tests": [
+   {
+    "command": "go test -count=1 -run TestDeleteIsBehindATwoStepConfirm ./internal/server",
+    "outcome": "failed",
+    "note": "Before the template change: 'the page has 0 closed two-step Delete controls, want exactly 1'."
+   },
+   {
+    "command": "go test -count=1 -v -run 'TestDeleteIsBehindATwoStepConfirm|TestOwnerReportLifecycle|TestEveryScreenIsDesigned|TestLookProbe' ./internal/server",
+    "outcome": "passed",
+    "note": "After the change. The look test measured 20 states x 2 widths x 2 schemes in headless Chrome from CHROME_BIN. 'danger delete' seen 16 times, 'danger summary of .delete' 16, 'danger summary of .remove' 176, 'danger summary of .block' 104. TestOwnerReportLifecycle (the unchanged delete POST at admin_reports_test.go:191-201) passed."
+   },
+   {
+    "command": "site.css with `.delete > summary` and its :hover removed from the colour rule, then go test -count=1 -run TestEveryScreenIsDesigned ./internal/server",
+    "outcome": "failed",
+    "note": "Mutation check, expected red. The new role reported the Delete summary as muted text instead of danger, in light and dark, at desktop and phone width. site.css was restored and `git diff --stat` shows only the intended 4-line change."
+   },
+   {
+    "command": "go vet ./internal/server; git show HEAD:internal/server/admin_reports_test.go | gofmt -l",
+    "outcome": "passed",
+    "note": "vet printed nothing. gofmt on the LF blob was clean (the working tree is CRLF, so gofmt -l on files lists them all). The edited files keep the CRLF endings they had (checked: no bare LF)."
+   },
+   {
+    "command": "go test -count=1 ./... (GOFLAGS=-p=4, TAAD3_HOME set to a scratch folder)",
+    "outcome": "passed",
+    "note": "Exit 0. Every package ok, including internal/server (58s), internal/votes and all 18 tests/acceptance packages."
+   },
+   {
+    "command": "go build -o <scratch>\\seeded.exe ./internal/testutil/seeded; seeded.exe -port 18765; sign in over HTTP via /auth/github/login and the stand-in's 'Continue as the owner' link; GET /admin and /admin/reports/<slug> for e004-draft and e004-look",
+    "outcome": "passed",
+    "note": "Real launcher and real ./cmd/hband. Both reports' admin pages answer 200 with no <script> and end in <h2>Delete</h2><details class=\"delete\"><summary>Delete</summary><form method=\"post\" action=\"/admin/reports/<slug>/delete\"><button type=\"submit\">Delete this report permanently</button></form></details>. The launcher process tree was killed afterwards and no seeded or hband process was left. This was HTTP only; the browser-measured open and closed states come from TestEveryScreenIsDesigned, which uses loopback http and the plain session cookie, not the production https/__Host- cookie (#1001)."
+   }
+  ],
+  "deviations": [],
+  "not_built": [],
+  "follow_ups": [
+   "Q-049 was decided by a model while the author was away (#128). It reverses if the author wants one-click deletes, for example for bulk cleanup, and the author's own acceptance is left to validation.",
+   "The `screens` entry reaches the admin report through /auth/github/login?next=…, which I took from the sign-in link in layout.html and did not drive in a browser. The engine's photograph step should confirm that path lands on the admin report after 'Continue as the owner'."
+  ]
+ }
+}
