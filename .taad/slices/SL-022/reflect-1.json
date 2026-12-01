@@ -1,0 +1,192 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-022",
+ "stage": "reflect",
+ "attempt": 1,
+ "at": "2026-12-01T03:57:35.833Z",
+ "head": "04cadad0a405b3869596f07fdadf495b3b2cc9b4",
+ "run_id": 12637,
+ "summary": "SL-022 replaced SL-019's warm-paper look with a new cool-slate, cobalt, one-sans look. site.css was rewritten whole under the unchanged lintStylesheet. Three templates gained wrapper divs (report.html, admin_report.html, admin.html) and Delete moved up byte-identical. The look rig grew: overlap, computed overflow and position checks, per-kind page tops, 503/owner-branch/long-title states, a frame-canvas helper with mutation tests, and a wrap-trigger lint with a corpus. No behaviour or acceptance test file changed. The rework was one fix batch from code review (Back-link colour, case-blind fitness patterns) and one validate halt that turned out to be an engine measurement artifact.",
+ "payload": {
+  "status": "complete",
+  "summary": "SL-022 replaced SL-019's warm-paper look with a new cool-slate, cobalt, one-sans look. site.css was rewritten whole under the unchanged lintStylesheet. Three templates gained wrapper divs (report.html, admin_report.html, admin.html) and Delete moved up byte-identical. The look rig grew: overlap, computed overflow and position checks, per-kind page tops, 503/owner-branch/long-title states, a frame-canvas helper with mutation tests, and a wrap-trigger lint with a corpus. No behaviour or acceptance test file changed. The rework was one fix batch from code review (Back-link colour, case-blind fitness patterns) and one validate halt that turned out to be an engine measurement artifact.",
+  "estimate_error": "Opened as medium, high risk, sized by a person. Medium was too small for the work. Build 1 changed 18 files, including a new wrap-trigger lint with corpus and census, probe.js additions and a frame-canvas helper. Build 2 changed 9 more. Code review ran 4 times and validate twice. High risk was right in tier but wrong in where it landed. The product risk (131 markup pins, order pins) was overestimated: a pure reorder failed 0 of 513 tests, wrappers broke nothing, and no behaviour or acceptance file changed. The rig and design-record risk was underestimated: the colour-token rename (design estimated about 20% shared rules, measured 61%), the frame-canvas oracle blind in dark, and the engine's empty-region heuristic on a sparse screen.",
+  "learned": [
+   {
+    "kind": "estimate",
+    "lesson": "Do not plan to keep colour-token names through a look redraw. E-014 line 2's 50% shared-rule bar failed with names kept. Decide the names at design time, before the frontend designer writes .taad/look.json, or run line 2 on the draft stylesheet first. A rename in the build leaves look.json naming tokens that no longer exist.",
+    "evidence": "Design estimated about 20% shared atoms. run-e014-line.ps1 -Line 2 measured 695 of 1132 (61%) with names kept and 459 of 1132 (40.5%) after renaming 22 tokens (bg->paper, surface->panel, text->ink, accent->action, danger->critical and the rest). pairRows, decorativeTokens and look_test tokens() had to follow. The build left .taad/look.json naming the old set open."
+   },
+   {
+    "kind": "process",
+    "lesson": "The E-014 finish-line bodies exist only in the ledger. Nothing is committed under tests/acceptance (Q-039 is still open). The way to run them is .taad/slices/SL-022/checks/run-e014-line.ps1 -Line N: it SELECTs the body read-only, checks its sha256, writes it into a scratch copy of the worktree, and exits 0 only on '--- PASS: <Name> ' with the trailing space. All seven bodies are Go. A later slice that cites E-014 must reuse this script. Otherwise its case checks name packages that do not exist (e014_3, e014_4) or match no test (TestE014Line2) and pass vacuously.",
+    "evidence": "Critique M3 found no e014 package or TestE014Line2 anywhere in the tree. After the fix, lines 1-7 passed at validate; run on a failing line 2 (61%) the script exited 1."
+   },
+   {
+    "kind": "codebase",
+    "lesson": "The engine's phone picture is 390x844 non-mobile, with a 15 px scrollbar. Tall pages lay out at 375 px wide with 390 vw units. Pages that carry the report frame are 32 px taller at 390 than at 375, so 'heights do not grow' is false. The 3900 px per-kind bound has a 100 px cushion, which covered it. Keep at least 32 px of cushion for frame pages. A <details> opens in a picture only through a declared step, and a step whose text does not match falls back to `includes` and can click the wrong control.",
+    "evidence": "Validate O-015 measured reader report 3481->3513 and owner report 2962->2994, worst growth of any kind's first top 32 px, every non-exempt first top at most 2019 px at 390 (Delete 713). The spike measured doc.cw 375 at 390 and the screenlook.py WIDTHS constant. The code-review note on the Block step records the `includes` fallback."
+   },
+   {
+    "kind": "risk",
+    "lesson": "Any dark palette whose --bg is within 8 of Chrome's #121212 on every channel blinds the frame-canvas oracle. Light has the same limit against #ffffff. Two guards now exist: TestReportFrameKeepsItsOwnCanvas fails when the palette blinds it, or when the frame's rect.left is under 24; TestFrameOracleSeesADroppedCanvas strips the Canvas declaration and requires failures under light and under dark. A later palette slice inherits both. Keep one channel more than 8 away.",
+    "evidence": "Spike: with Canvas deleted, dark passed 3/3 (#171513 vs #121212, diff 5/3/1). Shipped dark paper #0f1724 is 18 from #121212 on blue. Light fails 3/3 on deletion. O-004, O-005 and O-021 discharged."
+   },
+   {
+    "kind": "process",
+    "lesson": "Plan sparse screens by their content, not by a wide `body > main` locator. The engine's frontend designer marks a region 'shows nothing' when under 10% of its own 16 px cells hold content. A plan that gives main a third of the screen on a screen that is 87% blank can never pass, however faithfully it is built. The Not allowed page, the empty states and the branch page (56-64% blank) are the screens at risk. Expect a validate halt otherwise.",
+    "evidence": "validate-slice #1 halted on 'Not allowed page' large-light: main measured 32.1% of the first screen (plan 33%) and content touched 136 of 2,376 cells (5.7%); at wide, 36.1% against 38% planned and 8.1% content. screenspace.py:55-57 and 257-259 (EMPTY_REGION=10%), frontend.py:1919. Validate #2 passed it as a measurement artifact after viewing both pictures."
+   },
+   {
+    "kind": "process",
+    "lesson": "The review budget again went to spelling and shape holes in rules the slice added itself, as lessons #957 and #1018 predicted. Every 'class closed' obligation that adds new lint code (lintWrapTriggers plus corpus plus census) produces a new surface for the next reviewer to attack. Where a rule is needed, copy the flags of the sibling rule: fitness.yaml:621 already carried (?i) and the new patterns did not. Parse lengths as numbers, not text. Prefer a browser measurement to a new lint for geometry.",
+    "evidence": "5 of 14 findings were spelling or shape holes, all minor: M-add-1 (spellings), m1 (RE2 lookahead), IN-m1 (zeroBasisRE and min-inline-size read as text, waived to SC-069), IN-m2 (no (?i) on three patterns), t1 (bounded_by wording, kept as N-425). The prescribed fix for M-add-1 itself omitted (?i), so build 1 followed it and code review still found the hole."
+   },
+   {
+    "kind": "design",
+    "lesson": "The markup policy worked: keep every pinned class, id, text and order, add wrapper divs, never rename. Zero behaviour or acceptance files changed. The only order pins are feedback_test (votes < feedback < comments; tally < feedback < Preview) and remove_test (feedback < moderation < Preview). A wrapper must never land between a summary and its form or between h1 and p.meta. A later redraw can reuse this policy without a markup spike.",
+    "evidence": "Spike 1: pure reorder 0 failures of 513 tests, control failed at feedback_test.go:924. Validate: no behaviour-test or acceptance file changed; the 316-test suite passed with 0 failures."
+   },
+   {
+    "kind": "codebase",
+    "lesson": "A contextual rule such as `.meta a` has specificity (0,1,1) and silently beats a component class. No probe.js role covered a.back, so only the code reviewer's Chrome repro found it. When site.css has descendant-link rules, add the affected link kinds to the role bindings in probe.js and roleSeen.",
+    "evidence": "branch.html puts a.back inside p.meta. `.meta a { color: var(--ink-muted) }` beat .back, so the Back link drew rgb(75, 85, 103) in light instead of the --anchor cobalt rgb(39, 71, 201). Fixed in site.css:128-129 as `.meta a:not(.back)`; TestBranchBackLinkIsTheLinkColour (branch_back_link_test.go) is the planted test."
+   },
+   {
+    "kind": "process",
+    "lesson": "A critic's layout-geometry finding should arrive with a run, not an argument. M1 said the frame would be squeezed to 7-60 px at 375-430 px. Chrome's 300 px iframe minimum means the stage already stacks there. The useful part was the undecided stack point on wide viewports, now measured at 360, 375, 800, 960 and 1280. The recipe was named in the finding and not run.",
+    "evidence": "Build deviation: M1's premise did not reproduce. TestWrapMeasurementSeesASqueezedFrame shows the pre-fix stylesheet failing at 960. M1 was filed major with a prescribed percentage min-inline-size."
+   },
+   {
+    "kind": "codebase",
+    "lesson": "The look rig now holds: overlap by elementFromPoint (iframe and dt/dd included, closed-details summaries included, the [hidden] skip dropped), computed overflow-x and position against bare.html, per-kind page tops under 3900 px at 375 and 1280, and 27 states including the 503 pages, owner branch and four long-title states (60-character title, 80-character slug). New screens belong in the TestEveryScreenIsDesigned state list. Any new box beside the frame must not be in .rail or overlap it.",
+    "evidence": "TestEveryScreenIsDesigned measured 27 states x 2 widths x 2 schemes, 7,868 texts (lowest 5.55:1) and 1,656 controls. TestLookProbeSeesWhatTheDesignForbids plants four faults and all fire."
+   }
+  ],
+  "candidates": [
+   {
+    "title": "Add a non-author commenter to the engine staging seed and a stepped 'Block' screen on the owner admin report",
+    "urgency": "soon",
+    "why": "The Block tray on the owner admin report at phone is the one danger tray the engine's screen check has not judged. build-slice and validate-slice both left it open: no stepped screen, because the staging seed's non-author commenter on the published report is not proven. The critique note says an unmatched 'Block' step falls back to `includes` and clicks the 'Blocked users' tab, giving a /admin/blocked picture labelled as the admin report. The other trays (Delete, owner Remove, reader Reply, owner Blocked Remove) were stepped. The gap is in internal/testutil/seeded/seed.go (staging seed) and the build report's `screens`. The look rig does cover Block (probe roles `.block form button`, first instance about 1.6k px), so only the engine picture is missing. This is not urgent and nothing is wrong without it."
+   },
+   {
+    "title": "Check by hand: the engine's empty-region threshold against sparse-screen plans (screenspace.py EMPTY_REGION 10%)",
+    "urgency": "soon",
+    "why": "validate-slice #1 halted on 'Not allowed page' large-light: 'its primary, message (`body > main`), is there and shows nothing'. The engine marks a region empty when under 10% of its own 16 px cells hold content (screenspace.py:55-57 and 257-259, raised at frontend.py:1919). The built screen matched its plan: main was 32.1% of the first screen (plan 33%), with content in 136 of 2,376 cells (5.7%) at large, and 36.1% (plan 38%) with 8.1% content at wide. A plan of one third of the screen holding five short lines on an 87%-blank screen cannot reach 10%. Validate #2 had to override the halt after viewing the pictures and measuring them with its own PNG decoder. The same trap waits for other sparse plans: the empty states, and the branch thread (56-64% blank). The engine is outside this repository, like SC-068. The fix is either the threshold, or a rule that the plan's primary locator is the content and not the container."
+   }
+  ],
+  "unknowns": [
+   "Does the engine staging seed have a non-author commenter on the published owner admin report? It decides whether a 'Block' step lands on the Block summary or falls back to the 'Blocked users' tab.",
+   "How does the redraw look with real data? Only tiny seeded reports, a 14-comment thread, one archive row and no avatar image were rendered (avatars.githubusercontent.com does not resolve here and the seed's avatars.example URLs are refused by CSP). The reader frame height plan (48% at wide, 66% on phone) assumed a real report. A many-row archive and a long report were never drawn.",
+   "Do the 375/360 results hold on a real phone? The engine's 390 picture is non-mobile with a 15 px scrollbar gutter. Real phones use the true width with overlay scrollbars, so the 32 px frame-page growth and the tab-strip fit were measured only under emulation."
+  ],
+  "what_went_wrong": [
+   "validate-slice halted once on the engine's empty-region heuristic ('Not allowed page' large-light, body > main 'shows nothing'). It was a measurement artifact: the build matched its plan geometry (32.1% against 33%), and validate #2 passed it after re-measuring. The cause was the frontend designer's plan, which gave a 33% share to a region with 87% blank space. It cost a second full validate pass and a rebuild offer for a defect that did not exist.",
+   "Build ran twice. The second batch fixed two defects from build 1: the branch Back link drawn --ink-muted because `.meta a` (0,1,1) beat `.back`, and three new site.css fitness patterns matched case-sensitively. The patterns were built exactly as critique-review's M-add-1 prescribed, and that prescription omitted (?i) although fitness.yaml:621 already used it.",
+   "The design's token-name policy was wrong. It kept names and estimated about 20% shared rules; line 2 measured 61% (695 of 1132) against the 50% bar. Renaming 22 tokens late forced edits to pairRows, decorativeTokens and tokens(), and left .taad/look.json (written before the build) naming old tokens.",
+   "Critique M1 was filed major on a premise that did not reproduce (Chrome's 300 px iframe minimum stacks the stage at 360-430 px). The builder answered it with lintWrapTriggers, a corpus, a census and a browser measurement. The measurement was useful, but the lint attracted IN-m1, which was then waived to SC-069. That is the same class-closed-then-reopened pattern lesson #1018 warned about.",
+   "Review effort went to spelling holes in new rules: 5 of 14 findings across critique, critique-review and code review (M-add-1, m1, IN-m1, IN-m2, t1), all minor. Lesson #957 predicted this and nothing in the design or build acted on it.",
+   "The first code review read 8 of 13 changed files only partly, including all three templates that took the wrapper and Delete-move changes. The engine measured this from the review's own tool record. Template correctness rested on the suite, not on the review. Nothing wrong was found there later.",
+   "Design precondition 2 ('heights do not grow from 375 to 390') was stated as holding and was false by 32 px on frame pages. Three stale 'sidebar' violation strings in probe.js (lines 199, 207, 208) survived to the comment fixer."
+  ],
+  "missed": [
+   {
+    "gate": "critique-review",
+    "dimension": "unfounded-assumptions",
+    "severity": "minor",
+    "what": "Precondition 2 (page heights do not grow from 375 to 390) was ruled 'holds within a few px'. No one measured it. Validate measured +32 px on every page that carries the report frame (reader report 3481->3513, owner report 2962->2994). The consequence held only because M2's 3900 bound left a 100 px cushion. A check would have rendered one frame page at 375 mobile and 390 non-mobile.",
+    "prescribed_fix": "",
+    "caught_by": "validate-slice (O-015, scratch TestValidateSL022Heights375vs390)"
+   },
+   {
+    "gate": "critique-review",
+    "dimension": "cross-cutting-conformance",
+    "severity": "minor",
+    "what": "The widened site.css patterns prescribed for M-add-1 (`overflow(-[a-z]+)?\\s*:[^;}]*\\b(auto|scroll|overlay)\\b`, `position\\s*:\\s*(-webkit-)?(fixed|sticky)`) had no (?i). The sibling rule at .taad/fitness.yaml:621 already carried it, and CSS ignores letter case. OVERFLOW-X: AUTO, Position: Sticky and Background-Image: all passed TestRulesHoldOnTheTree. A check would compare the new patterns' flags with the existing site.css rule's and run an upper-case corpus row.",
+    "prescribed_fix": "M-add-1",
+    "caught_by": "code-review (IN-m2, internal/fitnessrules/sl022_case_test.go planted test)"
+   },
+   {
+    "gate": "critique",
+    "dimension": "unfounded-assumptions",
+    "severity": "minor",
+    "what": "The design's 'keep colour-token names' decision rested on an estimate that pinned literal rules and role bindings were about 20% of the stylesheet. The e014_2 measure was 695 of 1132 shared rules (61%) against a 50% bar. The critique took the estimate as given. It should have required the measure to run on a draft of the stylesheet before the keep-names decision stood. The 35% trigger caught it, but only after the whole stylesheet was written and 22 tokens renamed.",
+    "prescribed_fix": "",
+    "caught_by": "build (run-e014-line.ps1 -Line 2, first run exit 1)"
+   },
+   {
+    "gate": "code-review",
+    "dimension": "cross-cutting-conformance",
+    "severity": "minor",
+    "what": "Three violation messages in internal/server/testdata/look/probe.js (lines 199, 207, 208: 'admin sidebars, want', 'the sidebar is N rows', 'the sidebar reaches X px') still describe a sidebar although the admin nav is now a one-row tab strip. Code review reached probe.js and the rig and filed nothing. A grep for 'sidebar' in test and probe files would find them.",
+    "prescribed_fix": "",
+    "caught_by": "comment fixer after code review (left as strings)"
+   }
+  ],
+  "lessons_judged": [
+   {
+    "id": 941,
+    "verdict": "used",
+    "why": "The design carried a hard no-signal-colour constraint (no token within 8 of #ff0000 or #00ff00), and TestReportScriptsNeverRun passed under the new chrome with red=0, green=0 on the found-state blank (O-011)."
+   },
+   {
+    "id": 1021,
+    "verdict": "used",
+    "why": "The design picked practice's .stage/.sheet/.rail over crossdomain's .response because section.comments must stay a direct child of main.reader. The indent is 18 px a level, giving 256 px at level 5 at 360, up from 244."
+   },
+   {
+    "id": 1018,
+    "verdict": "used",
+    "why": "lintStylesheet was left unchanged and the new file was written in flat one-rule-per-line shapes. The reviewer's overlay run confirmed lintStylesheet still returns [] for nesting, escapes and comments in property names, so the lesson stood and SC-059 to SC-061 stay dropped."
+   },
+   {
+    "id": 1017,
+    "verdict": "used",
+    "why": "The design reused the launcher's owner/reader picker and staging seed and did not extend program.Start or seed.go. Stepped screens (Delete, owner Remove, reader Reply, blocked Remove) were named in the build report through that owner session."
+   },
+   {
+    "id": 1001,
+    "verdict": "used",
+    "why": "Every new Chrome check (frame helper, wrap measurement, Back-link colour test, 320 px validation) runs through the existing seedLook/lookBrowser harness on CHROME_BIN. The fit assertions are written as <= width, not equality."
+   },
+   {
+    "id": 978,
+    "verdict": "used",
+    "why": "The owner's signed-in states were rendered in real Chrome with every <details> opened in the second pass. The Delete and Remove trays were also photographed through declared steps, and TestDeleteIsBehindATwoStepConfirm held."
+   },
+   {
+    "id": 950,
+    "verdict": "used",
+    "why": "The new wrappers sit in the shared report.html and add no page-dependent field, so TestReaderPagesShareOneLayout kept / and /reports/<newest> byte-identical. The 303 #fragment targets also drove the no-fixed/sticky architecture rule."
+   },
+   {
+    "id": 963,
+    "verdict": "not relevant",
+    "why": "It concerns E-005's finish test and feedback markup pins. This slice changed no feedback markup and ran no E-005 recipe."
+   },
+   {
+    "id": 979,
+    "verdict": "used",
+    "why": "The design kept 'N comments' in its own block in the ruled All reports index and left all_reports.html byte-unchanged, so the separation from the publish date held."
+   },
+   {
+    "id": 1014,
+    "verdict": "used",
+    "why": "The retired show-all seed carries no long title, so the design added four long-title states (report, all reports, admin, admin report) with a 60-character title and an 80-character slug. A mutation of overflow-wrap on .ledger td fails that test."
+   },
+   {
+    "id": 957,
+    "verdict": "not relevant",
+    "why": "Nothing in the design or build changed because of it, and what it warned about recurred. 5 of 14 findings were spelling or shape holes in rules this slice added, all minor. The four majors were different kinds (viewport, capture height, missing E-014 bodies, unstepped screens), so the lesson's 'none above minor' did not repeat."
+   }
+  ],
+  "filed": [
+   {
+    "key": "SC-068",
+    "title": "Check by hand: Change TAAD's screen-check phone viewport from 390x844 to 375 (and add 360) in taad_v3 backend/taad3/screenlook.py WIDTHS. Also record whether its capture opens <details> before shooting (N-412).",
+    "urgency": "soon",
+    "source": "design"
+   }
+  ]
+ }
+}

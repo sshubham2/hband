@@ -74,11 +74,11 @@
   },
   {
    "stage": "build-slice",
-   "issue": "A stepped screen for the Block tray on the owner admin report at phone: the staging seed's non-author commenter is not proven, so a missed step could land on the Blocked users tab. Recorded as unjudged."
+   "issue": "A stepped screen for the Block tray on the owner admin report at phone: the staging seed's non-author commenter is not proven, so a missed step could land on the Blocked users tab. Recorded as unjudged. (Carried from attempt 1.)"
   },
   {
    "stage": "build-slice",
-   "issue": "The engine's phone viewport change from 390 to 375/360 (taad_v3 screenlook.py, outside this repository): filed as a follow-up; the design is stated across 360-430 px."
+   "issue": "The engine's phone viewport change from 390 to 375/360 (taad_v3 screenlook.py, outside this repository): filed as a follow-up; the design is stated across 360-430 px. (Carried from attempt 1.)"
   },
   {
    "stage": "build-slice",
@@ -90,7 +90,7 @@
   },
   {
    "stage": "build-slice",
-   "issue": "Run Fitness op=check on the tree: the three SL-022 rules use single-quoted scalars and the Go loader passes, but the engine's strict parser could not be run from here (lesson #971)."
+   "issue": "Run Fitness op=check on the tree: the four SL-022 site.css patterns use single-quoted scalars and the Go loader passes, but the engine's strict parser could not be run from here (lesson #971)."
   },
   {
    "stage": "build-slice",
@@ -98,71 +98,143 @@
   },
   {
    "stage": "build-slice",
-   "issue": "deviation: Colour tokens renamed (design: keep names unless the e014_2 log shows 35% or more shared rules). The measured share was 695 of 1132 (61%), which fails line 2's 50% bar, so the 22 colour tokens were renamed (bg->paper, surface->panel, surface-2->sunken, text->ink, text-muted->ink-muted, border->edge, divider->rule, thread->reply-line, link->anchor, accent->action, danger->critical, ok->success, warning->caution, focus->ring and their -hover/-soft/on- variants). Share is now 459 of 1132 (40.5%). pairRows, decorativeTokens and look_test tokens() follow with the same bars; .taad/look.json still names the old tokens (documentation only)."
+   "issue": "deviation: Colour tokens renamed (design: keep names unless the e014_2 log shows 35% or more shared rules). The measured share was 695 of 1132 (61%), which fails line 2's 50% bar, so the 22 colour tokens were renamed (bg->paper, surface->panel, surface-2->sunken, text->ink, text-muted->ink-muted, border->edge, divider->rule, thread->reply-line, link->anchor, accent->action, danger->critical, ok->success, warning->caution, focus->ring and their -hover/-soft/on- variants). Share is now 459 of 1132 (40.5%). pairRows, decorativeTokens and look_test tokens() follow with the same bars. (Carried from attempt 1; unchanged.)"
   },
   {
    "stage": "build-slice",
-   "issue": "deviation: Finding M1's premise did not reproduce: without a min-inline-size the stage already stacks at 360-430 px because Chrome gives an iframe a 300 px minimum. What the missing trigger leaves undecided is the stack point (side by side at 960 px with a 560 px frame). The trigger and the measurement therefore target 800/960/1280 as well as 360/375."
+   "issue": "deviation: Finding M1's premise did not reproduce: without a min-inline-size the stage already stacks at 360-430 px because Chrome gives an iframe a 300 px minimum. What the missing trigger leaves undecided is the stack point, so the trigger and its measurement target 800, 960 and 1280 as well as 360 and 375. (Carried from attempt 1.)"
   },
   {
    "stage": "build-slice",
-   "issue": "deviation: The ledger table has no `overflow: clip` (design had it for the rounded card): the computed overflow check refuses hidden and clip. Corners are rounded on the header and last rows instead."
+   "issue": "deviation: The ledger table has no `overflow: clip` (design had it for the rounded card): the computed overflow check refuses hidden and clip, so corners are rounded on the header and last rows instead. (Carried from attempt 1.)"
   },
   {
    "stage": "build-slice",
-   "issue": "deviation: Reader empty panels use margin-top .75rem (design: margin 0) so the title and the panel do not touch."
+   "issue": "deviation: Reader empty panels use margin-top .75rem (design: margin 0) so the title and the panel do not touch. (Carried from attempt 1.)"
   },
   {
    "stage": "build-slice",
-   "issue": "deviation: `position: -webkit-sticky` is dropped by this Chrome (computes static), so the vendor spelling is held only by the regex and its corpus row; the planted test case uses plain sticky and fixed."
+   "issue": "deviation: `position: -webkit-sticky` is dropped by this Chrome (computes static), so the vendor spelling is held only by the regex and its corpus rows. (Carried from attempt 1.)"
   },
   {
    "stage": "build-slice",
-   "issue": "deviation: The E-014 bodies stay in the ledger and are run by .taad/slices/SL-022/checks/run-e014-line.ps1, not committed under tests/acceptance (Q-039). Cases C-007/C-008 name TestEveryScreenIsDesigned in place of the e014 packages that do not exist in the tree."
+   "issue": "deviation: The E-014 bodies stay in the ledger and are run by .taad/slices/SL-022/checks/run-e014-line.ps1, not committed under tests/acceptance (Q-039). Cases C-007 and C-008 name TestEveryScreenIsDesigned in place of the e014 packages that do not exist in the tree. (Carried from attempt 1.)"
   },
   {
    "stage": "build-slice",
-   "issue": "deviation: The 'Block' tray on the admin report is not given a stepped screen (staging seed precondition unproven); Remove is photographed on the owner report and on Blocked users, Delete on the admin report."
+   "issue": "deviation: This attempt: the gradient fitness pattern also refuses image-set( and cross-fade(, beyond the instance the review named. background: image-set(\"a.png\" 1x) is a banned image that needs no url(, so lintStylesheet's url check does not see it. It belongs to the same class (a banned declaration spelled so the pattern misses it)."
   },
   {
    "stage": "code-review",
-   "issue": "drift: On the branch page the Back link is drawn --ink-muted instead of the cobalt --link that .taad/look.json specifies for the Back link and the branch layout. Filed as m1."
+   "issue": "not read (measured): .taad/fitness.yaml (not seen: lines 1-644 of 644) -- partly-opened: seen only through a shell command: get-content, git diff (before the build), git log (measured by the engine from the review's own tool record)"
   },
   {
    "stage": "code-review",
-   "issue": "not read (measured): .taad/fitness.yaml (not seen: lines 1-644 of 644) -- partly-opened: seen only as 30 Grep lines; seen only through a shell command: $s, git diff (measured by the engine from the review's own tool record)"
+   "issue": "not read (measured): internal/fitnessrules/testdata/rule_spellings.json (not seen: lines 1-795 of 795) -- partly-opened: seen only as 1 Grep line; seen only through a shell command: git diff (before the build), git log (measured by the engine from the review's own tool record)"
   },
   {
    "stage": "code-review",
-   "issue": "not read (measured): internal/fitnessrules/testdata/rule_spellings.json (not seen: lines 1-766 of 766) -- partly-opened: seen only through a shell command: git diff (measured by the engine from the review's own tool record)"
+   "issue": "not read (measured): internal/server/static/site.css (not seen: lines 128-129 of 324) -- partly-opened: a Read returned only part of it; seen only as 2 Grep lines; seen only through a shell command: git log, sl022-cr-219478026; 3 returned lines differ from the reviewed file (read before it changed) (measured by the engine from the review's own tool record)"
   },
   {
    "stage": "code-review",
-   "issue": "not read (measured): internal/server/look_test.go (not seen: lines 1-50, 131-479, 720-943 of 943) -- partly-opened: a Read returned only part of it; seen only as 62 Grep lines; seen only through a shell command: git diff (measured by the engine from the review's own tool record)"
+   "issue": "the comment fixer left: internal/server/testdata/look/probe.js:199 -- the violation message string says \"admin sidebars, want\"; the nav is now the tab strip. It is a string, so I left it."
   },
   {
    "stage": "code-review",
-   "issue": "not read (measured): internal/server/stylesheet_test.go (not seen: lines 1-43, 84-359, 480-493 of 493) -- partly-opened: a Read returned only part of it; seen only as 17 Grep lines; seen only through a shell command: git diff (measured by the engine from the review's own tool record)"
+   "issue": "the comment fixer left: internal/server/testdata/look/probe.js:207 -- the violation message \"the sidebar is N rows at W px, want one\" has the same stale wording. I left it."
   },
   {
    "stage": "code-review",
-   "issue": "not read (measured): internal/server/templates/admin.html (not seen: lines 1-43 of 43) -- partly-opened: seen only through a shell command: get-content, git diff (measured by the engine from the review's own tool record)"
+   "issue": "the comment fixer left: internal/server/testdata/look/probe.js:208 -- the violation message \"the sidebar reaches X px, past the W px viewport\" has the same stale wording. I left it."
   },
   {
-   "stage": "code-review",
-   "issue": "not read (measured): internal/server/templates/admin_report.html (not seen: lines 1-85 of 85) -- partly-opened: seen only through a shell command: get-content, git diff (measured by the engine from the review's own tool record)"
+   "stage": "validate-slice",
+   "issue": "not reached: No engine picture exists at 375 or 360 px. The screen check shoots phone at 390x844 with mobile=false (screenlook.py WIDTHS), so the 375/360 results come only from the project's own rig."
   },
   {
-   "stage": "code-review",
-   "issue": "not read (measured): internal/server/templates/report.html (not seen: lines 1-28 of 28) -- partly-opened: seen only through a shell command: get-content, git diff (measured by the engine from the review's own tool record)"
+   "stage": "validate-slice",
+   "issue": "not reached: A deployed hband behind the VPS reverse proxy over WireGuard: CSP, frame and caching headers as the proxy actually serves them were not seen."
   },
   {
-   "stage": "code-review",
-   "issue": "not read (measured): internal/server/testdata/look/bare.html (not seen: lines 1-16 of 16) -- partly-opened: seen only through a shell command: git diff (measured by the engine from the review's own tool record)"
+   "stage": "validate-slice",
+   "issue": "not reached: Browsers other than this Chrome: Firefox and Safari rendering of light-dark() and the redraw (Q-046), and Edge (forbidden here)."
   },
   {
-   "stage": "code-review",
-   "issue": "not reviewed: internal/server/look_test.go:1-41, 131-479 and 715-end: read through the commit diff and the targeted ranges 51-130 and 480-714, not in a single whole-file read. The unchanged helpers between the hunks (visit, forcedPass, dump, avatarSamples) were read only where the diff touched them."
+   "stage": "validate-slice",
+   "issue": "not reached: Real phones: touch, device pixel ratios, overlay scrollbars and real font fallback. Only emulated viewports were used."
+  },
+  {
+   "stage": "validate-slice",
+   "issue": "not reached: Real reports and real data: only the seeded tiny reports and a 14-comment seed thread were rendered. No real report long enough to fill the frame, and no real archive of many rows."
+  },
+  {
+   "stage": "validate-slice",
+   "issue": "not reached: Real GitHub avatars: there is no network here (avatars.githubusercontent.com does not resolve), and the staging seed's avatars.example URLs are refused by CSP, so avatar images were never drawn."
+  },
+  {
+   "stage": "validate-slice",
+   "issue": "not reached: The Block tray on the owner admin report at phone in the engine's screen check stays unjudged (no stepped screen for it)."
+  },
+  {
+   "stage": "validate-slice",
+   "issue": "not reached: The engine's captures of the admin Preview frame below the fold are empty (off-screen sandboxed frame). The preview was judged only by my in-view measurement, not by any engine picture."
+  },
+  {
+   "stage": "reflect",
+   "issue": "critique-review missed: Precondition 2 (page heights do not grow from 375 to 390) was ruled 'holds within a few px'. No one measured it. Validate measured +32 px on every page that carries the report frame (reader report 3481->3513, owner report 2962->2994). The consequence held only because M2's 3900 bound left a 100 px cushion. A check would have rendered one frame page at 375 mobile and 390 non-mobile."
+  },
+  {
+   "stage": "reflect",
+   "issue": "critique-review missed: The widened site.css patterns prescribed for M-add-1 (`overflow(-[a-z]+)?\\s*:[^;}]*\\b(auto|scroll|overlay)\\b`, `position\\s*:\\s*(-webkit-)?(fixed|sticky)`) had no (?i). The sibling rule at .taad/fitness.yaml:621 already carried it, and CSS ignores letter case. OVERFLOW-X: AUTO, Position: Sticky and Background-Image: all passed TestRulesHoldOnTheTree. A check would compare the new patterns' flags with the existing site.css rule's and run an upper-case corpus row."
+  },
+  {
+   "stage": "reflect",
+   "issue": "critique missed: The design's 'keep colour-token names' decision rested on an estimate that pinned literal rules and role bindings were about 20% of the stylesheet. The e014_2 measure was 695 of 1132 shared rules (61%) against a 50% bar. The critique took the estimate as given. It should have required the measure to run on a draft of the stylesheet before the keep-names decision stood. The 35% trigger caught it, but only after the whole stylesheet was written and 22 tokens renamed."
+  },
+  {
+   "stage": "reflect",
+   "issue": "code-review missed: Three violation messages in internal/server/testdata/look/probe.js (lines 199, 207, 208: 'admin sidebars, want', 'the sidebar is N rows', 'the sidebar reaches X px') still describe a sidebar although the admin nav is now a one-row tab strip. Code review reached probe.js and the rig and filed nothing. A grep for 'sidebar' in test and probe files would find them."
+  },
+  {
+   "stage": "reflect",
+   "issue": "still unknown: Does the engine staging seed have a non-author commenter on the published owner admin report? It decides whether a 'Block' step lands on the Block summary or falls back to the 'Blocked users' tab."
+  },
+  {
+   "stage": "reflect",
+   "issue": "still unknown: How does the redraw look with real data? Only tiny seeded reports, a 14-comment thread, one archive row and no avatar image were rendered (avatars.githubusercontent.com does not resolve here and the seed's avatars.example URLs are refused by CSP). The reader frame height plan (48% at wide, 66% on phone) assumed a real report. A many-row archive and a long report were never drawn."
+  },
+  {
+   "stage": "reflect",
+   "issue": "still unknown: Do the 375/360 results hold on a real phone? The engine's 390 picture is non-mobile with a 15 px scrollbar gutter. Real phones use the true width with overlay scrollbars, so the 32 px frame-page growth and the tab-strip fit were measured only under emulation."
+  },
+  {
+   "stage": "reflect",
+   "issue": "went wrong: validate-slice halted once on the engine's empty-region heuristic ('Not allowed page' large-light, body > main 'shows nothing'). It was a measurement artifact: the build matched its plan geometry (32.1% against 33%), and validate #2 passed it after re-measuring. The cause was the frontend designer's plan, which gave a 33% share to a region with 87% blank space. It cost a second full validate pass and a rebuild offer for a defect that did not exist."
+  },
+  {
+   "stage": "reflect",
+   "issue": "went wrong: Build ran twice. The second batch fixed two defects from build 1: the branch Back link drawn --ink-muted because `.meta a` (0,1,1) beat `.back`, and three new site.css fitness patterns matched case-sensitively. The patterns were built exactly as critique-review's M-add-1 prescribed, and that prescription omitted (?i) although fitness.yaml:621 already used it."
+  },
+  {
+   "stage": "reflect",
+   "issue": "went wrong: The design's token-name policy was wrong. It kept names and estimated about 20% shared rules; line 2 measured 61% (695 of 1132) against the 50% bar. Renaming 22 tokens late forced edits to pairRows, decorativeTokens and tokens(), and left .taad/look.json (written before the build) naming old tokens."
+  },
+  {
+   "stage": "reflect",
+   "issue": "went wrong: Critique M1 was filed major on a premise that did not reproduce (Chrome's 300 px iframe minimum stacks the stage at 360-430 px). The builder answered it with lintWrapTriggers, a corpus, a census and a browser measurement. The measurement was useful, but the lint attracted IN-m1, which was then waived to SC-069. That is the same class-closed-then-reopened pattern lesson #1018 warned about."
+  },
+  {
+   "stage": "reflect",
+   "issue": "went wrong: Review effort went to spelling holes in new rules: 5 of 14 findings across critique, critique-review and code review (M-add-1, m1, IN-m1, IN-m2, t1), all minor. Lesson #957 predicted this and nothing in the design or build acted on it."
+  },
+  {
+   "stage": "reflect",
+   "issue": "went wrong: The first code review read 8 of 13 changed files only partly, including all three templates that took the wrapper and Delete-move changes. The engine measured this from the review's own tool record. Template correctness rested on the suite, not on the review. Nothing wrong was found there later."
+  },
+  {
+   "stage": "reflect",
+   "issue": "went wrong: Design precondition 2 ('heights do not grow from 375 to 390') was stated as holding and was false by 32 px on frame pages. Three stale 'sidebar' violation strings in probe.js (lines 199, 207, 208) survived to the comment fixer."
   }
  ],
  "stages": [
@@ -245,7 +317,7 @@
    "stage": "build-slice",
    "title": "Build",
    "order": 7,
-   "state": "sent back",
+   "state": "passed",
    "attempts": [
     {
      "n": 1,
@@ -262,6 +334,35 @@
       "measured_by_git": 18
      },
      "details": "build-slice-1.json"
+    },
+    {
+     "n": 2,
+     "state": "passed",
+     "at": "2026-12-01T03:13:24.144Z",
+     "head": "70f45b34ec29d34d24a217265688253c6d85ce4c",
+     "summary": "Closed the two accepted code-review defects with the smallest change.",
+     "caused_by": {
+      "kind": "revoke",
+      "why": "wrong",
+      "reason": "2 defect(s) in lines this slice wrote were accepted by the code review (O-026, O-028). None weighs a lap on its own, so they go back to the builder TOGETHER, once, before validation -- instead of to the backlog and from there to a send-back at the merge. Fix exactly these with the smallest change: one scoped re-check reads only your fix. Sent back with what raised them: O-026 (fix): m1 (minor): On the branch page the Back link ('Back to the full report') is drawn in --ink-muted (light rgb(75, 85, 103), dark rgb(163, 174, 192)), not the cobalt --link/--anchor the look record specifies. branch.html puts a.back inside p.meta. `.meta a { color: var(--ink-muted); }` has specificity (0,1,1) and outranks `.back`, which sets no colour, so the Back component's colour never applies there. look.json's Link component says 'Back link (.back: ... --link, no underline, with a left chevron)', and the Thread branch page layout says '‹ Back to the full report' (cobalt, 600). The admin crumb's a.back is not inside .meta, so it is cobalt as designed: the same component draws in two colours. Measured in Chrome through seedLook and lookBrowser: the computed colour of a.back on the reader branch page equals --ink-muted, not --anchor, in both schemes. Exclude the Back link from the meta-link rules: change site.css:128-129 to `.meta a:not(.back) { color: var(--ink-muted); }` and `.meta a:not(.back):hover { color: var(--ink); }`. Alternatively, add `.meta .back { color: var(--anchor); }` after them. [shown by a failing run] The engine ran the code review's test for this, internal/server/branch_back_link_test.go, with `go test -count=1 -run ^TestBranchBackLinkIsTheLinkColour$ ./internal/server`, and it FAILED. Put that test at internal/server/branch_back_link_test.go as it is -- comments and layout aside -- and make it pass. The engine runs `go test -count=1 -run ^TestBranchBackLinkIsTheLinkColour$ ./internal/server` again in your tree, and that run is what closes this; your word does not. The test: package server import ( \"fmt\" \"testing\" ) // The look's Back link is cobalt (--anchor) wherever it is drawn. On the branch page it // sits inside p.meta, and the meta-link rule must not turn it muted grey. func TestBranchBackLinkIsTheLinkColour(t *testing.T) { w := seedLook(t) b := newLookBrowser(t) b.tab.Viewport(1280, 900, false) for i, dark := range []bool{false, true} { b.setScheme(dark) b.visit(lookState{name: \"reader branch\", w: w, sid: w.reader, path: w.branch, scripts: 1}) var got string b.tab.Eval(`getComputedStyle(document.querySelector('a.back')).color`, &got) r, g, bl := hexRGB(b.tok[\"anchor\"][i]) want := fmt.Sprintf(\"rgb(%d, %d, %d)\", r, g, bl) if got != want { t.Errorf(\"dark=%v: the branch page's Back link is %s, want the link colour %s\", dark, got, want) } } } O-028 (fix): IN-m2 (minor): The three site.css rules this slice added are matched case-sensitively. CSS property names and keywords ignore ASCII case, and Chrome applies `OVERFLOW-X: AUTO`, `Position: Sticky` and `Background-Image: …` exactly as it applies the lower-case forms. None of the three rules fires on them (confirmed by an overlay test calling the project's own loadRules/fires). lintStylesheet also returns nothing for them, so in the local suite only probe.js's computed check remains, and that only sees elements the seeded states draw. The sibling rule on the same file, 'the site never restyles the report frame's colours or scheme' (fitness.yaml:621), is written with (?i), and its corpus row frame-restyle-f004 pins upper case as firing. The new rules dropped that member, while O-023 claims the spellings are widened. Prefix each of the four new patterns with (?i), for example `'(?i)position\\s*:\\s*(-webkit-)?(fixed|sticky)'`. Add these corpus rows to internal/fitnessrules/testdata/rule_spellings.json: sideways-f009 `.rail { OVERFLOW-X: AUTO; }` fire; sticky-f005 `.site-header { Position: Sticky; top: 0; }` fire; gradient-f005 `.hero { Background-Image: none; }` fire; gradient-f006 `.hero { background: Linear-Gradient(var(--paper), var(--panel)); }` fire. CLOSE THE CLASS, NOT THIS INSTANCE. IN-m2 is one member of \"spellings of a banned CSS declaration the site.css fitness patterns do not match\" (members come from ordinary input, by accident). Enumerate the class into a corpus committed with the code -- a table of inputs, fire/quiet plant rows, an alias list, a census of every type that carries the value -- in the repository or .taad/slices/SL-022/, make every row pass, and show the code before your fix failing the rows you claim to close. Bound the class by who produces its members, not by every exotic spelling. Answer this obligation with `corpus`: the corpus's path from the repository root. It is not discharged without one. [shown by a failing run] The engine ran the code review's test for this, internal/fitnessrules/sl022_case_test.go, with `go test -count=1 -run ^TestSiteCSSRulesIgnoreLetterCase$ ./internal/fitnessrules`, and it FAILED. Put that test at internal/fitnessrules/sl022_case_test.go as it is -- comments and layout aside -- and make it pass. The engine runs `go test -count=1 -run ^TestSiteCSSRulesIgnoreLetterCase$ ./internal/fitnessrules` again in your tree, and that run is what closes this; your word does not. The test: package fitnessrules import \"testing\" // CSS property names and keywords are ASCII case-insensitive: Chrome applies each of // these declarations, so each rule has to fire on it as it does on the lower-case one. func TestSiteCSSRulesIgnoreLetterCase(t *testing.T) { rules := loadRules(t, repoRoot(t)) for _, c := range []struct{ rule, text string }{ {\"no box on a site page scrolls sideways inside itself\", \".rail { OVERFLOW-X: AUTO; }\"}, {\"no band is fixed or sticky over the page\", \".site-header { Position: Sticky; top: 0; }\"}, {\"no text sits on an image or gradient\", \".hero { Background-Image: none; }\"}, } { r := rules[c.rule] if r == nil { t.Fatalf(\"fitness.yaml has no rule %q\", c.rule) } fired, skipped := r.fires(\"internal/server/static/site.css\", c.text) if len(skipped) > 0 { t.Fatalf(\"%q: patterns Go cannot compile: %v\", c.rule, skipped) } if !fired { t.Errorf(\"%q does not fire on %q\", c.rule, c.text) } } }",
+      "stage": "code-review",
+      "from": [
+       "code-review"
+      ],
+      "obligations": [
+       "O-026",
+       "O-027",
+       "O-028"
+      ]
+     },
+     "changed": {
+      "src": 3,
+      "config": 1,
+      "tests": 1,
+      "listed": 5,
+      "measured_by_git": 9
+     },
+     "details": "build-slice-2.json"
     }
    ]
   },
@@ -280,6 +381,61 @@
      "caused_by": null,
      "changed": {},
      "details": "code-review-1.json"
+    },
+    {
+     "n": 2,
+     "state": "passed",
+     "at": "2026-12-01T03:22:37.962Z",
+     "head": "70f45b34ec29d34d24a217265688253c6d85ce4c",
+     "summary": "Re-check of the fix batch at 70f45b3.",
+     "caused_by": {
+      "kind": "revoke",
+      "why": "stale",
+      "reason": "code-review passed on 2026-12-01T03:13:20.917Z, and build-slice has judged since (2026-12-01T03:22:12.362Z). Sent back to read the tree as it now stands -- the merge refuses a pass older than the work it judged, so this was owed either way. Scoped `stale`: only the tree moved, so this reads the diff rather than the whole slice.",
+      "cause": "knock-on",
+      "stage": "build-slice",
+      "from": [
+       "build-slice"
+      ]
+     },
+     "changed": {},
+     "details": "code-review-2.json"
+    }
+   ]
+  },
+  {
+   "stage": "validate-slice",
+   "title": "Validate",
+   "order": 9,
+   "state": "passed",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "passed",
+     "at": "2026-12-01T03:44:38.859Z",
+     "head": "04cadad0a405b3869596f07fdadf495b3b2cc9b4",
+     "summary": "SL-022 at 04cadad passes all 14 design acceptance criteria and the row's done criteria.",
+     "caused_by": null,
+     "changed": {},
+     "details": "validate-slice-1.json"
+    }
+   ]
+  },
+  {
+   "stage": "reflect",
+   "title": "Reflect",
+   "order": 10,
+   "state": "passed",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "passed",
+     "at": "2026-12-01T03:57:35.833Z",
+     "head": "04cadad0a405b3869596f07fdadf495b3b2cc9b4",
+     "summary": "SL-022 replaced SL-019's warm-paper look with a new cool-slate, cobalt, one-sans look.",
+     "caused_by": null,
+     "changed": {},
+     "details": "reflect-1.json"
     }
    ]
   }
