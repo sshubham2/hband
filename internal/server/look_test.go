@@ -118,7 +118,7 @@ type lookState struct {
 	capped   bool // the page draws a comment at the depth cap
 	shots    bool // owner screens, held to the signal-colour assay
 	forced   bool // re-measured with hover and focus forced on every control
-	adminNav bool // the page is an admin page, so it draws the sidebar, and no other page does
+	adminNav bool // the page is an admin page, so it draws the tab strip, and no other page does
 	avatars  bool // the page draws avatars whose image is missing, which are judged by their pixels
 }
 
@@ -131,6 +131,41 @@ var roleSeen = []string{"danger confirm in .remove", "danger confirm in .block",
 	"accent post comment", "accent post reply", "accent send feedback", "accent send reply", "accent upload",
 	"danger summary of .remove", "danger summary of .block", "danger summary of .delete",
 	"accent page-head action", "neutral page-head action", "current admin nav item"}
+
+// captureTop is the page-top, in CSS px, under which every control kind must first be
+// drawn on every screen as it loads (every details closed), at 375 and 1280 px. The
+// engine's screen check photographs 4000 px of the page from the top, so a control
+// first drawn lower is never judged; the margin below 4000 is for its 390 px phones,
+// which lay out as wide as 375 but measure vw units at 390.
+const captureTop = 3900
+
+// coverageKinds are the kinds of control the screen check has to be able to see, by
+// the selector that finds the first drawn one of each on a page.
+var coverageKinds = map[string]string{
+	"report frame":             "iframe.report-frame",
+	"preview frame":            "main[data-hband-admin] > iframe",
+	"vote form":                ".votes > form",
+	"feedback composer":        ".feedback form textarea",
+	"comment composer":         ".comments > form textarea",
+	"reply summary":            "details.reply > summary",
+	"remove summary":           "details.remove > summary",
+	"block summary":            "details.block > summary",
+	"delete summary":           "details.delete > summary",
+	"unblock button":           "form[action$='/unblock'] button",
+	"page-head primary action": ".page-head .primary",
+	"admin tab strip":          "nav.admin-nav",
+	"report table":             ".ledger table",
+	"upload form":              "form[action='/admin/reports']",
+}
+
+// coverageExempt are the (state, kind) pairs that may be first drawn below captureTop:
+// the owner's admin report of the seeded report holds a thread of fourteen comments
+// to moderate, and the Preview frame and the Replace form come after it. The same
+// upload form is judged on /admin, and a report frame on the reader's pages.
+var coverageExempt = map[string]bool{
+	"owner admin report | preview frame": true,
+	"owner admin report | upload form":   true,
+}
 
 type probeResult struct {
 	Violations []string       `json:"violations"`
@@ -198,8 +233,8 @@ func (b *lookBrowser) tokens(dark bool) map[string]string {
 		r, g, bl := hexRGB(b.tok[name][i])
 		return fmt.Sprintf("rgb(%d, %d, %d)", r, g, bl)
 	}
-	return map[string]string{"danger": rgb("danger"), "onDanger": rgb("on-danger"), "accent": rgb("accent"), "onAccent": rgb("on-accent"),
-		"surface2": rgb("surface-2"), "text": rgb("text")}
+	return map[string]string{"danger": rgb("critical"), "onDanger": rgb("on-critical"), "accent": rgb("action"), "onAccent": rgb("on-action"),
+		"surface2": rgb("sunken"), "text": rgb("ink")}
 }
 
 func (b *lookBrowser) args(st lookState, dark bool, width int, mobile bool) map[string]any {
@@ -208,7 +243,7 @@ func (b *lookBrowser) args(st lookState, dark bool, width int, mobile bool) map[
 		scheme = "dark"
 	}
 	return map[string]any{"scripts": st.scripts, "width": width, "mobile": mobile, "bare": b.bare[scheme], "tokens": b.tokens(dark),
-		"cap": threadDepthCap, "minBody": 240, "adminNav": st.adminNav}
+		"cap": threadDepthCap, "minBody": 240, "adminNav": st.adminNav, "kinds": coverageKinds}
 }
 
 func (b *lookBrowser) measure(st lookState, dark bool, width int, mobile bool) probeResult {
@@ -352,7 +387,7 @@ func (b *lookBrowser) avatarSamples(want [3]int) []avatarSample {
 }
 
 // avatarPass judges the avatars of the page in front of it. A missing or refused
-// image is a plain --surface-2 circle with its ring (the look's Avatar component):
+// image is a plain --sunken circle with its ring (the look's Avatar component):
 // no pixel inside the circle may be anything else, which is what a broken-image
 // glyph would be. It returns what is wrong, and how many avatars of each kind it
 // looked at.
@@ -362,7 +397,7 @@ func (b *lookBrowser) avatarPass(dark bool) (problems []string, kinds map[string
 	if dark {
 		i = 1
 	}
-	r, g, bl := hexRGB(b.tok["surface-2"][i])
+	r, g, bl := hexRGB(b.tok["sunken"][i])
 	kinds = map[string]int{}
 	samples := b.avatarSamples([3]int{r, g, bl})
 	if len(samples) == 0 {
@@ -434,8 +469,8 @@ func newLookBrowser(t *testing.T) *lookBrowser {
 		}
 		var bare map[string]map[string]string
 		tab.Eval(b.js+".bare()", &bare)
-		if len(bare) < 9 {
-			t.Fatalf("read the bare look of %d kinds of element, want 9", len(bare))
+		if len(bare) < 11 {
+			t.Fatalf("read the bare look of %d kinds of element, want 11", len(bare))
 		}
 		b.bare[scheme] = bare
 	}
@@ -448,6 +483,23 @@ func TestEveryScreenIsDesigned(t *testing.T) {
 	emptyOwner := empty.mint(testOwnerID, "the-owner")
 	we := &lookWorld{h: empty, owner: emptyOwner}
 
+	// The store closed: / and /reports answer 503 'Reports cannot be shown right now',
+	// the panel the redraw restyles and no other state draws (the technique of
+	// TestReaderStoreDown).
+	down := newHarness(t, false)
+	down.mustUpload(down.mint(testOwnerID, "the-owner"), "up", "Up", "published", reportHTML(300, "up"))
+	if res := down.serve("GET", "/"); res.Status != 200 {
+		t.Fatalf("control: GET / = %d before the store is closed", res.Status)
+	}
+	down.store.Close()
+	wd := &lookWorld{h: down}
+
+	// One report whose title is a single 60-character word and whose slug is the longest
+	// upload accepts, 80 lower-case letters with no hyphen (a hyphen would give the
+	// browser a place to break and hide an overflow), seen by the owner.
+	long := newHarness(t, false)
+	wl := &lookWorld{h: long, owner: long.mint(testOwnerID, "the-owner"), slug: strings.Repeat("abcdefghij", 8)}
+	long.mustUpload(wl.owner, wl.slug, strings.Repeat("abcdefghij", 6), "published", reportHTML(300, "long"))
 	b := newLookBrowser(t)
 	tab := b.tab
 
@@ -472,6 +524,13 @@ func TestEveryScreenIsDesigned(t *testing.T) {
 		{name: "owner empty all reports", w: we, sid: we.owner, path: "/reports"},
 		{name: "owner empty admin", w: we, sid: we.owner, path: "/admin", adminNav: true},
 		{name: "owner empty blocked users", w: we, sid: we.owner, path: "/admin/blocked", adminNav: true},
+		{name: "owner branch", w: w, sid: w.owner, path: w.branch, scripts: 1, capped: true},
+		{name: "reports unavailable: home", w: wd, path: "/"},
+		{name: "reports unavailable: all reports", w: wd, path: "/reports"},
+		{name: "long title: report", w: wl, sid: wl.owner, path: "/reports/" + wl.slug, scripts: 1},
+		{name: "long title: all reports", w: wl, sid: wl.owner, path: "/reports"},
+		{name: "long title: admin", w: wl, sid: wl.owner, path: "/admin", adminNav: true},
+		{name: "long title: admin report", w: wl, sid: wl.owner, path: "/admin/reports/" + wl.slug, adminNav: true},
 	}
 	type vp struct {
 		name   string
@@ -484,6 +543,8 @@ func TestEveryScreenIsDesigned(t *testing.T) {
 	avatarSeen := map[string]int{}
 	minText, texts, controls := 99.0, 0, 0
 	htmlBg := map[string][2]string{}
+	kindSeen := map[string]int{}
+	heights := map[string]float64{}
 	var problems []string
 	note := func(st lookState, v vp, scheme, pass string, lines []string) {
 		for _, l := range lines {
@@ -503,6 +564,20 @@ func TestEveryScreenIsDesigned(t *testing.T) {
 		}
 		if n, ok := res.Stats["controls"].(float64); ok {
 			controls += int(n)
+		}
+		if tops, ok := res.Stats["tops"].(map[string]any); ok && pass == "closed" && (v.w == 375 || v.w == 1280) {
+			// What the engine's screen check can see as the page loads: every kind of
+			// control first drawn above captureTop, on every state that draws it.
+			for kind, raw := range tops {
+				top, _ := raw.(float64)
+				kindSeen[kind]++
+				if top > captureTop && !coverageExempt[st.name+" | "+kind] {
+					note(st, v, scheme, pass, []string{fmt.Sprintf("coverage: the first %s is drawn at %.0f px, below the %d px the screen check photographs", kind, top, captureTop)})
+				}
+			}
+			if h, _ := res.Stats["height"].(float64); h > heights[st.name+" | "+v.name] {
+				heights[st.name+" | "+v.name] = h
+			}
 		}
 		if pass == "closed" {
 			key := st.name + " | " + v.name
@@ -573,7 +648,9 @@ func TestEveryScreenIsDesigned(t *testing.T) {
 			scheme = "dark"
 		}
 		for _, st := range states {
-			if st.capped && st.sid != w.owner && (strings.Contains(st.name, "branch") || st.name == "reader report") {
+			// The two admin states whose slug is 80 unbroken characters are judged at 360 as well.
+			admin360 := strings.HasPrefix(st.name, "long title: admin")
+			if admin360 || st.capped && st.sid != w.owner && (strings.Contains(st.name, "branch") || st.name == "reader report") {
 				b.visit(st)
 				v := vp{"phone 360", 360, 800, true}
 				record(st, v, scheme, dark, "closed", b.measure(st, dark, 360, true))
@@ -589,6 +666,29 @@ func TestEveryScreenIsDesigned(t *testing.T) {
 			problems = append(problems, fmt.Sprintf("%s: html background is %q in light and %q in dark: the scheme did not switch", key, bgs[0], bgs[1]))
 		}
 	}
+	for kind := range coverageKinds {
+		if kindSeen[kind] == 0 {
+			problems = append(problems, "coverage: no state draws a "+kind+", so nothing proves it is within the screen check's picture")
+		}
+	}
+	// The reader's pages hold their bottom, thread and all, inside the same picture: no
+	// section gap of the phone layout may push them past it.
+	for _, name := range []string{"anonymous home", "anonymous report", "reader home", "reader report", "reader report after sending feedback", "owner report"} {
+		h := heights[name+" | phone 375"]
+		if h == 0 {
+			problems = append(problems, "coverage: "+name+" was not measured at 375, so its height is not held")
+		} else if h > captureTop {
+			problems = append(problems, fmt.Sprintf("coverage: %s is %.0f px tall at 375 as it loads, past the %d px the screen check photographs", name, h, captureTop))
+		}
+	}
+	var tall []string
+	for key, h := range heights {
+		if strings.HasSuffix(key, "phone 375") && h > 3000 {
+			tall = append(tall, fmt.Sprintf("%s %.0f", key, h))
+		}
+	}
+	sort.Strings(tall)
+	t.Logf("page heights over 3000 px as loaded: %v", tall)
 	for _, role := range roleSeen {
 		if seen[role] == 0 {
 			problems = append(problems, "role never measured on any screen: "+role)
@@ -693,8 +793,75 @@ func serveStylesheet(h *harness, css []byte) {
 	h.mu.Unlock()
 }
 
+// The measurements this slice added have to be able to fail. Each case serves the
+// stylesheet with one rule the design forbids put on the end and the probe has to name
+// it: a header drawn over the heading below it, a rail drawn over the report frame, a
+// comment body drawn over the Reply summary below it, the list of own letters drawn
+// over the note that was sent, a box that clips or scrolls what does not fit (a
+// clipped cell, a scrolling rail, overflow: overlay), and a band that sticks or is
+// fixed to the top.
+func TestLookProbeSeesWhatTheDesignForbids(t *testing.T) {
+	css, err := staticFS.ReadFile("static/site.css")
+	if err != nil {
+		t.Fatal(err)
+	}
+	w := seedLook(t)
+	b := newLookBrowser(t)
+	b.tab.Call("Network.enable", nil)
+	b.tab.Call("Network.setCacheDisabled", map[string]any{"cacheDisabled": true})
+	adminReport := lookState{name: "owner admin report", w: w, sid: w.owner, path: "/admin/reports/x", adminNav: true}
+	report := lookState{name: "reader report", w: w, sid: w.reader, path: "/reports/x", scripts: 1}
+	sent := lookState{name: "reader report after sending feedback", w: w, sid: w.reader, path: "/reports/x#feedback-sent", scripts: 1}
+	admin := lookState{name: "owner admin", w: w, sid: w.owner, path: "/admin", adminNav: true}
+	cases := []struct {
+		name, extra, want, contains string
+		st                          lookState
+	}{
+		{"a header over the heading below it", ".site-header { position: relative; z-index: 1; margin-bottom: -3rem; }", "overlap", "", adminReport},
+		// The rail covers the middle of the frame's width, away from its centre and
+		// corners: only the check of the frame against the rail's boxes sees it.
+		{"a rail over the report frame", ".rail { position: relative; margin-left: -24rem; }", "overlap", "is covered by the rail", report},
+		{"a body over the Reply summary below it (a closed details)", ".comment > .body { position: relative; margin-bottom: -2rem; }", "overlap", "summary \"Reply\"", report},
+		{"the list of own letters over the note that was sent (a hidden-attribute element the fragment shows)", ".own-feedback { position: relative; margin-top: -4rem; }", "overlap", "p#feedback-sent", sent},
+		{"a box that clips", ".ledger td { overflow: hidden; white-space: nowrap; }", "overflow", "", admin},
+		{"a box that scrolls through its height", ".rail { overflow-y: auto; max-height: 20rem; }", "overflow", "", report},
+		{"overflow: overlay", ".ledger td { overflow: overlay; }", "overflow", "", admin},
+		{"a sticky band", ".site-header { position: sticky; top: 0; }", "position", "", report},
+		{"a fixed band", ".admin-nav { position: fixed; top: 0; }", "position", "", admin},
+	}
+	b.tab.Viewport(1280, 900, false)
+	b.setScheme(false)
+	for _, c := range cases {
+		serveStylesheet(w.h, append(append([]byte(nil), css...), []byte("\n"+c.extra+"\n")...))
+		b.visit(c.st)
+		res := b.measure(c.st, false, 1280, false)
+		var codes []string
+		hit := false
+		for _, v := range res.Violations {
+			code, _, _ := strings.Cut(v, ":")
+			codes = append(codes, code)
+			hit = hit || code == c.want && strings.Contains(v, c.contains)
+		}
+		t.Logf("%s: the probe says %v", c.name, codes)
+		if !hit {
+			t.Errorf("%s (%s): the probe does not say %q about %q: the check cannot fail", c.name, c.extra, c.want, c.contains)
+		}
+	}
+
+	// The stylesheet as shipped says none of it, and a clipped .body is not one of them.
+	serveStylesheet(w.h, css)
+	for _, st := range []lookState{adminReport, report, admin} {
+		b.visit(st)
+		for _, v := range b.measure(st, false, 1280, false).Violations {
+			if code, _, _ := strings.Cut(v, ":"); code == "overlap" || code == "overflow" || code == "position" {
+				t.Errorf("%s: the shipped stylesheet is flagged: %s", st.name, v)
+			}
+		}
+	}
+}
+
 // The avatar check has to be able to fail. A missing avatar image is drawn by Chrome
-// as a broken-image glyph, and the stylesheet covers it with the plain --surface-2
+// as a broken-image glyph, and the stylesheet covers it with the plain --sunken
 // circle of the look (.avatar::after). Take that rule out and the pixel check must
 // find the glyph in a header avatar, a byline avatar and a Blocked users heading.
 func TestAvatarProbeSeesABrokenImageGlyph(t *testing.T) {

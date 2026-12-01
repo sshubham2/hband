@@ -5,6 +5,7 @@
 
 {{if .Error}}<p class="error" role="alert">{{.Error}}</p>{{end}}
 
+<div class="split"><div class="ledger">
 {{if .Reports}}<table>
 <thead><tr><th>Title</th><th>Slug</th><th>Status</th><th>First published</th><th>Size</th></tr></thead>
 <tbody>
@@ -18,12 +19,13 @@
 {{end}}</tbody>
 </table>
 {{else}}<p class="empty">No reports yet.</p>
-{{end}}
+{{end}}</div>
 <section class="upload" id="upload">
 <h2>Upload a report</h2>
 <p>One self-contained .html file, with images and styles embedded in it. Uploading again under an existing slug replaces that report and keeps its publish date.</p>
 {{template "uploadform" .Form}}
 </section>
+</div>
 </main>
 </div>
 {{template "page-end" .}}

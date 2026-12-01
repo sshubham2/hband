@@ -1,0 +1,731 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-022",
+ "stage": "validate-slice",
+ "attempt": 1,
+ "at": "2026-12-01T03:44:38.859Z",
+ "head": "04cadad0a405b3869596f07fdadf495b3b2cc9b4",
+ "run_id": 12635,
+ "summary": "SL-022 at 04cadad passes all 14 design acceptance criteria and the row's done criteria. Contact is `code`: the project's suite and its headless-Chrome rig ran on this machine. Nothing ran against a deployed or real environment.\n\n- **Whole suite:** `go test -count=1 -p 4 ./...` passed all 316 top-level tests, with 0 failures and 0 skips (CHROME_BIN set, TAAD3_HOME in a scratch folder). TestConcurrentVotesNoBusy did not flake this time.\n  - TestEveryScreenIsDesigned measured 27 states × 2 widths × 2 schemes: 7,868 texts (lowest 5.55:1) and 1,656 controls.\n- **Finish lines:** all seven E-014 lines pass through the ledger runner (`run-e014-line.ps1`, bodies checked by sha256, run in scratch copies).\n- **Fitness:** op=check reports all 48 rules holding.\n- **My own measurements** (in a scratch copy of the tree, deleted afterwards):\n  - **Phone heights, 375 vs 390 (O-015):** the literal claim does not hold. Pages with a report frame grow by up to 32 px at the engine's 390 px non-mobile viewport. The point of the claim still holds: every coverage kind's first top grows by at most 32 px and stays under 2,019 px at 390, except the exempt Preview and Replace on the owner admin report.\n  - **Admin tab strip at 320 px (criterion 14, which the design marked 'not owed'):** one row, right edge at 304 px, no sideways scroll, 0 probe violations, in light and dark.\n  - **Admin Preview frame:** scrolled into view at 1280 in dark, it paints #ffffff. The empty black frames in the engine's dark and phone pictures are therefore an artifact of the capture, not the product.\n- **Engine pictures:** I opened and looked at all 60. Wide is 1280 px, phone is 390 px (capped at 4,000), large is 1920×960. A `<details>` is open only where a step was declared.\n  - Nothing a person would be stopped by. What I saw is small alignment trouble: on owner phone screens 'Sign out' sits alone on a third header row, indented about 10 px; Reply/Remove sit about 4 px above 'Hide replies'; a long login orphans the '·' separator on phone.\n- **Behaviour and frame unchanged:** no behaviour-test or acceptance file changed. Only the look-rig test files changed, plus new tests. The iframe, sandbox, CSP and script lines in the templates are untouched. base.html still links the one stylesheet, and site.css carries none of the old colour-token names.\n- **Process note:** the two build attempts were a fix batch from code review that changed source, not a loop.\n- **Housekeeping:** one Chrome started recently is still running. It is the person's own (not headless, no user-data-dir), so I left it alone. The scratch tree I made is removed, and the runner left no scratch folders behind.",
+ "payload": {
+  "status": "complete",
+  "verdict": "passes",
+  "contact": "code",
+  "summary": "SL-022 at 04cadad passes all 14 design acceptance criteria and the row's done criteria. Contact is `code`: the project's suite and its headless-Chrome rig ran on this machine. Nothing ran against a deployed or real environment.\n\n- **Whole suite:** `go test -count=1 -p 4 ./...` passed all 316 top-level tests, with 0 failures and 0 skips (CHROME_BIN set, TAAD3_HOME in a scratch folder). TestConcurrentVotesNoBusy did not flake this time.\n  - TestEveryScreenIsDesigned measured 27 states × 2 widths × 2 schemes: 7,868 texts (lowest 5.55:1) and 1,656 controls.\n- **Finish lines:** all seven E-014 lines pass through the ledger runner (`run-e014-line.ps1`, bodies checked by sha256, run in scratch copies).\n- **Fitness:** op=check reports all 48 rules holding.\n- **My own measurements** (in a scratch copy of the tree, deleted afterwards):\n  - **Phone heights, 375 vs 390 (O-015):** the literal claim does not hold. Pages with a report frame grow by up to 32 px at the engine's 390 px non-mobile viewport. The point of the claim still holds: every coverage kind's first top grows by at most 32 px and stays under 2,019 px at 390, except the exempt Preview and Replace on the owner admin report.\n  - **Admin tab strip at 320 px (criterion 14, which the design marked 'not owed'):** one row, right edge at 304 px, no sideways scroll, 0 probe violations, in light and dark.\n  - **Admin Preview frame:** scrolled into view at 1280 in dark, it paints #ffffff. The empty black frames in the engine's dark and phone pictures are therefore an artifact of the capture, not the product.\n- **Engine pictures:** I opened and looked at all 60. Wide is 1280 px, phone is 390 px (capped at 4,000), large is 1920×960. A `<details>` is open only where a step was declared.\n  - Nothing a person would be stopped by. What I saw is small alignment trouble: on owner phone screens 'Sign out' sits alone on a third header row, indented about 10 px; Reply/Remove sit about 4 px above 'Hide replies'; a long login orphans the '·' separator on phone.\n- **Behaviour and frame unchanged:** no behaviour-test or acceptance file changed. Only the look-rig test files changed, plus new tests. The iframe, sandbox, CSP and script lines in the templates are untouched. base.html still links the one stylesheet, and site.css carries none of the old colour-token names.\n- **Process note:** the two build attempts were a fix batch from code review that changed source, not a loop.\n- **Housekeeping:** one Chrome started recently is still running. It is the person's own (not headless, no user-data-dir), so I left it alone. The scratch tree I made is removed, and the runner left no scratch folders behind.",
+  "checks": [
+   {
+    "what": "Full project suite with headless Chrome",
+    "command": "$env:TAAD3_HOME=<scratch>\\taadhome; $env:HBAND_TEST_ARTIFACTS=<scratch>\\artifacts; go test -count=1 -p 4 -json ./...",
+    "outcome": "passed",
+    "evidence": "Exit 0 in 71.5 s. Top level: 316 passed, 0 failed, 0 skipped; every package ok (e002row and outside have no tests). Among them: TestEveryScreenIsDesigned (27 states x 2 widths x 2 schemes; 7868 texts, lowest 5.55:1; 1656 controls; roles include 'danger delete:28', 'danger summary of .delete:28', 'current admin nav item:60'), TestReportFrameKeepsItsOwnCanvas, TestFrameOracleSeesADroppedCanvas, TestFrameOracleSeesAFrameTooNearTheEdge, TestLookProbeSeesTheStylesheetBeforeTheDesign, TestLookProbeSeesWhatTheDesignForbids, TestWrappersStackWhereTheyShould, TestWrapMeasurementSeesASqueezedFrame, TestThreadFitsPhoneWidth, TestStylesheetTokens, TestStylesheetCorpus, TestRulesHoldOnTheTree, TestSiteCSSRulesIgnoreLetterCase, TestBranchBackLinkIsTheLinkColour, TestDeleteIsBehindATwoStepConfirm, TestFeedbackBox, TestReportScriptsNeverRun, TestEveryPageTakesTheShell, TestForbiddenPageTakesTheShell. TestConcurrentVotesNoBusy passed (no flake this run)."
+   },
+   {
+    "what": "E-014 finish lines 1-7, ledger bodies run in scratch copies",
+    "command": "foreach l in 1..7: pwsh -NoProfile -File .taad/slices/SL-022/checks/run-e014-line.ps1 -Line $l",
+    "outcome": "passed",
+    "evidence": "All exit 0. L1 TestE014Line1EveryPageKeepsTheShellAndTheOneStylesheet PASS (sha256 0dd1c4a3...). L2 TestE014Line2TheLookIsNew PASS (44f93d82...). L3 PASS: '25 screens, 200 measurements (2 widths x 2 schemes, closed and opened), 3116 drawn controls judged'. L4 PASS: '7188 texts judged (lowest 5.55:1) and 1044 control fills or edges'. L5 TestE014Line5NothingAScreenDoesHasChanged PASS (71.3 s). L6 TestE014Line6TheReportStaysInItsSandbox PASS. L7 PASS: '227 rules read: 22 colour tokens, 9 font declarations'. No sl022-e014-* scratch folders left in TEMP."
+   },
+   {
+    "what": "Architecture rules, engine's strict parser",
+    "command": "Fitness op=check",
+    "outcome": "passed",
+    "evidence": "48 rules checked against 164 parsed files: 'Every declared rule holds.' One rule ('no Python source file is committed anywhere') matches no files. It governs nothing and was not added by this slice."
+   },
+   {
+    "what": "Page heights and coverage-kind tops: 375 px mobile (the rig) vs 390 px non-mobile (the engine)",
+    "command": "scratch copy of the tree + zz_validate_sl022_test.go (TestValidateSL022Heights375vs390) using seedLook/newLookBrowser/probe look(); go test -run ^TestValidateSL022 -v ./internal/server",
+    "outcome": "passed",
+    "evidence": "18 states measured. Pages with the report frame grow by exactly 32 px (reader report 3481->3513; owner report 2962->2994). Admin, branch and blocked pages grow by 0. At 390 the documentElement.clientWidth is 375 on tall pages. Worst growth of any kind's first top is 32 px. At 390 every non-exempt kind is at or under 2019 px; Delete summary at 713 px at both widths. Only the exempt 'owner admin report | preview frame' (4771) and 'upload form' (5527) are past the bound."
+   },
+   {
+    "what": "Admin Preview frame paints the report in dark when on screen (the engine's dark pictures show it empty)",
+    "command": "TestValidateSL022PreviewPaints (scratch copy): 1280x900, light and dark, scroll the iframe into view, wait 1.5 s, screenshot",
+    "outcome": "passed",
+    "evidence": "Dark /admin/reports/x: frame 1184x600, centre #ffffff, inside top-left #ffffff, outside #0f1724. Dark /reports/x: centre #ffffff. Light both: #ffffff. The black/blank Preview in the engine's s9/s10/s11 dark and phone pictures comes from capturing an off-screen sandboxed frame, not from the stylesheet."
+   },
+   {
+    "what": "Admin tab strip and page fit at a 320 px viewport (criterion 14)",
+    "command": "TestValidateSL022At320 (scratch copy): viewport 320x640 mobile, light and dark, owner admin / admin report / blocked / long-title admin",
+    "outcome": "passed",
+    "evidence": "Every admin state in both schemes: scrollWidth 320 = clientWidth 320; nav.admin-nav one row, tabs Reports@16-85, Blocked users@89-196, View site@227-304; probe look() violations 0."
+   },
+   {
+    "what": "Reader thread at a 320 px viewport",
+    "command": "TestValidateSL022At320, 'reader report' state",
+    "outcome": "failed",
+    "nature": "extra",
+    "evidence": "No sideways scroll (scrollWidth 320), but probe reports 'thread-width: a body at depth 5 is 216 px wide, want at least 240' in both schemes. The design states the phone range as 360-430 px and marked 320 'not owed', so this is outside what the slice was asked to do."
+   },
+   {
+    "what": "Engine screen-check pictures: sizes and how they were taken (O-014)",
+    "command": "Read the IHDR width/height of the 60 PNGs in .taad-scratch/screens",
+    "outcome": "passed",
+    "evidence": "wide: 24 pictures at 1280 wide, 900..3515 tall. phone: 24 at 390 wide, 844..4000 tall, four at the 4000 cap (s9/s10 phone light and dark). large: 12 at 1920x960. Looking at them: no-step screens show every details closed (s2 Reply forms closed, s9 Delete closed). Only the stepped ones open one tray (s3 Reply, s4 Remove, s10 Delete, s12 Remove)."
+   },
+   {
+    "what": "Report frame, sandbox, CSP and script markup unchanged by the slice",
+    "command": "git diff 66973e5..HEAD -- templates (iframe|sandbox|<script) and internal/server/*.go non-test (Content-Security|sandbox|CSP)",
+    "outcome": "passed",
+    "evidence": "No added or removed line touches an iframe, sandbox, script or CSP header. report.html:5 and admin_report.html:78 iframes keep sandbox=\"allow-popups allow-popups-to-escape-sandbox\" and the /raw paths."
+   },
+   {
+    "what": "Old stylesheet gone; one stylesheet in one shell",
+    "command": "Select-String site.css for old token names; Select-String templates for <link|<script|<style; git diff --stat 66973e5..HEAD",
+    "outcome": "passed",
+    "evidence": "No --bg/--surface/--text/--accent/--danger/--link/--focus... declarations remain in site.css. The only <link> is base.html:4 (/static/site.css). The only <script> is the gated thread.js (base.html:10). site.css changed 460 lines. Test files changed: frame_test.go, look_test.go, stylesheet_test.go, probe.js, bare.html, plus the new wrap_test.go, branch_back_link_test.go, sl022_case_test.go. No behaviour-test or acceptance file changed."
+   },
+   {
+    "what": "Looked at all 60 engine pictures",
+    "command": "Read .taad-scratch/screens/s1..s12-{wide,phone,large}-{light,dark}.png",
+    "outcome": "passed",
+    "evidence": "Every screen reads in both schemes. The Delete tile, the opened danger tray ('Delete this report permanently', filled red), the Remove/Block trays, the current tab fill and the Author badge are all visible. No overlap or overflow seen. The lesser alignment points are listed below and per picture."
+   },
+   {
+    "what": "Owner header on phone: 'Sign out' wraps to its own third row, indented from the row above",
+    "command": "Looked at s4/s5/s6/s8-s12 phone pictures",
+    "outcome": "failed",
+    "nature": "extra",
+    "evidence": "At 390, for the owner, the header is three rows. 'Sign out' sits alone on row 3 at x≈26, while 'All reports' on row 2 starts at x≈16. The design accepts a tall owner header as a cost of the frozen layout.html markup. The 10 px misalignment is cosmetic."
+   },
+   {
+    "what": "Comment action row: Reply/Remove summaries sit about 4 px above 'Hide replies'",
+    "command": "Looked at s2/s3/s4/s6 wide pictures",
+    "outcome": "failed",
+    "nature": "extra",
+    "evidence": "e.g. s2-wide-light level 1: 'Reply' at y≈1311 vs '⌄ Hide replies' at y≈1315, and the same on every level. Cosmetic baseline offset between the details summaries and the collapse button."
+   },
+   {
+    "what": "Long login on phone orphans the '·' separator",
+    "command": "Looked at s1/s2/s3/s6 phone pictures",
+    "outcome": "failed",
+    "nature": "extra",
+    "evidence": "The 46-character seeded login wraps; the next line starts with '· 1 December 2026'. 'Link to this report' also splits across lines in the reader byline at 390. Readable, cosmetic."
+   }
+  ],
+  "criteria": [
+   {
+    "criterion": "1. read a deep reply on a phone: a level-5 reply (the depth cap) at a 360 px viewport",
+    "met": "yes",
+    "how": "TestThreadFitsPhoneWidth and TestEveryScreenIsDesigned (its extra 360 passes on the reader report and branch states) passed in the full suite run. They require a body at the cap to be at least 240 px wide."
+   },
+   {
+    "criterion": "2. see the Delete control in the screen check's picture: owner's admin report with a long moderation list, details closed, at 375 and 1280",
+    "met": "yes",
+    "how": "TestEveryScreenIsDesigned's per-state, per-kind coverage assertion (under 3900 px with details closed) passed. My measurement puts the Delete summary at 713 px at both 375 and 390. Engine pictures s9 (wide and phone) show the Delete tile in the overview, and s10 shows the opened danger tray."
+   },
+   {
+    "criterion": "3. show the reader pages when reports cannot be read: / and /reports answer 503",
+    "met": "yes",
+    "how": "The 'reports unavailable: home' and 'reports unavailable: all reports' states (store closed) are among the 27 states TestEveryScreenIsDesigned measured. It passed at both widths in both schemes."
+   },
+   {
+    "criterion": "4. keep the report's own canvas: site.css served without `background-color: Canvas`, light and dark, frame-c",
+    "met": "yes",
+    "how": "TestFrameOracleSeesADroppedCanvas passed (it requires the oracle to report the site reaching into the report under both schemes)."
+   },
+   {
+    "criterion": "5. keep the report's own canvas: shipped palette, dark, frame-c vs Chrome's #121212",
+    "met": "yes",
+    "how": "TestReportFrameKeepsItsOwnCanvas (with its per-scheme self-check) and TestFrameOracleSeesAFrameTooNearTheEdge passed. Separately, the frame paints #ffffff in dark on /reports/x and /admin/reports/x when on screen; the site around it is #0f1724."
+   },
+   {
+    "criterion": "6. every behaviour test still holds after the wrappers and the Delete move",
+    "met": "yes",
+    "how": "Full suite: 316 passed, 0 failed, 0 skipped. E-014 line 5 (TestE014Line5NothingAScreenDoesHasChanged) passed. git diff shows no behaviour-test or acceptance file changed."
+   },
+   {
+    "criterion": "7. use every screen on a phone: true 375 CSS px viewport with every details opened",
+    "met": "yes",
+    "how": "TestEveryScreenIsDesigned runs every state at 375 (mobile) closed and with every details opened, and passed. E-014 line 3 passed: 25 screens, 200 measurements, 3116 controls."
+   },
+   {
+    "criterion": "8. read text and see controls in dark: danger-soft tray open, current admin tab fill, Author badge",
+    "met": "yes",
+    "how": "Lowest text contrast 5.55:1 across 7868 texts (suite) and 7188 (E-014 line 4, passed). In the s10/s12/s4 dark pictures the trays, the current tab and the Author badge are all legible."
+   },
+   {
+    "criterion": "9. the look probe can still fail: site.before.css over the new wrapper markup at 375 on /admin/reports/x",
+    "met": "yes",
+    "how": "TestLookProbeSeesTheStylesheetBeforeTheDesign passed."
+   },
+   {
+    "criterion": "10. the look is new, not an edit: served site.css vs 7ba860e rule by rule",
+    "met": "yes",
+    "how": "E-014 line 2 (TestE014Line2TheLookIsNew) passed through the ledger runner. The body was verified by sha256 44f93d82..."
+   },
+   {
+    "criterion": "11. the blank-report assay still sees a script run under the new chrome",
+    "met": "yes",
+    "how": "TestReportScriptsNeverRun passed (7.39 s) in the full suite."
+   },
+   {
+    "criterion": "12. show a report whose title is one long word: 60-char title at 375 on report h1, All reports row, /admin table, admin h1",
+    "met": "yes",
+    "how": "The four long-title states (60-char title, 80-char slug) passed in TestEveryScreenIsDesigned. My 320 px run of 'long title: admin' also fits (scrollWidth 320, 0 violations)."
+   },
+   {
+    "criterion": "13. nothing is drawn on top of anything else at 375 or 1280",
+    "met": "yes",
+    "how": "The probe's elementFromPoint overlap check reported nothing in TestEveryScreenIsDesigned. TestLookProbeSeesWhatTheDesignForbids shows the check fires when a header covers a heading, a rail covers the frame, a body covers a Reply summary, a list covers the sent note, or a band is fixed. No overlap visible in the 60 pictures."
+   },
+   {
+    "criterion": "14. use the admin tab strip on a very narrow phone: 320 px viewport",
+    "met": "yes",
+    "how": "The design marked this 'not owed' and no test in the tree runs at 320. I measured it myself on /admin, /admin/reports/x, /admin/blocked and long-title /admin, in light and dark: the tab strip is one row ending at 304 px, scrollWidth equals clientWidth (320), and the probe reports 0 violations."
+   },
+   {
+    "criterion": "Row: a new design covers every screen, and TAAD's screen check holds the built screens to it",
+    "met": "yes",
+    "how": "The engine's screen check photographed 12 screens (reader signed out and signed in, owner report, All reports, branch, Not allowed, /admin, admin report published/draft with Delete step, Blocked users with Remove step) in wide/phone/large light and wide/phone dark. It found 0 cannot-be-used faults. The 165 lesser findings are all console messages from the staging seed's fake avatar hosts and the 403 status. .taad/look.json carries the new design (header variants signed out/in/brand-only, ledger, split, Blocked-account card, layouts). Caveat: phone pictures are 390 px, not 375 (see not_reached)."
+   },
+   {
+    "criterion": "Row: every screen rendered in headless Chrome at 375 and desktop, light and dark, signed in and out; nothing overflows, overlaps or is unreadable",
+    "met": "yes",
+    "how": "TestEveryScreenIsDesigned passed: 27 states, including anonymous, reader and owner, at 1280 and 375 in both schemes, with fit, contrast (lowest 5.55:1), overlap and control checks. E-014 lines 3 and 4 passed."
+   },
+   {
+    "criterion": "Row: no page still uses the old stylesheet or layout; the new stylesheet passes lintStylesheet",
+    "met": "yes",
+    "how": "There is one <link> (base.html:4, /static/site.css) and site.css holds none of the old token names. E-014 lines 1, 2 and 7 passed. TestStylesheetTokens (which calls lintStylesheet on site.css) and TestStylesheetCorpus passed."
+   },
+   {
+    "criterion": "Row: behaviour tests pass: features, routes, forms, frame, sandbox and CSP headers",
+    "met": "yes",
+    "how": "316/316 in the full suite, including every tests/acceptance package. E-014 lines 5 and 6 passed. Template iframe, sandbox and CSP lines are unchanged in git diff 66973e5..HEAD."
+   },
+   {
+    "criterion": "Row: tests that asserted the old look or layout are changed with this row, each named and justified as a look change",
+    "met": "yes",
+    "how": "Only look-rig test files changed (frame_test.go, look_test.go, stylesheet_test.go, testdata/look/probe.js, bare.html), plus new tests; no markup or behaviour assertion file changed. The build record names these changes. The index does not carry this, so I grepped build-slice-1.json: it lists stylesheet_test.go, look_test.go, frame_test.go, probe.js and bare.html, and the token-rename deviation names pairRows, decorativeTokens and look_test tokens()."
+   },
+   {
+    "criterion": "Row: the redraw includes the two-step 'Delete this report permanently' control in destructive styling",
+    "met": "yes",
+    "how": "TestDeleteIsBehindATwoStepConfirm passed. The probe saw 'danger summary of .delete' and 'danger delete' 28 times each. Engine picture s10 (all variants) shows the red 'Delete' summary opening a danger-soft tray with a filled red 'Delete this report permanently' button."
+   }
+  ],
+  "obligations": [
+   {
+    "key": "O-014",
+    "verified": "yes",
+    "evidence": "The engine's 60 pictures for this slice: wide 24 at 1280 px (900-3515 tall); phone 24 at 390 px (844-4000 tall, s9/s10 phone at the 4000 cap); plus a 'large' variant at 1920x960 that the plan did not mention, a viewport-only crop that changes nothing here. Details are as loaded: pictures without a step show every details closed (s2 Reply forms shut, s9 Delete shut), and only stepped screens open the one tray named (s3 Reply, s4 Remove, s10 Delete, s12 Remove). Delete is in frame on s9/s10 at both widths."
+   },
+   {
+    "key": "O-015",
+    "verified": "yes",
+    "evidence": "Measured light-scheme heights for 18 states, 375 mobile vs 390 non-mobile (the engine's mode). The literal claim 'heights do not grow' is FALSE: pages that carry the report frame grow by exactly 32 px (reader report 3481->3513, owner report 2962->2994). Other pages grow by 0, apart from viewport-height minimums. The consequence the plan needs holds: the worst growth of any kind's first top is 32 px, inside the 100 px cushion of the 3900 bound. At 390 every non-exempt kind starts at or above 2019 px (Delete 713). Only the exempt Preview (4771) and Replace (5527) on the owner admin report pass 4000."
+   }
+  ],
+  "planned": [],
+  "not_reached": [
+   "No engine picture exists at 375 or 360 px. The screen check shoots phone at 390x844 with mobile=false (screenlook.py WIDTHS), so the 375/360 results come only from the project's own rig.",
+   "A deployed hband behind the VPS reverse proxy over WireGuard: CSP, frame and caching headers as the proxy actually serves them were not seen.",
+   "Browsers other than this Chrome: Firefox and Safari rendering of light-dark() and the redraw (Q-046), and Edge (forbidden here).",
+   "Real phones: touch, device pixel ratios, overlay scrollbars and real font fallback. Only emulated viewports were used.",
+   "Real reports and real data: only the seeded tiny reports and a 14-comment seed thread were rendered. No real report long enough to fill the frame, and no real archive of many rows.",
+   "Real GitHub avatars: there is no network here (avatars.githubusercontent.com does not resolve), and the staging seed's avatars.example URLs are refused by CSP, so avatar images were never drawn.",
+   "The Block tray on the owner admin report at phone in the engine's screen check stays unjudged (no stepped screen for it).",
+   "The engine's captures of the admin Preview frame below the fold are empty (off-screen sandboxed frame). The preview was judged only by my in-view measurement, not by any engine picture."
+  ],
+  "screens": [
+   {
+    "screen": "s1-wide-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s1-phone-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "The 46-character login wraps and the next line starts with an orphaned '·' separator before the date",
+      "where": "depth-4 comment byline"
+     },
+     {
+      "what": "'Link to this report' breaks across two lines ('Link' / 'to this report')",
+      "where": "report byline under the title"
+     }
+    ]
+   },
+   {
+    "screen": "s1-large-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s1-wide-dark.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s1-phone-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "Orphaned '·' starts the date line after a wrapped long login",
+      "where": "depth-4 comment byline"
+     },
+     {
+      "what": "'Link to this report' split across two lines",
+      "where": "report byline"
+     }
+    ]
+   },
+   {
+    "screen": "s2-wide-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "'Reply' sits about 4 px higher than '⌄ Hide replies' on the same action row",
+      "where": "comment action rows, every level"
+     }
+    ]
+   },
+   {
+    "screen": "s2-phone-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "Orphaned '·' at the start of the date line after a wrapped long login",
+      "where": "depth-4 comment byline"
+     }
+    ]
+   },
+   {
+    "screen": "s2-large-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s2-wide-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "'Reply' about 4 px above '⌄ Hide replies' on the same row",
+      "where": "comment action rows"
+     }
+    ]
+   },
+   {
+    "screen": "s2-phone-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "Orphaned '·' at the start of the date line after a wrapped long login",
+      "where": "depth-4 and depth-5 comment bylines"
+     }
+    ]
+   },
+   {
+    "screen": "s3-wide-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "'Reply' about 4 px above '⌄ Hide replies' on unopened rows",
+      "where": "comment action rows, levels 2-4"
+     }
+    ]
+   },
+   {
+    "screen": "s3-phone-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "Orphaned '·' after a wrapped long login",
+      "where": "depth-4/5 bylines"
+     }
+    ]
+   },
+   {
+    "screen": "s3-large-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s3-wide-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "'Reply' about 4 px above '⌄ Hide replies'",
+      "where": "comment action rows"
+     }
+    ]
+   },
+   {
+    "screen": "s3-phone-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "Orphaned '·' after a wrapped long login",
+      "where": "depth-4/5 bylines"
+     }
+    ]
+   },
+   {
+    "screen": "s4-wide-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "Opening Remove breaks the action row: 'Reply' and 'Remove' stack on separate lines, while closed rows keep them inline",
+      "where": "level-1 comment actions"
+     },
+     {
+      "what": "'Reply'/'Remove' about 4 px above '⌄ Hide replies'",
+      "where": "comment action rows, levels 2-4"
+     }
+    ]
+   },
+   {
+    "screen": "s4-phone-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "'Sign out' sits alone on a third header row, indented about 10 px from 'All reports' above it",
+      "where": "site header"
+     },
+     {
+      "what": "Opening Remove splits 'Reply' and 'Remove' onto separate lines",
+      "where": "level-1 comment actions"
+     }
+    ]
+   },
+   {
+    "screen": "s4-large-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s4-wide-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "Opening Remove stacks 'Reply' and 'Remove' on separate lines",
+      "where": "level-1 comment actions"
+     }
+    ]
+   },
+   {
+    "screen": "s4-phone-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "'Sign out' alone on a third header row, indented from the row above",
+      "where": "site header"
+     }
+    ]
+   },
+   {
+    "screen": "s5-wide-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s5-phone-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "'Sign out' alone on a third header row, indented about 10 px from 'All reports'",
+      "where": "site header"
+     }
+    ]
+   },
+   {
+    "screen": "s5-large-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s5-wide-dark.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s5-phone-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "'Sign out' alone on a third header row, indented",
+      "where": "site header"
+     }
+    ]
+   },
+   {
+    "screen": "s6-wide-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "'Reply'/'Remove' about 4 px above '⌄ Hide replies'",
+      "where": "thread action rows"
+     }
+    ]
+   },
+   {
+    "screen": "s6-phone-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "'Sign out' alone on a third header row, indented",
+      "where": "site header"
+     },
+     {
+      "what": "Orphaned '·' starts the date line after the wrapped long login",
+      "where": "deepest reply byline"
+     }
+    ]
+   },
+   {
+    "screen": "s6-large-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s6-wide-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "'Reply'/'Remove' about 4 px above '⌄ Hide replies'",
+      "where": "thread action rows"
+     }
+    ]
+   },
+   {
+    "screen": "s6-phone-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "'Sign out' alone on a third header row, indented",
+      "where": "site header"
+     },
+     {
+      "what": "Orphaned '·' after the wrapped long login",
+      "where": "deepest reply byline"
+     }
+    ]
+   },
+   {
+    "screen": "s7-wide-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s7-phone-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s7-large-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s7-wide-dark.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s7-phone-dark.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s8-wide-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "Two upload calls to action side by side: the 'Upload a report' page-head button and the always-open Upload panel directly under it",
+      "where": "page head and right column"
+     }
+    ]
+   },
+   {
+    "screen": "s8-phone-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "'Sign out' alone on a third header row, indented",
+      "where": "site header"
+     }
+    ]
+   },
+   {
+    "screen": "s8-large-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s8-wide-dark.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s8-phone-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "'Sign out' alone on a third header row, indented",
+      "where": "site header"
+     }
+    ]
+   },
+   {
+    "screen": "s9-wide-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "The Delete tile is a large card holding only a small 'Delete' summary, mostly empty at 1280",
+      "where": "overview row, right tile"
+     }
+    ]
+   },
+   {
+    "screen": "s9-phone-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "The capture stops at 4000 px inside Preview. The Preview frame is drawn blank (off-screen frame not painted in the capture; it paints when in view) and Replace is not in the picture",
+      "where": "bottom of page"
+     },
+     {
+      "what": "'Sign out' alone on a third header row",
+      "where": "site header"
+     }
+    ]
+   },
+   {
+    "screen": "s9-large-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s9-wide-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "The Preview frame is drawn empty near-black in the capture. Measured in view, it paints the report (#ffffff), so this is a capture artifact",
+      "where": "Preview section"
+     }
+    ]
+   },
+   {
+    "screen": "s9-phone-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "Capture ends at 4000 px inside an empty-looking Preview; Replace not in picture",
+      "where": "bottom of page"
+     }
+    ]
+   },
+   {
+    "screen": "s10-wide-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s10-phone-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "Capture ends at 4000 px inside a blank Preview frame; Replace not in picture",
+      "where": "bottom of page"
+     }
+    ]
+   },
+   {
+    "screen": "s10-large-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s10-wide-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "Preview frame drawn empty near-black in the capture (paints white when in view)",
+      "where": "Preview section"
+     }
+    ]
+   },
+   {
+    "screen": "s10-phone-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "Capture ends at 4000 px inside an empty-looking Preview",
+      "where": "bottom of page"
+     }
+    ]
+   },
+   {
+    "screen": "s11-wide-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s11-phone-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "Preview frame drawn blank in the capture (off-screen frame), unlike the wide pictures where 'Draft Notes' shows",
+      "where": "Preview section"
+     }
+    ]
+   },
+   {
+    "screen": "s11-large-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s11-wide-dark.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s11-phone-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "Preview frame drawn empty near-black in the capture",
+      "where": "Preview section"
+     }
+    ]
+   },
+   {
+    "screen": "s12-wide-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s12-phone-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "'Sign out' alone on a third header row, indented",
+      "where": "site header"
+     }
+    ]
+   },
+   {
+    "screen": "s12-large-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s12-wide-dark.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s12-phone-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "what": "'Sign out' alone on a third header row, indented",
+      "where": "site header"
+     }
+    ]
+   }
+  ]
+ }
+}

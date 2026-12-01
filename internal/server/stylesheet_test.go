@@ -24,19 +24,20 @@ import (
 // light-dark(#rrggbb, #rrggbb): a new type or space token has to be added here on
 // purpose, so no colour can hide behind a name that looks like a size.
 var nonColourTokens = map[string]bool{
-	"--font-sans": true, "--font-serif": true, "--font-mono": true,
+	"--font-sans": true, "--font-mono": true,
 	"--text-xs": true, "--text-sm": true, "--text-md": true, "--text-lg": true, "--text-xl": true, "--text-2xl": true,
 	"--text-3xl": true, "--text-display": true,
 	"--leading": true, "--leading-tight": true, "--leading-display": true,
 	"--space-1": true, "--space-2": true, "--space-3": true, "--space-4": true, "--space-5": true, "--space-6": true, "--space-7": true,
 	"--space-8": true, "--space-section": true, "--space-head": true,
-	"--panel-pad": true, "--radius-sm": true, "--radius": true, "--radius-pill": true, "--control-h": true, "--disclosure-h": true,
+	"--panel-pad": true, "--radius-sm": true, "--radius": true, "--control-h": true, "--disclosure-h": true,
+	"--page": true, "--measure": true, "--rail": true,
 }
 
 // decorativeTokens are colour tokens that carry no text and no control edge, so no
 // contrast pair names them. Every other colour token a rule uses must appear in a
 // pair row.
-var decorativeTokens = map[string]bool{"divider": true, "thread": true}
+var decorativeTokens = map[string]bool{"rule": true, "reply-line": true}
 
 type cssDecl struct{ prop, value string }
 
@@ -340,27 +341,27 @@ var pairRows = func() []pairRow {
 			rows = append(rows, pairRow{fg, bg, min})
 		}
 	}
-	page := []string{"bg", "surface", "surface-2"}
+	page := []string{"paper", "panel", "sunken"}
 	// Text, 4.5.
-	add(4.5, "text", "bg", "surface", "surface-2", "accent-soft", "danger-soft", "ok-soft", "warning-soft")
-	add(4.5, "text-muted", page...)
-	add(4.5, "text-muted", "accent-soft", "danger-soft", "ok-soft")
-	add(4.5, "link", page...)
-	add(4.5, "accent-hover", page...)
-	add(4.5, "danger", "bg", "surface", "surface-2", "danger-soft")
-	add(4.5, "ok", "ok-soft")
-	add(4.5, "warning", "bg", "surface", "surface-2", "warning-soft")
-	add(4.5, "accent", "accent-soft")
-	add(4.5, "on-accent", "accent", "accent-hover")
-	add(4.5, "on-danger", "danger", "danger-hover")
+	add(4.5, "ink", "paper", "panel", "sunken", "action-soft", "critical-soft", "success-soft", "caution-soft")
+	add(4.5, "ink-muted", page...)
+	add(4.5, "ink-muted", "action-soft", "critical-soft", "success-soft")
+	add(4.5, "anchor", page...)
+	add(4.5, "action-hover", page...)
+	add(4.5, "critical", "paper", "panel", "sunken", "critical-soft")
+	add(4.5, "success", "success-soft")
+	add(4.5, "caution", "paper", "panel", "sunken", "caution-soft")
+	add(4.5, "action", "action-soft")
+	add(4.5, "on-action", "action", "action-hover")
+	add(4.5, "on-critical", "critical", "critical-hover")
 	// Control edges, fills, notice edges and the focus ring, 3.0.
-	add(3.0, "border", page...)
-	add(3.0, "accent", page...)
-	add(3.0, "accent-hover", page...)
-	add(3.0, "danger", "bg", "surface", "surface-2", "danger-soft")
-	add(3.0, "danger-hover", "bg", "surface", "surface-2", "danger-soft")
-	add(3.0, "ok", "bg", "surface", "surface-2")
-	add(3.0, "focus", "bg", "surface", "surface-2", "danger-soft", "ok-soft", "accent-soft", "warning-soft")
+	add(3.0, "edge", page...)
+	add(3.0, "action", page...)
+	add(3.0, "action-hover", page...)
+	add(3.0, "critical", "paper", "panel", "sunken", "critical-soft")
+	add(3.0, "critical-hover", "paper", "panel", "sunken", "critical-soft")
+	add(3.0, "success", "paper", "panel", "sunken")
+	add(3.0, "ring", "paper", "panel", "sunken", "critical-soft", "success-soft", "action-soft", "caution-soft")
 	return rows
 }()
 

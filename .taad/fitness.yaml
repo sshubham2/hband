@@ -624,3 +624,21 @@ rules:
       blend repaint the report's pixels. Either makes site styling reach into the report, which
       the isolation constraint forbids. color-scheme on an ancestor below :root is refused by
       TestStylesheetTokens.
+
+  # settled by SL-022
+  - name: no box on a site page scrolls sideways inside itself
+    files: internal/server/static/site.css
+    must_not_match:
+    - '(?i)overflow(-[a-z]+)?\s*:[^;}]*\b(auto|scroll|overlay|hidden)\b'
+    because: 'The design says every screen fits 360-430 px without sideways scroll. E-014 line 3 judges that only on seeded data. A box that scrolls or clips (overflow-y: auto turns overflow-x into auto too, and hidden cuts what does not fit without any overflow showing) hides a fit failure that real data (80-character slugs, 200-character titles, wide tables) brings in production, where no test looks. Bounded by: the spellings of the overflow properties with an auto, scroll, overlay or hidden word; probe.js holds the computed value of every box, so a spelling this pattern misses is still refused. overflow: clip on .body is the one pinned use and stays quiet.'
+  - name: no text sits on an image or gradient
+    files: internal/server/static/site.css
+    must_not_match:
+    - '(?i)(gradient|image-set|cross-fade)\('
+    - '(?i)background-image\s*:'
+    because: 'E-014 line 4 and probe.js treat any background-image behind text as a colour that cannot be measured and fail it. The avatar cover and the frame-canvas oracle also rely on plain fills. The pattern bans the property outright, with no allowance for none, so Go can evaluate it (a lookahead it cannot).'
+  - name: no band is fixed or sticky over the page
+    files: internal/server/static/site.css
+    must_not_match:
+    - '(?i)position\s*:\s*(-webkit-)?(fixed|sticky)'
+    because: 'Every form POST answers 303 to a fragment (#comment-N, #feedback-sent, #votes; lesson #950). A fixed or sticky band covers the top of that target. The overlap probe scrolls each element to the viewport centre, so it never sees the covering. probe.js also reads the computed position of every box.'

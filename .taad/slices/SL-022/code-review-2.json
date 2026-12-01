@@ -1,0 +1,378 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-022",
+ "stage": "code-review",
+ "attempt": 2,
+ "at": "2026-12-01T03:22:37.962Z",
+ "head": "70f45b34ec29d34d24a217265688253c6d85ce4c",
+ "run_id": 12629,
+ "summary": "Re-check of the fix batch at 70f45b3. Both defects on the card are fixed.\n\n**O-026 (Back link colour).** site.css:128-129 now reads `.meta a:not(.back)` and `.meta a:not(.back):hover`, so the branch page's a.back takes --anchor in both schemes and a.permalink stays muted. TestBranchBackLinkIsTheLinkColour is the planted test verbatim and passes. go test ./internal/server passes whole, including TestEveryScreenIsDesigned, the stylesheet tests and the frame tests.\n\n**O-028 (case-blind fitness patterns).** fitness.yaml:632, 637-638 and 643 now carry (?i). The gradient pattern also catches image-set( and cross-fade(, a widening the builder declared. TestSiteCSSRulesIgnoreLetterCase is the planted test verbatim and passes. TestRuleSpellingsCorpus and TestRulesHoldOnTheTree pass. In a scratch clone with the pre-fix fitness.yaml put back, the corpus failed exactly 16 of the new rows (sideways-f009..f012/f015/f016, gradient-f005..f007/f009..f011, sticky-f005..f007/f009) and the planted test failed all three cases. That is the class corpus failing before the fix, as required.\n\n**Fitness check.** The engine's strict parser (Fitness op=check) reports all 48 rules holding, which settles the builder's lesson-#971 follow-up.\n\n**One text finding.** The new bounded_by entry at rule_spellings.json:31 says 'lintStylesheet refuses unreadable shapes'. It does not: an overlay run returned [] for a nested rule, a backslash-escaped property and a comment inside a property name. Only probe.js's computed check on the seeded screens backs these patterns up. The fix is the wording only.\n\nNothing in the fix reaches another caller, test or comment that now reads false.\n\nSecond round: Second lens on the fix batch at 70f45b3: nothing new. The only matchers this batch adds are the case-blind site.css fitness patterns.\n\n**Shapes run.** I ran them through the project's own loadRules and fires on the shapes the CSS format allows:\n- CRLF and a lone CR line ending\n- a BOM before the selector\n- a form feed between colon and value\n- tabs, with the property, colon and value each on its own line\n- a minified rule with no semicolon\n- upper-case `position\\r\\n:\\r\\n\\tSTICKY`\n- `border-image: Linear-Gradient(...)` and the legacy `-webkit-gradient(...)`\n\nAll fire. The look-alikes `background-position: center; background-attachment: fixed` and `text-overflow: ellipsis; overflow-wrap: anywhere` stay quiet.\n\n**The rest of the batch.**\n- The site.css change is a `:not(.back)` scope. The only other link inside .meta (a.permalink) keeps --ink-muted.\n- The two planted tests call existing helpers on fixed inputs.\n- There is no lock, no partial-failure path and no new caller boundary in this diff.\n\nThe text finding from the first round (rule_spellings.json:31, 'lintStylesheet refuses unreadable shapes') stands; nothing else to file.\n\nReading pass: I read internal/fitnessrules/sl022_case_test.go lines 1-26 and internal/server/branch_back_link_test.go lines 1-25 in full. Both are this review's own planted tests, copied in verbatim.\n\n- **TestSiteCSSRulesIgnoreLetterCase**: loads the real fitness.yaml through loadRules and repoRoot. It fails fatally on a missing rule or a pattern Go cannot compile, and requires each of the three SL-022 rules to fire on an upper-case spelling.\n- **TestBranchBackLinkIsTheLinkColour**: seeds the look world, visits the reader branch page at 1280 in light and dark, and compares a.back's computed colour with the --anchor token.\n\nBoth passed on 70f45b3 in the earlier runs. Nothing new to file. The text finding from the first round of this re-check (rule_spellings.json:31) stands.",
+ "payload": {
+  "status": "complete",
+  "verdict": "clean",
+  "summary": "Re-check of the fix batch at 70f45b3. Both defects on the card are fixed.\n\n**O-026 (Back link colour).** site.css:128-129 now reads `.meta a:not(.back)` and `.meta a:not(.back):hover`, so the branch page's a.back takes --anchor in both schemes and a.permalink stays muted. TestBranchBackLinkIsTheLinkColour is the planted test verbatim and passes. go test ./internal/server passes whole, including TestEveryScreenIsDesigned, the stylesheet tests and the frame tests.\n\n**O-028 (case-blind fitness patterns).** fitness.yaml:632, 637-638 and 643 now carry (?i). The gradient pattern also catches image-set( and cross-fade(, a widening the builder declared. TestSiteCSSRulesIgnoreLetterCase is the planted test verbatim and passes. TestRuleSpellingsCorpus and TestRulesHoldOnTheTree pass. In a scratch clone with the pre-fix fitness.yaml put back, the corpus failed exactly 16 of the new rows (sideways-f009..f012/f015/f016, gradient-f005..f007/f009..f011, sticky-f005..f007/f009) and the planted test failed all three cases. That is the class corpus failing before the fix, as required.\n\n**Fitness check.** The engine's strict parser (Fitness op=check) reports all 48 rules holding, which settles the builder's lesson-#971 follow-up.\n\n**One text finding.** The new bounded_by entry at rule_spellings.json:31 says 'lintStylesheet refuses unreadable shapes'. It does not: an overlay run returned [] for a nested rule, a backslash-escaped property and a comment inside a property name. Only probe.js's computed check on the seeded screens backs these patterns up. The fix is the wording only.\n\nNothing in the fix reaches another caller, test or comment that now reads false.\n\nSecond round: Second lens on the fix batch at 70f45b3: nothing new. The only matchers this batch adds are the case-blind site.css fitness patterns.\n\n**Shapes run.** I ran them through the project's own loadRules and fires on the shapes the CSS format allows:\n- CRLF and a lone CR line ending\n- a BOM before the selector\n- a form feed between colon and value\n- tabs, with the property, colon and value each on its own line\n- a minified rule with no semicolon\n- upper-case `position\\r\\n:\\r\\n\\tSTICKY`\n- `border-image: Linear-Gradient(...)` and the legacy `-webkit-gradient(...)`\n\nAll fire. The look-alikes `background-position: center; background-attachment: fixed` and `text-overflow: ellipsis; overflow-wrap: anywhere` stay quiet.\n\n**The rest of the batch.**\n- The site.css change is a `:not(.back)` scope. The only other link inside .meta (a.permalink) keeps --ink-muted.\n- The two planted tests call existing helpers on fixed inputs.\n- There is no lock, no partial-failure path and no new caller boundary in this diff.\n\nThe text finding from the first round (rule_spellings.json:31, 'lintStylesheet refuses unreadable shapes') stands; nothing else to file.\n\nReading pass: I read internal/fitnessrules/sl022_case_test.go lines 1-26 and internal/server/branch_back_link_test.go lines 1-25 in full. Both are this review's own planted tests, copied in verbatim.\n\n- **TestSiteCSSRulesIgnoreLetterCase**: loads the real fitness.yaml through loadRules and repoRoot. It fails fatally on a missing rule or a pattern Go cannot compile, and requires each of the three SL-022 rules to fire on an upper-case spelling.\n- **TestBranchBackLinkIsTheLinkColour**: seeds the look world, visits the reader branch page at 1280 in light and dark, and compares a.back's computed colour with the --anchor token.\n\nBoth passed on 70f45b3 in the earlier runs. Nothing new to file. The text finding from the first round of this re-check (rule_spellings.json:31) stands.",
+  "matches_design": true,
+  "findings": [
+   {
+    "id": "t1",
+    "severity": "minor",
+    "dimension": "contract-gaps",
+    "nature": "text",
+    "file": "internal/fitnessrules/testdata/rule_spellings.json",
+    "line": 31,
+    "claim": "The bounded_by entry this fix added for the class 'spellings of a banned CSS declaration the site.css fitness patterns do not match' says the unbounded members (a comment or escape inside a property name, nesting) are caught because 'lintStylesheet refuses unreadable shapes'. That is false. lintStylesheet has no nesting or unreadable-shape code: stylesheet_test.go has no match for nest or unreadable, and lesson #1018 records that SC-059 to SC-061, which would have added one, were dropped. An overlay run of lintStylesheet returned [] for `.site-header { color: var(--paper); & > nav { position: sticky; top: 0; } }`, for `posi\\tion: sticky;` and for `position/**/: sticky;`. The fitness patterns miss the escape and comment spellings. Only probe.js's computed check on the seeded screens backs them up, and the entry overstates the guard.",
+    "evidence": "internal/fitnessrules/testdata/rule_spellings.json:31 bounded_by 'site.css banned declarations (SL-022 IN-m2)'. Overlay test TestZZLintOnUnreadableShapes logged lintStylesheet(...) = [] for all three shapes.",
+    "fix": "Reword the tail of the entry: 'Not bounded: a CSS comment or a backslash escape inside a property name, a value built through var(), and nesting; lintStylesheet does not refuse these shapes (SC-059 to SC-061 were dropped), so only probe.js, which reads the computed overflow-x and position of every box on the seeded screens, refuses a spelling these patterns miss.'",
+    "quote": {
+     "path": "internal/fitnessrules/testdata/rule_spellings.json",
+     "line": 31,
+     "text": "Not bounded: a CSS comment or a backslash escape inside a property name, a value built through var(), and nesting; lintStylesheet refuses unreadable shapes"
+    }
+   }
+  ],
+  "obligations": [
+   {
+    "key": "O-001",
+    "discharged": "yes",
+    "evidence": "Unchanged since my first pass. site.css .replies uses 18 px literal lengths. In this tree TestThreadFitsPhoneWidth passes and TestEveryScreenIsDesigned measures the cap at 360."
+   },
+   {
+    "key": "O-002",
+    "discharged": "yes",
+    "evidence": "look_test.go captureTop and coverageKinds are unchanged. Delete sits in .overview in admin_report.html. TestEveryScreenIsDesigned passes on 70f45b3."
+   },
+   {
+    "key": "O-003",
+    "discharged": "yes",
+    "evidence": "The 'reports unavailable' states are unchanged in look_test.go. The 503 panel was seen in the artifact on my first pass."
+   },
+   {
+    "key": "O-004",
+    "discharged": "yes",
+    "evidence": "TestFrameOracleSeesADroppedCanvas passes on 70f45b3. The site.css iframe rule still holds the one Canvas declaration."
+   },
+   {
+    "key": "O-005",
+    "discharged": "yes",
+    "evidence": "frame_test.go self-check unchanged. TestReportFrameKeepsItsOwnCanvas passes."
+   },
+   {
+    "key": "O-006",
+    "discharged": "yes",
+    "evidence": "No template changed in this batch. go test ./internal/server passes on the fixed tree."
+   },
+   {
+    "key": "O-007",
+    "discharged": "yes",
+    "evidence": "TestEveryScreenIsDesigned (375 mobile, details opened) passes on 70f45b3."
+   },
+   {
+    "key": "O-008",
+    "discharged": "yes",
+    "evidence": "TestEveryScreenIsDesigned dark pass is unchanged and passes. The Back link now uses --anchor, which passes the contrast checks."
+   },
+   {
+    "key": "O-009",
+    "discharged": "yes",
+    "evidence": "TestLookProbeSeesTheStylesheetBeforeTheDesign passes on 70f45b3."
+   },
+   {
+    "key": "O-010",
+    "discharged": "yes",
+    "evidence": "Measured on my first pass (459/1132, 40.5%). This batch changes two selectors only."
+   },
+   {
+    "key": "O-011",
+    "discharged": "yes",
+    "evidence": "No colour token changed in this batch. TestReportScriptsNeverRun passed in the full server package run."
+   },
+   {
+    "key": "O-012",
+    "discharged": "yes",
+    "evidence": "Long-title states unchanged in look_test.go. TestEveryScreenIsDesigned passes."
+   },
+   {
+    "key": "O-013",
+    "discharged": "yes",
+    "evidence": "probe.js overlap check unchanged. TestLookProbeSeesWhatTheDesignForbids passes on 70f45b3."
+   },
+   {
+    "key": "O-014",
+    "discharged": "cannot-tell",
+    "evidence": "Owed to validate-slice. The engine capture behaviour is in taad_v3 screenlook.py, outside this repository."
+   },
+   {
+    "key": "O-015",
+    "discharged": "cannot-tell",
+    "evidence": "Owed to validate-slice. Heights at 390 are not measured in this repository; the 3900 px margin in look_test.go is unchanged."
+   },
+   {
+    "key": "O-016",
+    "discharged": "yes",
+    "evidence": "site.css .sheet min-inline-size 62% and .ledger 60% unchanged. The wrap_test.go tests pass in the server run."
+   },
+   {
+    "key": "O-017",
+    "discharged": "yes",
+    "evidence": "look_test.go per-(state, kind) coverage under 3900 and the reader height checks are unchanged and pass."
+   },
+   {
+    "key": "O-018",
+    "discharged": "yes",
+    "evidence": ".taad/slices/SL-022/checks/run-e014-line.ps1 unchanged. I ran line 2 on my first pass: exit 0."
+   },
+   {
+    "key": "O-019",
+    "discharged": "yes",
+    "evidence": "build-slice-1.json screens with the steps Delete, Remove and Reply, as read on my first pass."
+   },
+   {
+    "key": "O-020",
+    "discharged": "yes",
+    "evidence": "fitness.yaml:638 now reads '(?i)background-image\\s*:', still lookahead-free. gradient-f002 and gradient-f005/f007 fire."
+   },
+   {
+    "key": "O-021",
+    "discharged": "yes",
+    "evidence": "frame_test.go rect.left<24 guard unchanged. TestFrameOracleSeesAFrameTooNearTheEdge passes."
+   },
+   {
+    "key": "O-022",
+    "discharged": "yes",
+    "evidence": "probe.js iframe corners and rail intersection unchanged. The planted rail case passes."
+   },
+   {
+    "key": "O-023",
+    "discharged": "yes",
+    "evidence": "probe.js computed overflow and position checks unchanged. The fitness overflow and position patterns are now also case-blind (fitness.yaml:632, 643)."
+   },
+   {
+    "key": "O-024",
+    "discharged": "yes",
+    "evidence": "probe.js closed-details own-summary rule, dt/dd/iframe and no [hidden] skip are all unchanged."
+   },
+   {
+    "key": "O-025",
+    "discharged": "yes",
+    "evidence": "look_test.go 80-character slug and 360 pass for the long-title admin states unchanged."
+   },
+   {
+    "key": "O-026",
+    "discharged": "yes",
+    "evidence": "internal/server/static/site.css:128-129 `.meta a:not(.back) { color: var(--ink-muted); }` / `.meta a:not(.back):hover { color: var(--ink); }`. internal/server/branch_back_link_test.go is verbatim, and go test -run ^TestBranchBackLinkIsTheLinkColour$ ./internal/server passes on 70f45b3."
+   },
+   {
+    "key": "O-027",
+    "discharged": "no",
+    "evidence": "Waived to SC-069 by decision, not acted on here. wrap_test.go:26 zeroBasisRE and :83 are unchanged, so the gap the obligation names remains. That is consistent with the waiver, and nothing is owed on this slice."
+   },
+   {
+    "key": "O-028",
+    "discharged": "yes",
+    "evidence": "corpus: internal/fitnessrules/testdata/rule_spellings.json (29 new rows sideways-f009..f016/q006..q008, gradient-f005..f011/q004..q005, sticky-f005..f009/q004..q006, and a bounded_by entry at line 31). fitness.yaml:632, 637, 638 and 643 carry (?i). internal/fitnessrules/sl022_case_test.go is verbatim and passes. In a scratch clone with the pre-fix fitness.yaml, 16 corpus rows and all 3 planted cases failed. The bounded_by wording has a false clause (finding t1, text only)."
+   }
+  ],
+  "cases": [
+   {
+    "key": "C-001",
+    "exercised": "yes",
+    "evidence": "As on the first pass. TestThreadFitsPhoneWidth plus the 360 Chrome pass on the capped thread states, both passing on 70f45b3."
+   },
+   {
+    "key": "C-002",
+    "exercised": "yes",
+    "evidence": "The 'owner admin report' state with 14 moderation cards; the delete summary is not exempt from the per-state coverage check."
+   },
+   {
+    "key": "C-003",
+    "exercised": "yes",
+    "evidence": "The closed-store harness renders the 503 panel (artifact seen on the first pass)."
+   },
+   {
+    "key": "C-004",
+    "exercised": "yes",
+    "evidence": "TestFrameOracleSeesADroppedCanvas strips Canvas and requires lost in both schemes; passes."
+   },
+   {
+    "key": "C-005",
+    "exercised": "yes",
+    "evidence": "TestReportFrameKeepsItsOwnCanvas self-check: dark #0f1724 against #121212."
+   },
+   {
+    "key": "C-006",
+    "exercised": "yes",
+    "evidence": "No template changed in this batch. The server package passes on 70f45b3, and the full suite passed on the first pass."
+   },
+   {
+    "key": "C-007",
+    "exercised": "yes",
+    "evidence": "TestEveryScreenIsDesigned at a 375 mobile viewport with every details opened."
+   },
+   {
+    "key": "C-008",
+    "exercised": "yes",
+    "evidence": "Dark pass with trays open, current tab and Author badge."
+   },
+   {
+    "key": "C-009",
+    "exercised": "yes",
+    "evidence": "TestLookProbeSeesTheStylesheetBeforeTheDesign passes."
+   },
+   {
+    "key": "C-010",
+    "exercised": "yes",
+    "evidence": "E-014 line 2 run on the first pass: 40.5%. This batch changes two selectors only."
+   },
+   {
+    "key": "C-011",
+    "exercised": "yes",
+    "evidence": "TestReportScriptsNeverRun passes in the server package run."
+   },
+   {
+    "key": "C-012",
+    "exercised": "yes",
+    "evidence": "Long-title states with the 60-character title and 80-character slug."
+   },
+   {
+    "key": "C-013",
+    "exercised": "yes",
+    "evidence": "Overlap probe and planted cases pass."
+   },
+   {
+    "key": "C-014",
+    "exercised": "no",
+    "evidence": "Not owed; nothing renders 320. The deferral reason still holds."
+   }
+  ],
+  "drift": [],
+  "second_round": {
+   "run_id": 12630,
+   "filed": 0
+  },
+  "reading_pass": {
+   "state": "landed",
+   "why": [
+    "unseen changed hunks"
+   ],
+   "lens": "contracts",
+   "cut_off": false,
+   "cut_runs": {
+    "line": false,
+    "inputs": false,
+    "any": false
+   },
+   "run_id": 12631,
+   "session": "01f9a92e-f3d1-46ec-beba-b8e7a20f6d05",
+   "resumed": true,
+   "asked": [
+    {
+     "path": "internal/fitnessrules/sl022_case_test.go",
+     "kind": "src",
+     "state": "partly-opened",
+     "why": "unseen changed hunks",
+     "hunks": [
+      [
+       1,
+       26
+      ]
+     ],
+     "scopes": [
+      {
+       "line": null,
+       "header": null
+      }
+     ],
+     "read": [
+      1,
+      26
+     ],
+     "header": null,
+     "line": null,
+     "whole_file": false
+    },
+    {
+     "path": "internal/server/branch_back_link_test.go",
+     "kind": "src",
+     "state": "partly-opened",
+     "why": "unseen changed hunks",
+     "hunks": [
+      [
+       1,
+       25
+      ]
+     ],
+     "scopes": [
+      {
+       "line": null,
+       "header": null
+      }
+     ],
+     "read": [
+      1,
+      25
+     ],
+     "header": null,
+     "line": null,
+     "whole_file": false
+    }
+   ],
+   "asked_hunks": 2,
+   "named": [],
+   "before": {
+    "read_whole": 0,
+    "changed": 5,
+    "listed": 5
+   },
+   "filed": 0,
+   "read_after": 2,
+   "still_unread": []
+  },
+  "unread_measured": {
+   "measured": true,
+   "why": "",
+   "changed": 5,
+   "read_whole": 2,
+   "deleted": [],
+   "runs": [
+    12624,
+    12629,
+    12630,
+    12631
+   ],
+   "range": {
+    "base": "7179cd5cd11d151829366e1a44d20bdf86fb14cc",
+    "head": "70f45b34ec29d34d24a217265688253c6d85ce4c",
+    "source": "commits",
+    "hunk_base": "e169096b0ce42e53ad586efa0d65c073396a3a52",
+    "hunk_base_from": "the earlier review's scope"
+   },
+   "items": [
+    {
+     "path": ".taad/fitness.yaml",
+     "state": "partly-opened",
+     "section": "lines 1-644 of 644",
+     "reason": "seen only through a shell command: get-content, git diff (before the build), git log",
+     "size_lines": 644,
+     "hunks": []
+    },
+    {
+     "path": "internal/fitnessrules/testdata/rule_spellings.json",
+     "state": "partly-opened",
+     "section": "lines 1-795 of 795",
+     "reason": "seen only as 1 Grep line; seen only through a shell command: git diff (before the build), git log",
+     "size_lines": 795,
+     "hunks": []
+    },
+    {
+     "path": "internal/server/static/site.css",
+     "state": "partly-opened",
+     "section": "lines 128-129 of 324",
+     "reason": "a Read returned only part of it; seen only as 2 Grep lines; seen only through a shell command: git log, sl022-cr-219478026; 3 returned lines differ from the reviewed file (read before it changed)",
+     "size_lines": 324,
+     "hunks": []
+    }
+   ],
+   "notes": []
+  }
+ }
+}

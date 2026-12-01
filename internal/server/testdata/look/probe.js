@@ -8,9 +8,13 @@
       return { bg: s.backgroundColor, bs: s.borderTopStyle, bw: s.borderTopWidth, bc: s.borderTopColor, r: s.borderTopLeftRadius,
         color: s.color, display: s.display, bbs: s.borderBottomStyle, bbc: s.borderBottomColor };
     };
-    return { a: paint(get("a")), button: paint(get("button")), text: paint(get("text")), select: paint(get("select")),
+    const out = { a: paint(get("a")), button: paint(get("button")), text: paint(get("text")), select: paint(get("select")),
       textarea: paint(get("textarea")), file: paint(get("file"), "::file-selector-button"), summary: paint(get("summary")),
-      th: paint(get("th")), td: paint(get("td")) };
+      th: paint(get("th")), td: paint(get("td")), img: paint(get("img")), iframe: paint(get("iframe")) };
+    // The overflow the browser gives each kind of element itself (a textarea scrolls, an iframe clips), so
+    // look() can tell a box the stylesheet made scroll or clip from one the browser always draws that way.
+    for (const k of Object.keys(out)) out[k].ox = getComputedStyle(get(k)).overflowX;
+    return out;
   },
 
   // The drawn avatars of the page, in document order.
@@ -180,7 +184,7 @@
         }
       }
 
-      // A page-head action that is not the primary one is the neutral button, never the ink or the danger fill.
+      // A page-head action that is not the primary one is the neutral button, never the accent or the danger fill.
       for (const el of document.querySelectorAll(".page-head form button:not(.primary)")) {
         if (!visible(el)) continue;
         seen["neutral page-head action"] = (seen["neutral page-head action"] || 0) + 1;
@@ -188,7 +192,7 @@
         if (s.backgroundColor === t.accent || s.backgroundColor === t.danger) bad("role", el, "a neutral page-head action has the fill " + s.backgroundColor);
       }
 
-      // The admin sidebar is drawn on the admin pages and on no other page, once, with
+      // The admin tab strip is drawn on the admin pages and on no other page, once, with
       // its current item marked. At phone width it is one row of three, inside the width.
       const navs = document.querySelectorAll("nav.admin-nav");
       const wantNav = args.adminNav ? 1 : 0;
@@ -220,7 +224,71 @@
       stats.atCap = atCap;
       stats.details = document.querySelectorAll("details").length;
       stats.toggles = document.querySelectorAll("button.toggle").length;
-    }
+
+      // The page-top of the first drawn instance of each kind of control the caller names, and the page's
+      // height: what the engine's 4000 px picture can see of the screen as it loads.
+      stats.tops = {};
+      for (const [name, sel] of Object.entries(args.kinds || {})) {
+        for (const el of document.querySelectorAll(sel)) {
+          if (!visible(el)) continue;
+          stats.tops[name] = Math.round(el.getBoundingClientRect().top + scrollY);
+          break;
+        }
+      }
+      stats.height = de.scrollHeight;
+
+      // (h) no box scrolls or clips sideways inside itself, and nothing is fixed or sticky. Computed values, so
+      // every spelling of the CSS is caught. A body clips by design (.body is pre-wrap and breaks anywhere, so it
+      // never cuts text), and a textarea, an iframe, an image or a file picker is drawn that way by the browser:
+      // each is compared with the same element on bare.html, which has no stylesheet.
+      const ownOverflow = (el) => {
+        const tag = el.tagName;
+        const key = tag === "A" ? "a" : tag === "INPUT" ? ((el.getAttribute("type") || "text") === "file" ? "file" : "text") : tag.toLowerCase();
+        return args.bare[key] ? args.bare[key].ox : "visible";
+      };
+      for (const el of document.body.querySelectorAll("*")) {
+        if (el.getClientRects().length === 0 || el.tagName === "OPTION") continue;
+        const s = getComputedStyle(el);
+        if (s.position === "fixed" || s.position === "sticky") bad("position", el, "is " + s.position + ": a band over the page covers the target of a fragment");
+        if (s.overflowX !== "visible" && s.overflowX !== ownOverflow(el) && !el.matches(".body")) bad("overflow", el, "has overflow-x " + s.overflowX + ": a box that scrolls or clips sideways hides what does not fit");
+      }
+
+      // (i) nothing is drawn on top of anything else, and the report frame has no rail card on it.
+      const overlapSel = "a, button, input, select, textarea, summary, label, h1, h2, h3, p, li, th, td, time, .meta, .byline, dt, dd, iframe";
+      const rails = [...document.querySelectorAll(".rail, .rail *")];
+      for (const f of document.querySelectorAll("iframe")) {
+        if (!visible(f)) continue;
+        const fr = f.getBoundingClientRect();
+        for (const el of rails) {
+          for (const r of el.getClientRects()) {
+            const w = Math.min(fr.right, r.right) - Math.max(fr.left, r.left), h = Math.min(fr.bottom, r.bottom) - Math.max(fr.top, r.top);
+            if (w > 2 && h > 2) { bad("overlap", f, "is covered by the rail's " + path(el) + " (" + w.toFixed(0) + " x " + h.toFixed(0) + " px)"); break; }
+          }
+        }
+      }
+      let probed = 0;
+      for (const el of document.body.querySelectorAll(overlapSel)) {
+        if (!visible(el) || (el.tagName === "INPUT" && el.type === "hidden")) continue;
+        // Inside a closed details only its own summary is drawn.
+        const closed = el.closest("details:not([open])");
+        if (closed) { const own = closed.querySelector(":scope > summary"); if (!(own && own.contains(el))) continue; }
+        el.scrollIntoView({ block: "center", inline: "nearest" });
+        probed++;
+        for (const r of el.getClientRects()) {
+          if (r.width < 4 || r.height < 4) continue;
+          const pts = [[r.left + r.width / 2, r.top + r.height / 2]];
+          if (el.tagName === "IFRAME") pts.push([r.left + 6, r.top + 6], [r.right - 6, r.top + 6], [r.left + 6, r.bottom - 6], [r.right - 6, r.bottom - 6]);
+          let covered = null;
+          for (const [x, y] of pts) {
+            if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
+            const hit = document.elementFromPoint(x, y);
+            if (hit && hit !== el && !el.contains(hit) && !hit.contains(el)) { covered = [hit, x, y]; break; }
+          }
+          if (covered) { bad("overlap", el, "is covered by " + path(covered[0]) + " at (" + Math.round(covered[1]) + "," + Math.round(covered[2]) + ")"); break; }
+        }
+      }
+      window.scrollTo(0, 0);
+      stats.overlapProbed = probed;    }
 
     // (d) contrast: 4.5 for every text, 3 for every filled or bordered control.
     let minText = 99, texts = 0, controls = 0;
@@ -241,7 +309,7 @@
     const controlSel = "a[href], button, input, select, textarea";
     for (const el of document.body.querySelectorAll(controlSel)) {
       if (!visible(el) || el.disabled || (el.tagName === "INPUT" && (el.type === "hidden" || el.type === "checkbox" || el.type === "radio"))) continue;
-      // The sidebar marks its current page with weight and a tint: that is state, not a
+      // The tab strip marks its current page with weight, a tint and an underline: that is state, not a
       // control's boundary, and the link's own text is judged for 4.5:1 above.
       if (el.matches(".admin-nav a")) continue;
       const edge = (s) => {

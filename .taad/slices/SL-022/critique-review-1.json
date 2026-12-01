@@ -1,0 +1,80 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-022",
+ "stage": "critique-review",
+ "attempt": 1,
+ "at": "2026-12-01T01:35:16.092Z",
+ "head": "66973e5254a7ca3ef8632185959a35508beaf9a7",
+ "run_id": 12616,
+ "summary": "All seven first-review findings hold at the severity filed. The tree, the spikes and the survey's own numbers back each one. For example, the survey's probe count 'danger summary of .delete':16 is 2 admin-report states × 2 widths × 2 schemes × 2 passes. That confirms M2: Delete is already drawn on the 2592 px draft state, so the 'at least one state' coverage check cannot fail. The approach itself is sound: keep the pinned markup, rewrite site.css under the unchanged lint, and add a few wrappers. It is the cheapest route the brief allows, and a spike measured it at 0 failures out of 513 tests for the reorder. Both imported preconditions are now settled. Precondition 1 (details stay as loaded) holds: M4 read the engine source, and it only opens a <details> when a declared step clicks it. Precondition 2 (heights do not grow from 375 to 390) holds within a few px: tall pages lay out at 375 behind the 15 px scrollbar, and only vw units differ. If either failed, the 4000 px coverage bound would stop matching what the engine photographs, and M2's 3900 margin is the cushion for that. Three minor gaps were missed. (1) The design's own CSS fitness regexes can be dodged by equivalent CSS spellings (CC-001). (2) The adopted overlap probe never checks <summary> controls of closed <details> where the page draws them as loaded, and it skips dt/dd. (3) The long-title states give the test report a long title but leave its slug short, though the slug is drawn unbroken in mono.",
+ "payload": {
+  "status": "complete",
+  "verdict": "extend",
+  "summary": "All seven first-review findings hold at the severity filed. The tree, the spikes and the survey's own numbers back each one. For example, the survey's probe count 'danger summary of .delete':16 is 2 admin-report states × 2 widths × 2 schemes × 2 passes. That confirms M2: Delete is already drawn on the 2592 px draft state, so the 'at least one state' coverage check cannot fail. The approach itself is sound: keep the pinned markup, rewrite site.css under the unchanged lint, and add a few wrappers. It is the cheapest route the brief allows, and a spike measured it at 0 failures out of 513 tests for the reorder. Both imported preconditions are now settled. Precondition 1 (details stay as loaded) holds: M4 read the engine source, and it only opens a <details> when a declared step clicks it. Precondition 2 (heights do not grow from 375 to 390) holds within a few px: tall pages lay out at 375 behind the 15 px scrollbar, and only vw units differ. If either failed, the 4000 px coverage bound would stop matching what the engine photographs, and M2's 3900 margin is the cushion for that. Three minor gaps were missed. (1) The design's own CSS fitness regexes can be dodged by equivalent CSS spellings (CC-001). (2) The adopted overlap probe never checks <summary> controls of closed <details> where the page draws them as loaded, and it skips dt/dd. (3) The long-title states give the test report a long title but leave its slug short, though the slug is drawn unbroken in mono.",
+  "assessments": [
+   {
+    "finding": "M1",
+    "classification": "valid",
+    "note": "The mechanics check out. An iframe at width:100% is a compressible replaced element, so its min-content contribution is about 0, and the .sheet's automatic minimum is about the 2 px border. Line-breaking then sees about 2 + 320 + gap ≤ 343 at 375, so the items do not wrap, and the leftover space gives the frame about 7 px (about 62 px at 430). Every Layout's recipe needs min-inline-size on the not-sidebar item, and the design's recalled outside_claim leaves it out. Nothing in the rig would catch it. frame_test runs only at 1280. Fit reads scrollWidth, and a squeezed frame does not overflow. The probe does not measure the frame's width. This is the main reading surface on phones and it would fail silently, so major is right."
+   },
+   {
+    "finding": "M2",
+    "classification": "valid",
+    "note": "The survey's own probe counts confirm the premise. 'danger summary of .delete':16 and 'danger delete':16 equal 2 states (published and draft admin report) × 2 widths × 2 schemes × 2 passes. So the Delete summary is drawn on 'owner admin report of a draft', which measures 2592/2317 px (spike 5). The 'at least one state' rule is satisfied whether or not Delete moves. The design's case says it 'fails if the move into the overview is undone or pushed down', and that is false. This check is the only mechanical guard for a blind spot that was measured, and SL-021's screen check saw Delete was missing and still passed. Major is right."
+   },
+   {
+    "finding": "M3",
+    "classification": "valid",
+    "note": "The design calls E-014 lines 2–5 and 7 existing, runnable bodies. They are the 'unchanged' target, the 'no test under tests/acceptance changes' claim, the 35% rename trigger, the aria-current allowance and deleteAsksTwice. The survey never quotes or mentions E-014. If the -run pattern matches nothing in the existing headless package, the e014_2 command exits 0, which is a vacuous pass. Without it, the rename trigger cannot be measured during build. Validate would catch the failure, but only after a full build, so major rather than blocker. The finding correctly sends this back to build-check."
+   },
+   {
+    "finding": "M4",
+    "classification": "valid",
+    "note": "In the 'details open' pass, probe.js already checks the open tray's danger fill, danger summary text and contrast, so the styling itself is partly held. What nothing holds is the screen check's design judgment of open trays and open Reply forms. The design's Screen-check contract says 'Delete and its tray are within the first screenful', which implies the tray will be judged. It never will be without declared steps. SL-021 has the same recorded gap. The fix is cheap and the claim is false, so major stands. It also settles precondition 1 from the engine source."
+   },
+   {
+    "finding": "m1",
+    "classification": "valid",
+    "note": "RE2 has no lookahead, and rules_test.go's skip-and-log path is cited. The rule holds only in the engine's Fitness check, not in `go test ./...`. Banning `background-image\\s*:` outright is the right fix. Minor is right."
+   },
+   {
+    "finding": "m2",
+    "classification": "valid",
+    "note": "The contradiction is real. phone_test's wrap() treats body as a thread box, and the thread contract fixes main's padding at 1rem or none with no horizontal margin. So the frame's '≥24 px from the left at 1280' can only be met through main's auto margin, which the contract text forbids literally. If the builder reads it literally, the outside patch lands off-image (#000000) and the new self-check passes falsely. TestFrameOracleSeesADroppedCanvas still catches a dropped Canvas through its inside-versus-alone comparison, so only a redundant guard goes blind. Minor is right."
+   },
+   {
+    "finding": "m3",
+    "classification": "valid",
+    "note": "The rail is the new neighbour of the frame, and the probe's selector leaves out iframe. elementFromPoint over an uncovered frame returns the iframe itself, so adding it costs nothing and cannot raise false lines. Overlap between flex items needs negative margins or positioning to happen, so this is speculative. Minor is right."
+   }
+  ],
+  "missed": [
+   {
+    "dimension": "cross-cutting-conformance",
+    "severity": "minor",
+    "claim": "Two of the design's three new site.css fitness rules can be dodged by equivalent CSS spellings (CC-001). The rule 'no box scrolls sideways inside itself' (`overflow(-x|-inline)?\\s*:\\s*(auto|scroll)`) does not match `overflow-y: auto|scroll|hidden` or `overflow-block: …`. Under CSS Overflow 3, a non-visible overflow-y turns overflow-x: visible into auto, so a height-capped feedback inbox or moderation list becomes a sideways scroll box. It also misses `overflow: overlay`, which Chrome treats as auto. The rule 'no band is fixed or sticky' (`position\\s*:\\s*(fixed|sticky)`) does not match `position: -webkit-sticky`, which Chrome still accepts. The design's reason for that rule is that the overlap probe scrolls every element to the viewport centre and so cannot see a covering band. That makes the regex the only guard.",
+    "evidence": "Design architecture_rules: must_not_match `overflow(-x|-inline)?\\s*:\\s*(auto|scroll)` and `position\\s*:\\s*(fixed|sticky)`. lintStylesheet bans neither overflow nor position, so these rules are the only static guard. The no-sticky rule's 'because' says the overlap probe never sees the covering.",
+    "fix": "Hold both rules at runtime in probe.js look(). Report any element other than textarea whose getComputedStyle overflowX is auto or scroll, and any element whose computed position is fixed or sticky. Computed values catch every spelling. Keep the regexes as a cheap pre-filter, widened to `overflow(-[a-z]+)?\\s*:[^;}]*\\b(auto|scroll|overlay)\\b` and `position\\s*:\\s*(-webkit-)?(fixed|sticky)`.",
+    "route": "re-derivation"
+   },
+   {
+    "dimension": "test-coverage",
+    "severity": "minor",
+    "claim": "The design adopts the spike's overlap check 'as is', including the spike's deviation 2. In the closed pass, `el.closest('details:not([open])')` matches a <summary> through its own parent <details>, so every Reply, Remove, Block and Delete summary is skipped in the as-loaded layout. They are probed only in the 'details open' pass, and the design moves them there ('an open details becomes block'). The new inline comment-action row and the Delete tile, in the state the engine photographs, are never checked for text covered by another box. E-014 line 3 judges only controls against controls. The selector also leaves out dt/dd, so the new Details tile's dl (slug, status, size, SHA-256) is not probed in either pass.",
+    "evidence": "Spike overlap-check-quiet-on-current-look, deviation 2: 'a closed details' own summary is skipped in the closed pass. It is checked in the details open pass.' Design Probe additions: 'It skips elements that are … inside a closed details'. Design Templates-restyled: 'Comment actions (Reply, Remove, the replies toggle) run inline on one row, and an open details becomes block'. Design Admin report screen: Details tile built from the unchanged dl.",
+    "fix": "Skip an element only when it is inside a closed <details> and is not that details' own summary, for example `const d = el.closest('details:not([open])'); if (d && !d.querySelector(':scope > summary')?.contains(el)) continue;`. Add dt and dd to the probed selector, along with iframe (m3).",
+    "route": "re-derivation"
+   },
+   {
+    "dimension": "missing-edge-cases",
+    "severity": "minor",
+    "claim": "The long-title states (report, all reports, admin, admin report) give the test report a 60-character unbroken title but leave its slug unspecified. The redraw draws the slug unbroken in mono in the admin report's Details tile, and mono glyphs are wider than the proportional face. The design's own fitness rationale names '80-character slugs' as a production shape that no test looks at. The existing look states use short slugs (e004-look, draft, x), so no state would catch the Details tile or the admin table overflowing at 360–430 px.",
+    "evidence": "Design Look rig additions: 'one published report whose title is a single 60-character word'. Design Admin report screen: 'a Details tile (slug, status pill, first published, size, SHA-256 in mono)'. Architecture rule 'no box … scrolls sideways', because: '80-character slugs, 200-character titles, wide tables … in production, where no test looks'.",
+    "fix": "Give the long-title harness's report a slug at the maximum length upload accepts, or at least 60 unbroken characters. The four long-title states then also hold the mono slug at 375 and 360 under the existing fit check.",
+    "route": "re-derivation"
+   }
+  ],
+  "frame_challenged": false,
+  "notes": "The first reviewer was well calibrated on this slice. Every finding is tied to a source line or a spike number, including the engine source outside the repo (M4). Severities track consequence: the four majors are silent failures or vacuous guards, and the three minors have a backstop. I found no inflation. Its blind spot was the one CC-001 targets. It caught the RE2 lookahead in a new fitness rule (m1) but did not test the same rules against equivalent CSS spellings (computed overflow coupling, overlay, -webkit-sticky). It also accepted the spike's overlap check 'as is' without reading the spike's stated deviations, one of which drops the closed-state summaries the redraw relays out. On the frame: keeping all 131 markup pins and redrawing through CSS plus nine wrappers is the cheapest measured route. The brief allows markup changes but does not require them, so the approach stands."
+ }
+}

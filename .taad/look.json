@@ -1,364 +1,374 @@
 {
- "character": "A personal blog for one author's long-form HTML reports, read for pleasure by a small circle who come back to talk about them. Warm paper, soft ink and a serif voice for everything that is read (titles, comments, letters to the author); a quiet system sans for everything that is used (navigation, buttons, dates, hints). One deep pine accent marks only what can be clicked. The report sits on the page like a sheet laid on paper, and the comments read as people talking, not as a form. The admin is the same house's back office for one expert: the same paper and serif page titles, sans everywhere else, hairline cards, list-first pages with the main action at the top right. Danger is rare and unmistakable.",
+ "character": "A reading room for one author's long-form HTML reports, visited by a small circle who read closely and come back to talk about them. The report is a document laid on a cool slate desk and gets the most room the screen has. Beside it sit two quiet instrument cards: the reactions, and a private note to the author. Below it, the conversation runs in a measured column. Everything else keeps out of the way: one sans family, heavy left-aligned headings, one cobalt accent only on what can be pressed, flat white panels with hairline edges, 6 px corners, no pills, no shadows, and danger as the only warm colour. The admin is the same building's back office for one expert: the header band continues into a tab strip, pages are ledgers of entries, tiles and paired columns, and machine facts (slugs, hashes, UTC times) are set in mono.",
  "colours": [
   {
    "name": "--bg",
-   "light": "#faf8f4",
-   "dark": "#171513",
-   "use": "Page paper on html, behind everything that is not a card; the site header is transparent over it. Warm off-white in light, warm near-black in dark."
+   "light": "#eef1f5",
+   "dark": "#0f1724",
+   "use": "Page paper on html, behind everything that is not a band or a card, including the strip around the report frame. Cool slate in light, deep ink-navy in dark. It is more than 8 from Chrome's canvas in at least one channel (light: 17/14/10 from #ffffff; dark: 18 in blue from #121212), so the frame-canvas oracle can see a dropped Canvas in both schemes."
   },
   {
    "name": "--surface",
    "light": "#ffffff",
-   "dark": "#201e1b",
-   "use": "The raised surface: the feedback letter card, admin cards, text inputs, textareas, selects and neutral buttons. White sheet on paper in light, one warm step up in dark."
+   "dark": "#172131",
+   "use": "Raised surface: the site header band, the admin tab strip, every card (rail cards, tiles, the dl, the ledger, the upload panel, inbox messages, moderation cards, blocked-account cards, the Replace form, page-level empty states), text fields and neutral buttons. On admin pages it is also the colour of the header's bottom edge, which hides that hairline under the tab strip."
   },
   {
    "name": "--surface-2",
-   "light": "#f1ede5",
-   "dark": "#2b2925",
-   "use": "The sunken tint: hover fills of quiet and neutral buttons and of table rows, the current sidebar item, the draft pill, page-level empty states, inline code and the avatar placeholder. text 14.53:1 light / 11.79:1 dark."
+   "light": "#e2e7ee",
+   "dark": "#213047",
+   "use": "Sunken tint: the current admin tab, hover fills (tabs, neutral and quiet buttons, ledger rows), the ledger's header band, inline empty states, the draft pill, inline code, the avatar placeholder. text 14.27 light / 10.91 dark; text-muted 6.05 / 5.94."
   },
   {
    "name": "--text",
-   "light": "#1f1c18",
-   "dark": "#ece7de",
-   "use": "Ink: titles, comment and letter bodies, logins, the author's name, nav links, archive titles, text on every tint. 16.13:1 on bg and 16.97:1 on surface in light; 14.80:1 on bg and 13.50:1 on surface in dark."
+   "light": "#111827",
+   "dark": "#e4e9f1",
+   "use": "Ink: headings, comment and letter bodies, logins, nav and tab links, title links, tallies, field text. 15.66 on bg, 17.74 on surface in light; 14.74 on bg, 13.27 on surface in dark."
   },
   {
    "name": "--text-muted",
-   "light": "#6a645b",
-   "dark": "#a8a196",
-   "use": "Dates, meta lines, hints, reaction counts, the archive date eyebrow and numbers line, disclosures, table headers, dt, the lede, empty-state text. Light 5.56:1 on bg, 5.86:1 on surface, 5.01:1 on surface-2, 4.96 on accent-soft, 5.03 on danger-soft, 5.16 on ok-soft. Dark 7.12 on bg, 6.50 on surface, 5.67 on surface-2, 5.57 on accent-soft, 5.92 on danger-soft, 5.55 on ok-soft."
+   "light": "#4b5567",
+   "dark": "#a3aec0",
+   "use": "Dates, meta lines, hints, the legend, eyebrows (tile headings, archive dates, ledger headers), the ledger's facts line, dt, disclosure summaries at rest, the lede, empty-state text, the 'Signed in as' line. Light 6.63 bg / 7.51 surface / 6.05 surface-2 / 6.08 accent-soft / 6.42 danger-soft / 6.54 ok-soft. Dark 8.02 / 7.22 / 5.94 / 6.25 / 6.96 / 6.39."
   },
   {
    "name": "--border",
-   "light": "#8a8378",
-   "dark": "#7f786d",
-   "use": "The edge of every control: neutral buttons, inputs, selects, textareas and the file-selector button. Light 3.57:1 on bg, 3.75 on surface, 3.21 on surface-2. Dark 4.17 on bg, 3.81 on surface, 3.32 on surface-2."
+   "light": "#737d90",
+   "dark": "#6f7f98",
+   "use": "The edge of every control: neutral buttons, text inputs, selects, textareas, the file-selector button. Light 3.66 on bg, 4.15 on surface, 3.34 on surface-2; dark 4.42 / 3.98 / 3.27."
   },
   {
    "name": "--divider",
-   "light": "#e6e1d7",
-   "dark": "#34312c",
-   "use": "Decorative hairlines: the header's bottom edge, the reactions row's top rule, separators between top-level comments, archive rows and own letters, table rules, card edges, the page-head rule, the report frame edge and the avatar ring. Never the only edge of a control."
+   "light": "#d4dae3",
+   "dark": "#26344a",
+   "use": "Decorative hairlines: header and tab-strip bottom edges, card edges, the report frame edge, archive and ledger row rules, separators between top-level comments and between own letters, the avatar ring. Never the only edge of a control."
   },
   {
    "name": "--thread",
-   "light": "#d3cdc1",
-   "dark": "#4d4942",
-   "use": "The 1px reply line down the left of .replies, one step stronger than --divider."
+   "light": "#b7c0cd",
+   "dark": "#3a4b66",
+   "use": "The 2px reply line down the left of .replies, one step stronger than --divider."
   },
   {
    "name": "--link",
-   "light": "#1e6b5c",
-   "dark": "#7cc4b0",
-   "use": "Inline links in pine with an underline. Visited links keep this colour. Light 6.02 on bg, 6.34 on surface, 5.43 on surface-2. Dark 9.01 on bg, 8.22 on surface, 7.18 on surface-2."
+   "light": "#2747c9",
+   "dark": "#93acff",
+   "use": "Inline links in cobalt with an underline: meta-line and hint links, 'on <title>' links in the blocked lists, the back link, 'continue this thread'. Visited links keep it. Light 6.55 bg / 7.42 surface / 5.97 surface-2; dark 8.20 / 7.38 / 6.07."
   },
   {
    "name": "--accent",
-   "light": "#1e6b5c",
-   "dark": "#7cc4b0",
-   "use": "Pine: the fill of every primary button (Sign in with GitHub, Post comment, Post reply, Send to the author, Send reply, Upload, Upload a report, Publish), the text of the Author badge, an open Reply summary, and the author-reply rule. Boundary contrast 6.02 on bg in light and 9.01 in dark."
+   "light": "#2747c9",
+   "dark": "#93acff",
+   "use": "Cobalt, only on what can be pressed: the fill of every primary button (Sign in with GitHub, Post comment, Post reply, Send to the author, Send reply, Upload, Upload a report, Publish), the 2px base of the current admin tab, the brand's square, an open Reply summary, the Author badge text, and the author-reply rule. Boundary 6.55 on bg in light, 8.20 in dark."
   },
   {
    "name": "--accent-hover",
-   "light": "#16544a",
-   "dark": "#9bd6c5",
-   "use": "Primary fill on hover, and the link colour while pressed. on-accent on it 8.75:1 light, 10.41:1 dark; on surface-2 7.49 light."
+   "light": "#1d36a0",
+   "dark": "#b8c8ff",
+   "use": "Primary fill on hover, and link and tab text while pressed. on-accent on it 10.06 light / 11.01 dark; on surface-2 8.10 / 8.07."
   },
   {
    "name": "--on-accent",
    "light": "#ffffff",
-   "dark": "#0f1f1a",
-   "use": "Text on --accent and --accent-hover: 6.34 and 8.75 in light, 8.43 and 10.41 in dark."
+   "dark": "#0b1430",
+   "use": "Text on --accent and --accent-hover: 7.42 and 10.06 in light, 8.29 and 11.01 in dark."
   },
   {
    "name": "--accent-soft",
-   "light": "#e3efea",
-   "dark": "#1c2e29",
-   "use": "The Author badge fill and the ::selection fill. accent on it 5.37:1 light, 7.05:1 dark; text 14.39 light, 11.58 dark."
+   "light": "#e0e7fb",
+   "dark": "#1b2a52",
+   "use": "The Author badge fill and the ::selection fill. accent on it 6.00 light / 6.39 dark; text 14.35 / 11.49."
   },
   {
    "name": "--danger",
-   "light": "#b42318",
-   "dark": "#ffa198",
-   "use": "The fill of danger buttons (Remove for everyone, Block @login, Delete this report permanently), the text of the Remove and Block summaries and of the blocked badge, and the edge of the confirm tray, the error notice and invalid fields. Light 6.25 on bg, 5.63 on surface-2, 5.64 on danger-soft. Dark 9.38 on bg, 7.47 on surface-2, 7.79 on danger-soft."
+   "light": "#b3262d",
+   "dark": "#ff9c94",
+   "use": "The fill of danger buttons (Remove for everyone, Block @login, Delete this report permanently), the text of the Remove, Block and Delete summaries and of the 'blocked' badge, and the edge of the confirm tray, the error notice and invalid fields. Light 5.74 bg / 6.50 surface / 5.23 surface-2 / 5.55 danger-soft; dark 8.93 / 8.04 / 6.61 / 7.74."
   },
   {
    "name": "--danger-hover",
-   "light": "#8f1c12",
-   "dark": "#ffc2ba",
-   "use": "Danger fill on hover. on-danger on it 8.96:1 light, 10.91:1 dark."
+   "light": "#8c1c22",
+   "dark": "#ffc0ba",
+   "use": "Danger fill on hover. on-danger on it 9.11 light / 10.99 dark."
   },
   {
    "name": "--on-danger",
    "light": "#ffffff",
-   "dark": "#3d0c07",
-   "use": "Text on a danger fill: 6.57:1 light, 8.62:1 dark."
+   "dark": "#3a0a0c",
+   "use": "Text on a danger fill: 6.50 light / 8.49 dark."
   },
   {
    "name": "--danger-soft",
-   "light": "#fbeae7",
-   "dark": "#3b1e1a",
-   "use": "The fill of the error notice, the open confirm tray and the blocked badge. text on it 14.57 light, 12.30 dark."
+   "light": "#fbe9ea",
+   "dark": "#3a1a1f",
+   "use": "The open confirm tray, the error notice, the 'blocked' badge. text on it 15.16 light / 12.78 dark."
   },
   {
    "name": "--ok",
-   "light": "#17663a",
-   "dark": "#86d3a2",
-   "use": "Success: the left edge of 'Sent to the author.' and .notice.ok, and the text and dot of the 'published' pill. On ok-soft 6.18:1 light, 8.01:1 dark."
+   "light": "#13683f",
+   "dark": "#7fd3a4",
+   "use": "Success: the left edge of 'Sent to the author.' and .notice.ok, and the text and dot of the 'published' pill. On ok-soft 5.93 light / 8.02 dark; on bg 6.02 / 10.06."
   },
   {
    "name": "--ok-soft",
-   "light": "#e7f2ea",
-   "dark": "#17301f",
-   "use": "The fill of success notices and the 'published' pill. text on it about 15:1 light, 11.5:1 dark."
+   "light": "#e3f3ea",
+   "dark": "#11301f",
+   "use": "Fill of success notices and the 'published' pill. text 15.44 light / 11.75 dark."
   },
   {
    "name": "--warning",
-   "light": "#8a5300",
-   "dark": "#f0c06a",
-   "use": "The edge of .notice.warning (no screen uses it today). On warning-soft 5.65:1 light, 8.50:1 dark."
+   "light": "#8a5200",
+   "dark": "#f2c46b",
+   "use": "The edge of .notice.warning (no screen uses it today). On warning-soft 5.66 light / 8.88 dark."
   },
   {
    "name": "--warning-soft",
-   "light": "#fcf1dc",
-   "dark": "#33290f",
-   "use": "The fill of .notice.warning. text on it 15.16 light, 11.64 dark."
+   "light": "#fcf0d9",
+   "dark": "#33280e",
+   "use": "Fill of .notice.warning. text 15.72 light / 11.87 dark."
   },
   {
    "name": "--focus",
-   "light": "#1e6b5c",
-   "dark": "#7cc4b0",
-   "use": "The keyboard focus ring on every focusable element, and the border of a focused field. At least 5.37:1 on every surface and tint in light and 7.02:1 in dark. The 2px offset leaves a paper-coloured gap, so the ring still reads around a pine button."
+   "light": "#2747c9",
+   "dark": "#93acff",
+   "use": "The keyboard focus ring on every focusable element, and the border of a focused field. At least 5.97 on every surface and tint in light (6.34 on danger-soft) and 6.07 in dark (7.11 on danger-soft). The 2px offset leaves a gap of paper, so the ring still reads around a cobalt button."
   },
   {
    "name": "Canvas (system colour, not a token)",
    "light": "Canvas (#ffffff in Chrome)",
    "dark": "Canvas (#121212 in Chrome)",
-   "use": "The background-color of iframe only, so a report whose scheme matches the frame shows the browser's own canvas, never the paper."
+   "use": "Only the background-color of iframe, so a report shows the browser's own canvas, exactly as it looks opened alone, and never the slate paper."
   }
  ],
  "type": [
   {
-   "name": "--font-serif",
-   "value": "Charter, 'Bitstream Charter', 'Sitka Text', 'Iowan Old Style', Georgia, Cambria, serif",
-   "use": "The reading voice, for everything that is read: the brand, every h1 (reader titles, admin page titles, Not allowed), reader h2 section heads, archive titles, comment and letter bodies (.body), the removed placeholder, reader empty states, and the text people type into the comment, reply and feedback textareas. Installed faces only, since CSP refuses webfonts: Charter on Apple, Sitka Text on Windows, Bitstream Charter or Georgia elsewhere."
-  },
-  {
    "name": "--font-sans",
    "value": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif",
-   "use": "Everything that is used: body default, nav, sidebar, buttons, inputs, selects, labels, bylines and dates, meta lines, hints, reaction counts, notices, badges, pills, tables, admin h2/h3 and admin body text."
+   "use": "Everything: headings, body, comment and letter bodies, nav, tabs, buttons, fields, tables. One family, served by the system, nothing fetched. Segoe UI on this Windows machine."
   },
   {
    "name": "--font-mono",
-   "value": "ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, Menlo, 'Liberation Mono', monospace",
-   "use": "Inline code, the admin table's slug cells and the SHA-256 dd."
+   "value": "ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, Menlo, 'Liberation Mono', monospace",
+   "use": "Machine facts only, at .8125rem (13px): slugs (the ledger's facts line, the dl's Slug dd), the SHA-256 dd, admin UTC timestamps (the ledger's facts line, the dl's First published dd, times in admin bylines and blocked lists), and inline code. Reader dates stay sans."
+  },
+  {
+   "name": "--font-serif",
+   "value": "dropped",
+   "use": "Removed from :root. No serif anywhere; nonColourTokens is an allowlist, so dropping it needs no test edit."
   },
   {
    "name": "--text-xs",
    "value": ".75rem (12px)",
-   "use": "Badges, status pills, the archive date eyebrow (uppercase), table header cells (uppercase), the eyebrow h3 in blocked-account cards."
+   "use": "Eyebrows (tile headings, archive dates, ledger header cells, blocked-card h3), badges, status pills. Eyebrows are uppercase with .06em tracking at weight 600."
   },
   {
    "name": "--text-sm",
    "value": ".875rem (14px)",
-   "use": "Buttons, nav, sidebar, bylines, the meta line, hints, reaction counts, labels, disclosures, notices, the archive numbers line, the views footnote, table body, dt, the file input."
+   "use": "UI text: buttons, nav and tab links, bylines, the meta line, hints, the legend, labels, summaries, notices, the ledger's facts, dt, the 'Signed in as' line, the upload help text."
   },
   {
    "name": "--text-md",
    "value": "1rem (16px)",
-   "use": "Body text, comment and letter bodies, inputs, selects and textareas (16px, so phones do not zoom), admin title links, the admin lede, page text on the Not allowed page. html, body, main, section, article, .comment, .comments, .body and .replies never set a font-size."
+   "use": "Reading text: comment and letter bodies, the lede, the Not allowed paragraphs, field text (16px, so phones do not zoom), reactions counts, ledger title links. html, body, main, section, article, .comment, .comments, .body and .replies never set a font-size."
   },
   {
    "name": "--text-lg",
    "value": "1.125rem (18px)",
-   "use": "Reader empty states (italic serif), .tally, blocked-account headings."
+   "use": "Card and section headings: the rail cards' h2, admin h2 (Feedback for the author, Comments, Preview, Replace, Upload a report), archive titles, blocked-account logins."
   },
   {
    "name": "--text-xl",
-   "value": "1.375rem (22px)",
-   "use": "The brand wordmark is 1.5rem literal; --text-xl is the h2 inside the feedback letter card and the admin h2 section heads."
+   "value": "1.25rem (20px)",
+   "use": "Reader section heads: Comments and Thread."
   },
   {
    "name": "--text-2xl",
-   "value": "clamp(1.375rem, 1.2rem + .6vw, 1.625rem): 22px at 375, 26px at 1280",
-   "use": "Reader section heads (Comments, Thread) and archive titles, in serif 600."
+   "value": "1.5rem (24px)",
+   "use": "The two tallies in the Votes tile."
   },
   {
    "name": "--text-3xl",
-   "value": "clamp(1.75rem, 1.5rem + 1vw, 2.25rem): 28px at 375, 36px at 1280",
-   "use": "Admin page titles in the page head and the Not allowed h1, in serif 600."
+   "value": "clamp(1.5rem, 1.3rem + .8vw, 1.875rem): 24px at 390, 30px at 1280 and up",
+   "use": "Admin page titles in the page head."
   },
   {
    "name": "--text-display",
-   "value": "clamp(2.25rem, 1.5rem + 3.2vw, 3.5rem): 36px at 375, 56px at 1280",
-   "use": "Reader page titles (the report title, All reports, hband on the empty home, the report title on the branch page), in serif 600."
+   "value": "clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem): 28px at 390, 40px at 1280 and up",
+   "use": "Reader page titles (the report title, All reports, 'hband' on the empty and unavailable home, the report title on the branch page) and the Not allowed h1."
   },
   {
    "name": "weights",
-   "value": "400 regular, 500 medium, 600 strong, 700 bold",
-   "use": "400 for reading text, inputs and hints. 500 for nav and sidebar links, the composer label and reaction counts. 600 for every serif heading (Sitka draws a true semibold; Charter and Georgia take their bold), buttons, labels, disclosures, logins, the author's name, badges, pills, th, dt. 700 only for the brand."
+   "value": "400 reading text and fields; 500 nav, tab and label words; 600 buttons, summaries, logins, th, badges, pills, eyebrows, title links, the current tab; 700 every h1, h2 and h3 and the tallies; 800 the brand only",
+   "use": "Heavy headings give hierarchy without a second family."
   },
   {
    "name": "--leading",
-   "value": "1.55",
-   "use": "Body, comment and letter bodies, textareas, notices. Butterick's 120 to 145% plus a little air for a narrow serif column on screen."
+   "value": "1.6",
+   "use": "Comment and letter bodies, the lede, notices, paragraphs."
   },
   {
    "name": "--leading-tight",
-   "value": "1.25",
-   "use": "Buttons, inputs, bylines, nav, the table, admin headings, archive titles."
+   "value": "1.3",
+   "use": "Buttons, fields, bylines, nav, tabs, the ledger, card headings, archive titles."
   },
   {
    "name": "--leading-display",
-   "value": "1.12",
-   "use": "Reader h1, and line-height 1.2 for serif h2s."
+   "value": "1.15",
+   "use": "h1 at display and 3xl sizes."
   },
   {
    "name": "tracking",
-   "value": "display -0.015em; --text-3xl and --text-2xl -0.01em; archive date eyebrow and table headers .06em uppercase; eyebrow h3 .06em uppercase; badge and pill .02em",
-   "use": "Tightens large serif type and opens the small uppercase labels (5 to 12% for caps, per Butterick)."
+   "value": "display -0.02em; 3xl -0.015em; xl and lg headings -0.01em; brand -0.03em; eyebrows .06em uppercase; badges and pills .02em",
+   "use": "Tightens large sans headings and opens small uppercase labels."
   },
   {
    "name": "numerals",
-   "value": "font-variant-numeric: tabular-nums in the admin only (table, dd, .tally)",
-   "use": "The reader pages keep proportional figures, so counts read as words, not as a ledger."
+   "value": "font-variant-numeric: tabular-nums on .votes, .numbers, the ledger, dd and .tally",
+   "use": "Counts and sizes line up."
   },
   {
    "name": "headings",
-   "value": "text-wrap: balance on h1, h2 and h3",
-   "use": "Long report titles break into even lines."
+   "value": "text-wrap: balance on h1, h2, h3; every heading left-aligned",
+   "use": "Long report titles break into even lines; nothing is centred anywhere."
+  },
+  {
+   "name": "brand",
+   "value": "1.125rem literal, weight 800, letter-spacing -0.03em, line-height 1",
+   "use": "The 'hband' wordmark in the header band."
   }
  ],
  "space": [
   {
    "name": "--space-1",
    "value": ".25rem (4px)",
-   "use": "Byline to body (the pinned .body margin), gap between sidebar items, the tray's top margin."
+   "use": "Byline to body (the .body margin), tray top margin, row gap between nav items, row gap inside a ledger entry."
   },
   {
    "name": "--space-2",
    "value": ".5rem (8px)",
-   "use": "Label to its field, gap between buttons, byline gap, chevron to text, header nav row gap, avatar to the author's name."
+   "use": "Label to its field, gap between buttons, byline gap, avatar to name, title to byline, nav item gap."
   },
   {
    "name": "--space-3",
    "value": ".75rem (12px)",
-   "use": "Textarea to its button, notice and tray padding, the gap around the reactions dots, table cell padding, the reply rule's gap."
+   "use": "Field to its button (textarea margin-bottom), tray and notice padding, ledger entry vertical padding and column gap, header column gap, tile eyebrow to content, h2 to a card list."
   },
   {
    "name": "--space-4",
    "value": "1rem (16px)",
-   "use": "h2 to its content, gap between cards and form rows, nested comment spacing, own-letter separators."
+   "use": "Gap between rail cards, between overview tiles, between upload-form rows, between stacked admin cards; h2 to its content."
   },
   {
    "name": "--space-5",
    "value": "1.5rem (24px)",
-   "use": "Archive row padding, header nav column gap, the page-head bottom padding, dl column gap."
+   "use": "Admin page head to content, archive row column gap, gap between the lede and the cards, the split's row gap."
   },
   {
    "name": "--space-6",
    "value": "2rem (32px)",
-   "use": "Composer to the first comment; admin page head to content."
+   "use": "Comment composer to the first comment; gap between sheet and rail, between the ledger and the upload panel, and between the pair's columns; overview to the pair."
   },
   {
    "name": "--space-7",
    "value": "3rem (48px)",
-   "use": "Vertical padding of page-level empty states."
+   "use": "Not used by a screen today; kept in the scale."
   },
   {
    "name": "--space-8",
    "value": "4rem (64px)",
-   "use": "The Not allowed page's top padding and main's bottom padding."
+   "use": "The Not allowed page's top padding and every main's bottom padding."
   },
   {
    "name": "--space-section",
-   "value": "clamp(3rem, 2.25rem + 2.5vw, 4rem): 48px at 375, 64px at 1280",
-   "use": "Between reader sections (reactions to the letter card, letter card to Comments). margin-top longhands only."
+   "value": "clamp(1.5rem, 1rem + 1.5vw, 2.5rem): 24px at 390, 35px at 1280, 40px from 1600",
+   "use": "Between the stage and Comments on the reader page; at most 2rem on phones, as the design requires."
   },
   {
    "name": "--space-head",
-   "value": "clamp(2rem, 1.5rem + 1.5vw, 3rem): 32px at 375, 43px at 1280",
-   "use": "From the reader meta line to the report frame, and from the All reports title to the archive list."
+   "value": "clamp(1.25rem, 1rem + .75vw, 1.5rem): 20px at 390, 24px at 1280",
+   "use": "From the reader byline to the stage, and from the All reports legend to the index."
   },
   {
    "name": "--panel-pad",
-   "value": "clamp(1rem, .5rem + 1.5vw, 1.5rem): 16px at 375, 24px at 1280",
-   "use": "Inside the feedback letter card, admin cards and the upload form."
+   "value": "clamp(1rem, .75rem + .75vw, 1.25rem): 16px at 390, 20px at 1280",
+   "use": "Inside every card, and the horizontal padding of ledger entries."
   },
   {
    "name": "--control-h",
    "value": "2.5rem (40px)",
-   "use": "Minimum height of every button, input, select and file-selector button."
+   "use": "Minimum height of buttons, inputs, selects and the file-selector button."
   },
   {
    "name": "--disclosure-h",
    "value": "2rem (32px)",
-   "use": "Minimum height of summaries, the replies toggle and the continue link: above the 24px WCAG 2.2 target and calm in a deep thread."
+   "use": "Minimum height of summaries, the replies toggle, header nav links and the header's Sign out, and the continue link."
+  },
+  {
+   "name": "--page (new token)",
+   "value": "max(76rem, 100% - 12rem)",
+   "use": "The page column every main and the header and tab-strip insets use. 1216px in a 1280 window (content 1184px starting 40px in, so the report frame clears the 24px the frame test needs). About 1713–1728px at 1920 (content starting about 112px in), so a big screen gives the report sheet and the ledger more room, not just wider margins. Wider than the window below 1248px, so phones use the full width."
+  },
+  {
+   "name": "--measure (new token)",
+   "value": "42rem (672px)",
+   "use": "The reading column, about 75 characters of 16px sans: Comments on the report page, the Thread on the branch page, reader empty-state panels, the legend and the reader title (48rem)."
+  },
+  {
+   "name": "--rail (new token)",
+   "value": "20rem (320px)",
+   "use": "The basis of the reader rail and of the /admin upload panel."
   },
   {
    "name": "gutter",
-   "value": "1rem literal a side on main (padding: 1.5rem 1rem 4rem)",
-   "use": "The side gutter at every width, 32px in total, which the 360px thread model reads. main's shorthand stays literal; other vertical values are padding-top or padding-bottom longhands."
+   "value": "1rem literal a side on every main (padding: 1.5rem 1rem 4rem)",
+   "use": "The side gutter at every width, 32px in total, which TestThreadFitsPhoneWidth reads. Other vertical values on main are padding-top/padding-bottom longhands."
   },
   {
-   "name": "page widths",
-   "value": "main.reader 72rem (70rem of content); .admin 72rem (13rem sidebar plus main); plain main 38rem",
-   "use": "Centred columns. The header's inset puts its content on the same 70rem edges."
+   "name": "header and tab-strip inset",
+   "value": "padding-inline max(1rem, (100% - var(--page)) / 2 + 1rem)",
+   "use": "Puts the brand, the nav and the tabs on the same left and right edges as main's content."
   },
   {
-   "name": "title measure",
-   "value": "44rem, literal",
-   "use": "Centred reader h1 and meta line."
+   "name": "thread geometry",
+   "value": ".replies margin-left .375rem + padding-left .625rem + border-left 2px = 18px a level, literal lengths",
+   "use": "A level-5 body keeps 256px at 360, 271px at 375 and 286px at 390."
   },
   {
-   "name": "report sheet",
-   "value": "60rem max, literal, centred",
-   "use": "The reader report frame: wider than the text, like a feature, while a prose report stays readable."
-  },
-  {
-   "name": "reading measure",
-   "value": "38rem (608px), literal, centred with margin-left and margin-right auto",
-   "use": "About 70 to 75 characters of 16px serif: the reactions row, the letter card, Comments, the branch thread, the archive list and its footnote, and reader empty states."
-  },
-  {
-   "name": "admin measure",
-   "value": "44rem",
-   "use": "Admin cards, the dl, the inbox, moderation, blocked accounts, the lede and the upload form, left-aligned. The table and the preview frame take the full width."
-  },
-  {
-   "name": "header inset",
-   "value": "padding-inline max(1rem, (100% - 70rem) / 2)",
-   "use": "Puts the header's content on the edges of the 70rem reader column and of the .admin container."
-  },
-  {
-   "name": "thread geometry (unchanged)",
-   "value": ".replies margin-left .75rem + padding-left .5rem + 1px line = 21px a level",
-   "use": "A level-5 body keeps 259px at 375 and 244px at 360."
+   "name": "reader rhythm",
+   "value": "main.reader padding-top clamp(1.25rem, .75rem + 1.5vw, 2rem); h1 margin-bottom .5rem; byline margin-bottom --space-head; stage gap 1.5rem (stacked) / 2rem (side by side); --space-section to Comments",
+   "use": "The title, byline and sheet read as one unit, and the conversation starts clearly after the report."
   },
   {
    "name": "comment rhythm",
-   "value": "top-level comments 1.25rem margin plus 1.25rem padding-top and a hairline between them; replies 1rem apart",
-   "use": "Top-level comments read as separate turns in a conversation; replies stay close to what they answer."
+   "value": "top-level comments margin 1.25rem 0 with padding-top 1.25rem and a hairline between them; replies margin 1rem 0; .body margin .25rem 0",
+   "use": "Each top-level comment is a turn of its own, and replies stay close to what they answer."
+  },
+  {
+   "name": "admin rhythm",
+   "value": "main padding-top 1.5rem; page head margin-bottom 1.5rem; overview margin-bottom 2rem; h2 margin 2rem 0 .75rem (0 0 .75rem inside the pair and in cards); 16px between cards; ledger entries 71px (12px padding, a 21px title line, 4px, a 21px facts line, 12px)",
+   "use": "A dense but calm back office."
   }
  ],
  "shape": [
   {
    "name": "--radius-sm",
-   "value": ".5rem (8px)",
-   "use": "Inputs, selects, textareas, the file-selector button's box, sidebar items, inline code, the confirm tray, the report frames, inline empty states, the right corners of notices."
+   "value": ".375rem (6px)",
+   "use": "Buttons, inputs, selects, textareas, the file-selector button, tabs (top corners only), the confirm tray, notices (right corners), inline empty states, the report frame and the preview frame."
   },
   {
    "name": "--radius",
-   "value": ".75rem (12px)",
-   "use": "The feedback letter card, admin cards, the dl, the upload form, page-level empty states."
+   "value": ".5rem (8px)",
+   "use": "Cards: rail cards, overview tiles, the dl, the ledger, the upload panel, inbox messages, moderation cards, blocked-account cards, the Replace form, page-level empty states."
   },
   {
    "name": "--radius-pill",
-   "value": "999px",
-   "use": "Every button (primary, neutral, quiet, danger, and the file-selector button), badges and status pills."
+   "value": "dropped",
+   "use": "Removed from :root: nothing in this look is a pill."
+  },
+  {
+   "name": "badge corner",
+   "value": ".25rem literal",
+   "use": "Badges, status pills, inline code, and the brand square (.1875rem)."
   },
   {
    "name": "avatar",
@@ -368,47 +378,52 @@
   {
    "name": "hairline",
    "value": "1px solid, colour var(--divider) through a *-color longhand",
-   "use": "Header bottom edge, the reactions row's top rule, separators between top-level comments, archive rows and own letters, table rules, card edges, the page-head rule and the report frame edge."
+   "use": "Header and tab-strip bottom edges, card edges, the frame edge, archive and ledger row rules, comment separators, own-letter separators."
   },
   {
    "name": "control edge",
    "value": "1px solid, colour var(--border)",
-   "use": "Neutral buttons, inputs, selects, textareas and the file-selector button. Primary and danger buttons take a 1px edge in their own fill colour."
+   "use": "Neutral buttons, fields, the file-selector button. Primary and danger buttons take a 1px edge in their own fill."
+  },
+  {
+   "name": "thread line",
+   "value": "2px solid var(--thread) on the left only",
+   "use": ".replies"
+  },
+  {
+   "name": "tab marker",
+   "value": "2px solid on the bottom, transparent at rest, var(--accent) on aria-current=page; margin-bottom -1px so it sits on the strip's hairline",
+   "use": "The current admin tab, together with its --surface-2 fill and weight 600."
   },
   {
    "name": "notice edge",
-   "value": "4px solid on the left only, in the notice's role colour",
+   "value": "3px solid on the left only, in the notice's role colour",
    "use": ".error, .feedback-sent, .notice.*"
   },
   {
    "name": "reply rule",
    "value": "2px solid var(--accent) on the left only",
-   "use": "The author's reply to a letter (.feedback-reply), drawn like a pull-quote rule in pine."
-  },
-  {
-   "name": "thread line",
-   "value": "1px solid var(--thread) on the left only",
-   "use": ".replies"
+   "use": "The author's reply to a letter (.feedback-reply)."
   },
   {
    "name": "tray edge",
    "value": "1px solid var(--danger)",
-   "use": "The open confirm tray of Remove and Block."
+   "use": "The open confirm tray of Remove, Block and Delete."
   },
   {
    "name": "focus ring",
    "value": "outline: 2px solid; outline-color: var(--focus); outline-offset: 2px",
-   "use": "Every :focus-visible element; fields also turn their border --focus. Never removed."
+   "use": "Every :focus-visible element; a field also turns its border --focus. Never removed."
   },
   {
    "name": "avatar ring",
    "value": "box-shadow: 0 0 0 1px var(--divider)",
-   "use": "Avatars, so a dark or missing image still reads as a circle. The only box-shadow."
+   "use": "Avatars, so a missing image still reads as a circle. The only box-shadow in the file."
   },
   {
    "name": "shadows",
    "value": "none",
-   "use": "Elevation is paper, hairline and --surface. No translucent colour, no opacity, no filter anywhere."
+   "use": "Elevation comes from paper, --surface and the hairline only. No translucent colour, opacity, filter, gradient or background image."
   },
   {
    "name": "pressed",
@@ -418,67 +433,56 @@
  ],
  "components": [
   {
-   "name": "Site header",
-   "look": "A transparent bar on the paper: no fill, 1px --divider bottom edge, min-height 4rem, padding --space-3 top and bottom and max(1rem, (100% - 70rem) / 2) at the sides; flex, wrapping, justify-content space-between, align-items center, gap --space-2 / --space-5. Brand on the left. The nav on the right is a wrapping flex row (gap --space-2 / 1.25rem), --text-sm, min-width 0: 'All reports' and the owner's 'Admin' as nav links (--text, weight 500, no underline), the 24px Avatar, '.who' (--text-muted, overflow-wrap anywhere, min-width 0), and Sign out as a Quiet button. Signed out: 'All reports' and 'Sign in with GitHub' as a Primary button. .site-header form margin 0. The \"header\" define's markup is unchanged.",
+   "name": "Site header band",
+   "look": "header.site-header, markup unchanged. A full-width --surface band: display flex, flex-wrap wrap, align-items center, justify-content space-between, gap .5rem .75rem, min-height 3.5rem, padding .5rem plus the header inset at the sides, 1px --divider bottom edge. The Brand sits at the left. nav: flex 0 1 auto, min-width 0, display flex, flex-wrap wrap, align-items center, justify-content flex-start, gap .25rem .5rem, --text-sm. Nav links ('All reports', the owner's 'Admin'): inline-flex, align-items center, min-height --disclosure-h, --text weight 500, no underline. The header avatar is 24px. .who is --text-muted, overflow-wrap anywhere, min-width 0. Sign out is a Quiet button at min-height --disclosure-h. Signed out, 'Sign in with GitHub' is a Primary button. .site-header form has margin 0. On admin pages (.site-header:has(+ .admin)) the bottom edge colour is var(--surface), so the band runs on into the tab strip without a line.",
    "states": [
-    "signed out: All reports, then the pine pill 'Sign in with GitHub'",
+    "signed out: 'All reports' and the cobalt 'Sign in with GitHub' at the right, on one 56px row when the band has about 336px of content width (390 and up); narrower, the nav wraps under the brand",
     "signed-in reader: All reports, avatar, muted 'Signed in as @login', quiet Sign out",
     "owner: the same with Admin before Sign out",
     "nav link hover: 1px underline at offset .25em",
     "keyboard focus: the 2px --focus ring at offset 2px on the brand, each link and Sign out",
     "39-character login: the who text breaks anywhere and the page never widens",
-    "brand only (Not allowed page): the bar holds the Brand alone",
-    "phone: the nav wraps onto a second row under the brand, left-aligned"
+    "brand only (Not allowed page): the band holds the Brand alone",
+    "phone, signed in: the nav wraps onto its own lines under the brand, left-aligned (about 92px for a reader, 124px for the owner)"
    ]
   },
   {
    "name": "Brand",
-   "look": "'hband' as a wordmark: --font-serif, 1.5rem, weight 700, letter-spacing -0.01em, line-height 1, --text, no underline, no mark or icon.",
+   "look": "a.brand: inline-flex, align-items center, gap .5rem, --text, 1.125rem, weight 800, letter-spacing -0.03em, line-height 1, no underline. ::before is the index mark: content '', a .75rem square, border-radius .1875rem, background-color var(--accent), flex none.",
    "states": [
-    "hover: 2px underline at offset .2em",
+    "hover: 2px underline at offset .25em on the word",
     "keyboard focus: the focus ring"
    ]
   },
   {
-   "name": "Author byline",
-   "look": "The reader page's lead line under the title: p.meta, centred, max-width 44rem, margin 0 auto --space-head, --font-sans --text-sm --text-muted, ordinary inline flow so it wraps centred. It reads: [avatar] login · Published 2 January 2026 · Link to this report. span.author: --text, weight 600, overflow-wrap anywhere. Its .avatar is 1.75rem (28px), margin-right --space-2, vertical-align middle. The permalink is the Meta link. The new markup is set out in for_the_builder; without an author row the line starts at 'Published'.",
+   "name": "Admin tab strip",
+   "look": "nav.admin-nav (aria-label 'Admin'), markup unchanged, first child of div.admin. Full width on --surface: display flex, flex-wrap nowrap, align-items flex-end, gap .25rem, padding 0 plus the header inset at the sides, 1px --divider bottom edge. Each link: inline-flex, align-items center, min-height 2.75rem, padding 0 .625rem, margin-bottom -1px, border-bottom 2px solid with border-bottom-color transparent, radius --radius-sm --radius-sm 0 0, --text-sm weight 500 --text, no underline, white-space nowrap. 'View site' (a:last-child) takes margin-left auto, so it sits at the right end of the strip, apart from the two tabs.",
    "states": [
-    "author known: avatar, name, date, permalink on one centred line at 1280",
-    "author unknown (no users row for the owner, or the read failed): date and permalink only, never an error",
-    "no publish date: author · Link to this report",
-    "avatar missing or refused: the plain --surface-2 circle with its ring",
-    "phone: wraps onto two centred lines; a long login breaks anywhere"
-   ]
-  },
-  {
-   "name": "Admin sidebar",
-   "look": "nav.admin-nav (aria-label 'Admin') from the \"admin-nav\" define: Reports, Blocked users, View site. First child of .admin: flex 1 1 13rem, display flex, flex-wrap wrap, gap .125rem, padding 2rem 1rem 0. Each link: display flex, align-items center, flex 1 1 calc((20rem - 100%) * 999), white-space nowrap, min-height 2.25rem, padding 0 --space-3, --radius-sm, --text-sm weight 500 --text, no underline. No fill or edge on the nav.",
-   "states": [
-    "current page (aria-current=page): --surface-2 fill, weight 600",
+    "current page (aria-current=page): --surface-2 fill, --text at weight 600, border-bottom-color var(--accent)",
     "hover: --surface-2 fill",
-    "pressed: colour --accent-hover",
+    "pressed: --accent-hover text",
     "keyboard focus: the focus ring",
-    "desktop: a 13rem column left of the page",
-    "phone: one row of three items above the page head; below 20rem of nav width they stack"
+    "desktop: one row on the page column, the current tab tinted with a cobalt base",
+    "phone: still one row of three inside the width (about 280px at 14px; 313px available at 360 with a scrollbar), never wrapping"
    ]
   },
   {
    "name": "Page head (admin)",
-   "look": "div.page-head: flex, wrap, align-items center, justify-content space-between, gap --space-3 / --space-5, margin 0 0 --space-6, padding-bottom --space-5, 1px --divider bottom edge. Optional .crumb (Back link, --text-sm, flex-basis 100%, margin 0). h1: --font-serif, --text-3xl, weight 600, letter-spacing -0.01em, line-height --leading-tight, margin 0, flex 1 1 18rem, min-width 0. The page's main action (a.primary or a form with its button) at the right: flex none, margin 0.",
+   "look": "div.page-head: display flex, flex-wrap wrap, align-items center, justify-content space-between, gap .5rem 1rem, margin 0 0 1.5rem, no rule. .crumb: flex-basis 100%, margin 0, --text-sm, holding the Back link. h1: --text-3xl, weight 700, letter-spacing -0.015em, line-height 1.2, flex 1 1 10rem, min-width 0, margin 0, overflow-wrap anywhere. The page's action (a.primary, or a form with its button) is flex none, margin 0.",
    "states": [
-    "/admin: 'Reports' and the pine 'Upload a report' at the top right",
-    "draft report: crumb '‹ Reports', title, pine 'Publish'",
+    "/admin: 'Reports' and the cobalt 'Upload a report' at the right, one row even at 390 (160 + 16 + 145 of 343px)",
+    "draft report: crumb '‹ Reports', title, cobalt 'Publish'",
     "published report: the same with a neutral 'Unpublish'",
     "/admin/blocked: the title alone",
-    "long title: balances over two lines while the action stays right",
-    "phone: the title fills the line and the action wraps under it, left-aligned"
+    "60-character unbroken title: breaks anywhere while the action stays at the right",
+    "narrower than the title's 10rem plus its action: the action wraps under the title, left-aligned"
    ]
   },
   {
    "name": "Link",
-   "look": "Written as :where(a): --link, 1px underline at offset .2em; visited unchanged, never purple. Variants: nav and sidebar link (--text, no underline); title link (archive h2, admin table first column: --text, no underline); meta link (.meta a: --text-muted, underlined); back link (.back: inline-flex, a left-pointing ::before chevron); continue link (.continue: --text-sm, weight 600, inline-flex, min-height --disclosure-h).",
+   "look": "Written as :where(a): --link, a 1px underline at offset .2em; visited is unchanged and never purple. Variants: nav and tab links (--text, no underline); title links (archive h2 a, the ledger's title cell: --text, no underline); meta link (.meta a: --text-muted, underlined); Back link (.back: inline-flex, align-items center, --text-sm weight 600, --link, no underline, with a left chevron ::before); Continue link (.continue: inline-flex, min-height --disclosure-h, --text-sm weight 600, --link).",
    "states": [
-    "hover: underline thickens to 2px; title and nav links gain an underline; archive titles turn --accent with a 1px underline; meta links turn --text",
+    "hover: the underline thickens to 2px; title links turn --accent with a 1px underline; nav links gain an underline; meta links turn --text; the Back link gains an underline",
     "pressed: --accent-hover",
     "visited: unchanged",
     "keyboard focus: the focus ring"
@@ -486,17 +490,17 @@
   },
   {
    "name": "Primary button",
-   "look": "The one main action, a pine pill: --accent fill, 1px --accent edge, --on-accent text, --font-sans --text-sm weight 600, line-height --leading-tight, min-height --control-h, padding 0 1.125rem, --radius-pill, cursor pointer. Bound to .primary, .signin, .comments > form button, .reply form button, .feedback form button, .feedback-inbox form button, form[action='/admin/reports'] button. Anchors (.signin, a.primary) are inline-flex, align-items center, no underline.",
+   "look": "The one main action: --accent fill, 1px solid edge in --accent, --on-accent text, --text-sm weight 600, line-height --leading-tight, min-height --control-h, padding 0 1rem, --radius-sm, cursor pointer. Bound to .primary, .signin, .comments > form button, .reply form button, .feedback form button, .feedback-inbox form button, form[action='/admin/reports'] button. Anchors (.signin, a.primary) are inline-flex, align-items center, no underline.",
    "states": [
     "hover: --accent-hover fill and edge",
     "pressed: translateY(1px)",
-    "keyboard focus: the --focus ring with a paper gap",
+    "keyboard focus: the --focus ring with a 2px paper gap",
     "disabled: --surface-2 fill, --text-muted text, --divider edge, cursor not-allowed"
    ]
   },
   {
    "name": "Neutral button",
-   "look": "Written as :where(button) with every state inside :where(): --surface fill, 1px --border edge, --text, --text-sm weight 600, min-height --control-h, padding 0 1.125rem, --radius-pill. Never sets display. Thumbs up, Thumbs down, Take back my vote, Unpublish, Unblock, Sign out on the Not allowed page.",
+   "look": "Written as :where(button), with every state inside :where(): --surface fill, 1px solid edge in --border, --text, --text-sm weight 600, line-height --leading-tight, min-height --control-h, padding 0 1rem, --radius-sm, white-space normal. It never sets display. Used for Thumbs up, Thumbs down, Take back my vote, Unpublish, Unblock, and Sign out on the Not allowed page.",
    "states": [
     "hover: --surface-2 fill",
     "pressed: edge --text-muted, translateY(1px)",
@@ -506,7 +510,7 @@
   },
   {
    "name": "Quiet button",
-   "look": "Ghost pill for chrome: no fill, no border, --text, --text-sm weight 600, padding 0 --space-3, min-height --control-h, --radius-pill. Bound to .quiet and .site-header button.",
+   "look": "For chrome: no fill, border 0, --text, --text-sm weight 600, padding 0 .625rem, min-height --disclosure-h, --radius-sm. Bound to .quiet and .site-header button.",
    "states": [
     "hover: --surface-2 fill",
     "pressed: translateY(1px)",
@@ -515,40 +519,50 @@
   },
   {
    "name": "Danger button",
-   "look": "Primary metrics with a --danger fill, 1px --danger edge, --on-danger text. Bound to button.danger, .remove form button, .block form button, form[action$='/delete'] button. Written after the primary rule.",
+   "look": "Primary metrics with a --danger fill, a 1px --danger edge and --on-danger text. white-space normal, so 'Block @<39 characters>' wraps inside the button. Bound to button.danger, .remove form button, .block form button, form[action$='/delete'] button, and written after the primary rule.",
    "states": [
     "hover: --danger-hover fill and edge",
     "pressed: translateY(1px)",
-    "keyboard focus: the pine ring",
+    "keyboard focus: the cobalt ring",
     "disabled: --surface-2 fill, --text-muted, --divider edge"
    ]
   },
   {
    "name": "Disclosure",
-   "look": "A quiet text action for summary and button.toggle: no fill, no border, padding 0, min-height --disclosure-h, --font-sans --text-sm weight 600 --text-muted. summary keeps display flex, align-items center, width fit-content, max-width 100%, list-style none, hidden ::-webkit-details-marker. .toggle never sets display; the hidden guard owns it. The chevron (::before, content '', .45em square, 2px right and bottom borders in currentColor, rotate(-45deg), margin-right --space-2) is drawn on .toggle and on generic summaries. The Reply, Remove and Block summaries draw none (::before content none), so they read as words, not as a tree. details[open] > summary::before and .toggle[aria-expanded='true']::before rotate(45deg).",
+   "look": "A quiet text action, for summary and button.toggle: no fill, no border, padding 0, min-height --disclosure-h, --text-sm weight 600, --text-muted, cursor pointer. summary: display flex, align-items center, width fit-content, max-width 100%, list-style none, with ::-webkit-details-marker hidden. .toggle never sets display; the hidden guard owns it. The chevron (::before: content '', .45em square, 2px right and bottom borders in currentColor, rotate(-45deg), margin-right .5rem) is drawn on .toggle and on generic summaries. The Reply, Remove, Block and Delete summaries draw none and read as words. details[open] > summary::before and .toggle[aria-expanded='true']::before rotate to 45deg.",
    "states": [
     "closed: muted 'Reply'; 'Show replies' with a right chevron",
-    "open: an open Reply summary turns --accent; 'Hide replies' with a down chevron",
+    "open: an open Reply turns --accent; 'Hide replies' with a down chevron",
     "hover: --text with an underline at .2em, no fill",
-    "keyboard focus: the focus ring around the text",
+    "keyboard focus: the focus ring around the words",
     "toggle before thread.js runs: not drawn (hidden guard)"
    ]
   },
   {
+   "name": "Comment action row",
+   "look": "The Reply, Remove and replies-toggle controls run inline on one row under the body. .comment > details: display inline-block, vertical-align top, margin 0 1rem 0 0. .comment > details[open]: display block, margin-right 0. The toggle is an inline button (display untouched) with margin .25rem 0. No horizontal spacing is ever put on .comment itself.",
+   "states": [
+    "closed: 'Reply  Remove  Hide replies' on one line",
+    "a details opened: it takes its own line with its form under the summary, and the remaining actions follow below",
+    "signed out: only the toggle, when the comment has replies"
+   ]
+  },
+  {
    "name": "Two-step destructive control",
-   "look": "<details class='remove|block'>, markup unchanged. Step 1, the summary: a Disclosure in --danger with no chevron ('Remove', 'Block'). Step 2, the open form, a confirm tray: --danger-soft fill, 1px --danger edge, --radius-sm, padding --space-3, margin --space-1 0 --space-3, width fit-content, max-width 100%, holding the Danger button. No display on the details.",
+   "look": "<details class='remove|block|delete'>, markup unchanged. Step 1 is the summary: a Disclosure in --danger with no chevron ('Remove', 'Block', 'Delete'). Step 2 is the open form, a confirm tray: --danger-soft fill, 1px --danger edge, --radius-sm, padding .75rem, margin .25rem 0 .75rem, width fit-content, max-width 100%, holding the Danger button. No display is set on the details beyond the Comment action row rules.",
    "states": [
     "closed: the danger word only",
-    "summary hover: danger text underlined",
+    "summary hover: the danger word underlined",
     "open: the tray under the summary with the filled confirm",
     "confirm hover: --danger-hover",
-    "keyboard focus: ring on the summary, then on the confirm",
-    "at the depth cap (244px at 360): the tray fits, and 'Block @<39 chars>' wraps inside its pill"
+    "keyboard focus: the ring on the summary, then on the confirm",
+    "at the depth cap (256px at 360): the tray fits, and 'Block @<39 chars>' wraps inside its button",
+    "Delete tile: the tray opens inside the tile and the overview row grows with it"
    ]
   },
   {
    "name": "Text input",
-   "look": "input[type=text] and type-less inputs: --surface fill, 1px --border, --radius-sm, min-height --control-h, padding --space-2 --space-3, --font-sans --text-md weight 400 --text, line-height --leading-tight, max-width 100%; width 100% inside a form row. No placeholder.",
+   "look": "input[type=text] and inputs with no type: --surface fill, 1px --border, --radius-sm, min-height --control-h, padding .5rem .75rem, --font-sans --text-md weight 400 --text, line-height --leading-tight, max-width 100%, width 100% inside a form row. No placeholder.",
    "states": [
     "hover: edge --text-muted",
     "keyboard focus: edge --focus plus the ring",
@@ -559,7 +573,7 @@
   },
   {
    "name": "Textarea",
-   "look": "The Text input's box with line-height --leading, min-height 6rem, resize vertical, padding --space-3 .875rem. In the comment, reply and feedback forms it is set in --font-serif, so what a person types looks like the comment it becomes; in the admin inbox it stays sans. Through the pinned '.comments textarea, .feedback textarea, .feedback-inbox textarea {' rule it is display block, width 100%, max-width 100%, margin 0 0 --space-3.",
+   "look": "The Text input's box with line-height --leading, min-height 6rem, resize vertical, padding .625rem .75rem. Through the pinned '.comments textarea, .feedback textarea, .feedback-inbox textarea {' rule it is display block, width 100%, max-width 100%, margin 0 0 .75rem. Sans everywhere.",
    "states": [
     "hover: edge --text-muted",
     "keyboard focus: edge --focus plus the ring",
@@ -569,17 +583,16 @@
   },
   {
    "name": "Composer",
-   "look": "How the comment, reply and feedback forms sit: display flex, flex-direction column, align-items flex-end, so the pill button sits at the bottom right under the field, as a reply does in a conversation. Its label is align-self stretch; the label's words ('Add a comment', 'Your message to the author') are --text-sm weight 500 --text above the field. The reply form's textarea is align-self stretch. Comment composer margin 0 0 --space-6; reply form margin --space-1 0 --space-3; feedback form margin --space-3 0 0.",
+   "look": "How the comment, reply and feedback forms sit: display flex, flex-direction column, align-items flex-start. The label and the reply textarea are align-self stretch. The label words ('Add a comment', 'Your message to the author') are --text-sm weight 500 --text above the field. The button sits at the start, under the field, on the same left edge as everything else. Margins: the comment composer 0 0 2rem; the reply form .25rem 0 .75rem; the feedback form .75rem 0 0.",
    "states": [
-    "empty: the label, an empty serif field, the button at the right",
-    "typing: serif text in the field",
+    "empty: label, empty field, the cobalt button at the left under it",
     "keyboard focus: the field's ring, then the button's",
-    "at the depth cap: field full width (244px), button right-aligned"
+    "at the depth cap: field 256px wide at 360, button under it"
    ]
   },
   {
    "name": "Select",
-   "look": "The Text input's box; appearance left to the browser, so Chrome draws its arrow in the scheme. Width 100% in a form row.",
+   "look": "The Text input's box. Appearance is left to the browser, so Chrome draws its arrow in the scheme. width 100% in a form row.",
    "states": [
     "hover: edge --text-muted",
     "keyboard focus: edge --focus plus the ring",
@@ -589,214 +602,260 @@
   },
   {
    "name": "File picker",
-   "look": "input[type=file]: --text-sm, --text-muted for the file name, max-width 100%, justify-self start. ::file-selector-button as a Neutral pill: --surface fill, 1px --border, --radius-pill, min-height --control-h, padding 0 1.125rem, font inherit weight 600, --text, margin-right --space-3.",
+   "look": "input[type=file]: --text-sm, --text-muted for the file name, max-width 100%, justify-self start. ::file-selector-button is a Neutral button: --surface fill, 1px --border, --radius-sm, min-height --control-h, padding 0 1rem, font inherit at weight 600, --text, margin-right .75rem.",
    "states": [
     "hover: the selector button takes --surface-2",
+    "pressed: translateY(1px)",
     "keyboard focus: the ring around the input",
-    "file chosen: the name in muted beside the button",
-    "phone: the name wraps under the button"
+    "file chosen: the name, muted, beside the button",
+    "narrow: the name wraps under the button"
    ]
   },
   {
    "name": "Checkbox and radio",
-   "look": "Not in today's markup; for later. Native control, 1.125rem, margin 0, accent-color --accent. Its label is inline-flex, align-items center, gap --space-2, weight 400.",
+   "look": "Not in today's markup; for later. Native control at 1.125rem, margin 0, accent-color --accent. Its label is inline-flex, align-items center, gap .5rem, weight 400.",
    "states": [
-    "checked: a pine fill drawn by the browser",
+    "checked: a cobalt fill drawn by the browser",
     "keyboard focus: the ring",
-    "disabled: the browser's dimmed control and a muted label"
+    "disabled: the browser's dimmed control with a muted label"
    ]
   },
   {
    "name": "Form row and errors",
-   "look": "Every label wraps its control: label is display grid, gap --space-2, --text-sm weight 600 --text (weight 500 in the reader Composer). In the upload form each row is a p with margin 0 0 --space-4, labels capped at 32rem, and the help paragraph (form[action='/admin/reports'] p:not(:has(label, button))) is --text-sm muted. A server refusal is the danger Notice (p.error role=alert) under the page head.",
+   "look": "Every label wraps its control: display grid, gap .5rem, --text-sm weight 600 --text (weight 500 in a Composer). In the upload and replace forms each row is a p with margin 0 0 1rem. The help paragraph (form[action='/admin/reports'] p:not(:has(label, button))) is --text-sm --text-muted. A server refusal is the danger Notice (p.error role=alert) under the page head.",
    "states": [
     "field error: the field's danger edge (:user-invalid)",
-    "refused upload: the danger notice under the page head, the form below refilled",
+    "refused upload: the danger notice under the page head, with the form below refilled",
     "keyboard focus: the field's ring"
    ]
   },
   {
    "name": "Card",
-   "look": "Admin card: --surface fill, 1px --divider edge, --radius, padding --panel-pad, no shadow; first child margin-top 0, last child margin-bottom 0. Bound to .panel, dl, form[action='/admin/reports'], .feedback-inbox .feedback-message, .mod, .blocked-account. The reader's one card is the Letter card.",
+   "look": "--surface fill, 1px --divider edge, --radius, padding --panel-pad, no shadow; first child margin-top 0, last child margin-bottom 0. Bound to .votes, .feedback (each in its own rule, never the pinned shared rule), dl, .tile, .upload, main > form[action='/admin/reports'], .feedback-inbox .feedback-message, .mod, .blocked-account, .empty and the reader's page-level empty paragraphs. The ledger's table is a card too, with padding 0 (its rows carry the padding).",
    "states": [
     "static: no hover or focus of its own"
    ]
   },
   {
+   "name": "Reactions card",
+   "look": "section.votes in the rail, as a Card: display flex, flex-wrap wrap, align-items baseline, gap .25rem .75rem, tabular-nums. .likes and .comment-count: margin 0, --text-md weight 600 --text. .comment-count::before is a muted '·' with margin-right .75rem. .vote-hint and .your-vote: flex-basis 100%, margin 0, --text-sm --text-muted. The vote form: flex-basis 100%, display flex, flex-wrap wrap, gap .5rem, margin .5rem 0 0. Its Neutral buttons are flex 1 1 auto, so Thumbs up and Thumbs down share the first row and 'Take back my vote' fills the second.",
+   "states": [
+    "signed out: '0 likes · 9 comments', then 'Sign in to vote.'",
+    "signed in, not voted: the counts, then Thumbs up | Thumbs down",
+    "voted: the counts, 'Your vote: thumbs up.', then the three buttons",
+    "singular wording ('1 like') comes from the markup",
+    "phone: full width under the frame, the buttons share the row"
+   ]
+  },
+  {
    "name": "Letter card",
-   "look": "section.feedback on the reader page, a private note to the author set apart from the public conversation: --surface fill, 1px --divider edge, --radius, padding --panel-pad, inside the 38rem column. Its own rule, never the pinned '.comments, .feedback, .feedback-inbox {' rule. Its h2 'Feedback for the author' is serif --text-xl weight 600, margin 0 0 --space-2. The note or hint is --text-sm muted, margin 0 0 --space-4. Then the Composer, the success notice, and the sender's own letters (Feedback message).",
+   "look": "section.feedback in the rail, a private note to the author set apart from the public thread: a Card (in its own '.feedback {' rule). h2 'Feedback for the author': --text-lg weight 700, margin 0 0 .25rem. The note or hint: --text-sm --text-muted, margin 0 0 1rem. Then the Composer ('Send to the author'), the success Notice, and the sender's own letters (Feedback message). The pinned '.comments, .feedback, .feedback-inbox {' rule holds only scroll-margin-top: 1rem.",
    "states": [
     "signed out: heading and 'Sign in to send the author private feedback.'",
-    "owner: heading and the hint with its link to the admin page",
-    "reader: heading, the note, the composer and 'Send to the author'",
+    "owner: heading and the hint, with its link to the admin page",
+    "reader: heading, note, composer and the cobalt 'Send to the author'",
     "sent (#feedback-sent targeted): the success notice under the form",
     "reader with letters: own letters and the author's replies below the form"
    ]
   },
   {
-   "name": "Reactions row",
-   "look": "section.votes, the end-of-report line in the 38rem column: margin-top 2.5rem after the frame, padding-top 1.25rem, 1px --divider top edge only, display flex, flex-wrap wrap, align-items center, gap --space-3 / --space-3. .likes, .comment-count, .your-vote and .vote-hint are margin 0, --font-sans --text-sm; the counts weight 500 --text-muted, the hints weight 400 --text-muted. Each item after .likes has a muted '·' ::before with margin-right --space-3, so the line reads '3 likes · 2 comments · Sign in to vote.' The vote form takes flex-basis 100%: a wrapping row of Neutral pills, gap --space-2, margin 0. No tabular figures and no large stats.",
-   "states": [
-    "signed out: '3 likes · 2 comments · Sign in to vote.'",
-    "signed in, not voted: the counts, then Thumbs up and Thumbs down",
-    "voted: the counts, '· Your vote: thumbs up.', then three pills including Take back my vote",
-    "singular wording ('1 like') comes from the markup",
-    "phone: the line wraps, and the pills wrap onto a second row if needed"
-   ]
-  },
-  {
    "name": "Notice",
-   "look": "padding --space-3 --space-4, margin --space-3 0, 4px left edge, radius 0 --radius-sm --radius-sm 0, --text at --text-sm, line-height --leading. Never sets display. neutral (.notice): --surface-2, --text-muted edge; danger (.notice.danger, .error): --danger-soft, --danger edge; success (.notice.ok, .feedback-sent): --ok-soft, --ok edge; warning (.notice.warning): --warning-soft, --warning edge.",
+   "look": "padding .75rem 1rem, margin .75rem 0, a 3px left edge, radius 0 --radius-sm --radius-sm 0, --text at --text-sm, line-height --leading. It never sets display. Neutral (.notice): --surface-2 with a --text-muted edge. Danger (.notice.danger, .error): --danger-soft with a --danger edge. Success (.notice.ok, .feedback-sent): --ok-soft with an --ok edge. Warning (.notice.warning): --warning-soft with a --warning edge.",
    "states": [
     "'Sent to the author.': not drawn until the fragment is #feedback-sent, then the success notice",
     "refused action (p.error role=alert): the danger notice under the admin page head",
-    "long message: wraps, and the edge runs the full height"
+    "long message: wraps, with the edge running its full height"
    ]
   },
   {
    "name": "Hint",
-   "look": "--font-sans --text-sm --text-muted. Bound to .hint, .meta, .legend, .vote-hint, .comment-hint, .feedback-hint, .feedback-note, .your-vote, .reply-to. Every time element is muted. A link inside a hint stays --link, except in .meta.",
+   "look": "--text-sm --text-muted. Bound to .hint, .meta, .legend, .vote-hint, .comment-hint, .feedback-hint, .feedback-note, .your-vote, .reply-to. Every time element is --text-muted. A link inside a hint stays --link, except in .meta.",
    "states": [
     "static; links follow the Link states"
    ]
   },
   {
    "name": "Lede",
-   "look": "Admin intro (.lede): --text-md, --text-muted, line-height --leading, max-width 44rem, margin 0 0 --space-6.",
+   "look": "Admin intro (.lede): --text-md --text-muted, line-height --leading, max-width 48rem, margin 0 0 1.5rem.",
    "states": [
     "static"
    ]
   },
   {
    "name": "Badge",
-   "look": "Inline-flex pill: padding .0625rem .5rem, --radius-pill, --text-xs weight 600, letter-spacing .02em, line-height 1.4, no border. Default ('Author'): --accent text on --accent-soft, a quiet mark of the author's voice. Danger ('blocked', .feedback-inbox .feedback-message > .byline .badge): --danger on --danger-soft.",
+   "look": "inline-flex, padding .0625rem .375rem, radius .25rem, --text-xs weight 600, letter-spacing .02em, line-height 1.4, no border. Default ('Author'): --accent on --accent-soft. Danger ('blocked', .feedback-inbox .feedback-message > .byline .badge): --danger on --danger-soft.",
    "states": [
     "static"
    ]
   },
   {
    "name": "Status pill",
-   "look": "span.pill.pill-<status>: inline-flex, align-items center, gap .375rem, padding .125rem .5rem .125rem .4375rem, --radius-pill, --text-xs weight 600, letter-spacing .02em, capitalize, nowrap, with a .375rem currentColor dot (::before). .pill-published: --ok on --ok-soft; .pill-draft: --text-muted on --surface-2.",
+   "look": "span.pill.pill-<status>: inline-flex, align-items center, gap .375rem, padding .125rem .5rem, radius .25rem, --text-xs weight 600, letter-spacing .02em, capitalize, nowrap, with a .375rem currentColor dot (::before, radius 50%). .pill-published: --ok on --ok-soft. .pill-draft: --text-muted on --surface-2. About 91px wide for 'Published', inside its 6rem ledger cell.",
    "states": [
-    "published: a tinted 'Published' pill",
-    "draft: a grey 'Draft' pill",
-    "phone: never breaks; its cell wraps around it"
+    "published: a green-tinted 'Published' label",
+    "draft: a grey 'Draft' label",
+    "never breaks; its ledger cell holds it whole"
    ]
   },
   {
    "name": "Avatar",
-   "look": "A circle: border-radius 50%, --surface-2 placeholder, the avatar ring, object-fit cover, vertical-align middle, flex none, position relative. 24px in the header (its attributes), 1.75rem in comment bylines and the author byline, 2rem in a blocked-account heading. .avatar::after (content '', absolute, inset 0, radius 50%, --surface-2) covers the broken-image glyph; Chrome draws it only when the image fails.",
+   "look": "A circle: radius 50%, --surface-2 placeholder, the avatar ring, object-fit cover, vertical-align middle, flex none, position relative. 24px in the header (its attributes), 1.5rem in comment bylines and the reader byline, 2rem in a blocked-account heading. The line-anchored '.avatar::after {' rule (content '', absolute, inset 0, radius 50%, --surface-2) covers the broken-image glyph.",
    "states": [
     "image loaded: the photo inside the ring",
-    "image missing or refused: a plain --surface-2 circle with its ring, never a glyph"
+    "image missing or refused by the CSP: a plain --surface-2 circle with its ring"
    ]
   },
   {
    "name": "Byline",
-   "look": ".byline: flex, wrapping, align-items center, gap --space-1 / --space-2, --font-sans --text-sm, line-height --leading-tight, --text-muted. Items: the Avatar (1.75rem in comments), .login (weight 600, --text, overflow-wrap anywhere), a Badge, the time. In comment bylines a muted '·' ::before sits before the time when a login precedes it (.byline > .login ~ time::before, margin-right --space-2). 'You wrote <time>' uses the same byline without the dot.",
+   "look": ".byline: display flex, flex-wrap wrap, align-items center, gap .25rem .5rem, --text-sm, line-height --leading-tight, --text-muted. Items: the Avatar, .login (weight 600, --text, overflow-wrap anywhere), a Badge, the time. A muted '·' (.byline > .login ~ time::before, margin-right .5rem) separates login and time. In admin bylines (main[data-hband-admin] .byline time) the time is --font-mono .8125rem.",
    "states": [
-    "long login: breaks anywhere; badge and time wrap",
+    "long login: breaks anywhere, and the badge and time wrap",
     "removed comment: no byline, the placeholder instead"
    ]
   },
   {
    "name": "Comment thread",
-   "look": "The conversation, unboxed in the 38rem column. No comment wrapper ever gains horizontal padding, border or width.\n- Section head 'Comments': serif --text-2xl weight 600, margin 0 0 --space-4.\n- Signed in: the Composer ('Add a comment', serif field, pine 'Post comment' at the right), margin-bottom --space-6. Signed out: the muted hint 'Sign in to comment.', margin 0 0 --space-5.\n- .comment: margin 1.25rem 0. A top-level comment after another (.comments > .comment + .comment) gets padding-top 1.25rem and a 1px --divider top edge, so each top-level comment is its own turn. Replies (.replies > .comment) are margin 1rem 0.\n- Byline, then .body: --font-serif --text-md --text, line-height --leading, margin .25rem 0, pre-wrap, overflow-wrap anywhere, overflow clip.\n- Actions as quiet words under the body: Reply (Disclosure), for the owner Remove (Two-step), and the replies toggle (margin --space-1 0).\n- .replies: .75rem indent, .5rem padding, 1px --thread line.\n- Placeholder (.removed): serif italic --text-sm --text-muted.\n- At the cap, .cut holds the Continue link 'continue this thread →' in pine.\n- No comments (.no-comments): a serif italic muted line, margin --space-2 0, no box.",
+   "look": "The conversation, unboxed, in the --measure column. No thread box ever gains horizontal padding, border, width or position.\n- 'Comments' head: --text-xl weight 700, margin 0 0 1rem.\n- Signed in: the Composer ('Add a comment', cobalt 'Post comment'), margin-bottom 2rem. Signed out: the muted hint 'Sign in to comment.', margin 0 0 1.5rem.\n- .comment: margin 1.25rem 0, scroll-margin-top 1rem. A top-level comment after another (.comments > .comment + .comment) gets padding-top 1.25rem and a 1px --divider top edge.\n- Replies (.replies > .comment): margin 1rem 0.\n- Byline, then .body: --text-md --text, line-height --leading, margin .25rem 0, pre-wrap, overflow-wrap anywhere, overflow clip.\n- Then the Comment action row.\n- .replies: the 18px indent, a 2px --thread line.\n- Placeholder (.removed): italic --text-sm --text-muted.\n- At the cap, .cut holds the Continue link.\n- No comments (.no-comments): an italic muted line, margin .5rem 0, no box.",
    "states": [
     "signed out: 'Sign in to comment.', then the thread",
     "before thread.js: no toggles, every reply shown",
     "folded: 'Show replies' with a right chevron, replies hidden",
     "expanded: 'Hide replies' with a down chevron",
-    "reply open: Reply turns pine; the serif field and 'Post reply' at the right underneath",
-    "owner: Remove under Reply; open, the danger tray",
+    "reply open: Reply turns cobalt, with the field and 'Post reply' under it",
+    "owner: Remove beside Reply; opened, the danger tray",
     "removed comment with replies: italic 'comment removed', then its replies",
-    "depth cap: 'continue this thread →' at 32px tap height",
-    "300-character unbroken body or 39-character login: wraps inside 244px at 360",
+    "depth cap: 'continue this thread →' at a 32px tap height",
+    "120-character unbroken body or 39-character login: wraps inside 256px at 360",
     "no comments: the italic 'No comments yet.'"
    ]
   },
   {
    "name": "Feedback message",
-   "look": "Reader side (.own-feedback, list-style none, margin --space-5 0 0, padding 0): each li.feedback-message has a 1px --divider top edge, padding-top --space-4, margin-top --space-4, a 'You wrote <time>' Byline and a serif body. The author's reply (.feedback-reply): no fill, a 2px --accent left rule, padding .25rem 0 .25rem --space-4, margin-top --space-3, holding the Author badge, a time and a serif body, like a pull quote. Admin side (.feedback-inbox .feedback-message): a Card holding a Byline (avatar, login, the 'blocked' badge, time), the serif body, the author replies as above, and a reply form (sans textarea, pine 'Send reply', form margin-top --space-3).",
+   "look": "Reader side (.own-feedback: list-style none, margin 1.25rem 0 0, padding 0). Each li.feedback-message (the pinned '.feedback-message {' rule) has a 1px --divider top edge, padding-top 1rem and margin-top 1rem, a 'You wrote <time>' Byline, and the body. The author's reply (.feedback-reply): no fill, a 2px --accent left rule, padding .25rem 0 .25rem .75rem, margin .75rem 0 0, holding the Author badge, a time and the body. Admin side (.feedback-inbox .feedback-message): a Card with margin .75rem 0 0 and no top rule, holding a Byline (avatar, login, the 'blocked' badge, a mono time), the body, the author replies as above, and a reply form (textarea, cobalt 'Send reply', form margin .75rem 0 0).",
    "states": [
     "no own letters: the list is absent",
-    "letter with no reply: the body only",
-    "author replies: stacked pine-ruled blocks",
+    "letter without a reply: the body only",
+    "author replies: stacked cobalt-ruled blocks",
     "blocked sender (inbox): the danger 'blocked' badge",
     "no feedback (inbox): the inline Empty state"
    ]
   },
   {
-   "name": "Report frame",
-   "look": "iframe: display block, max-width 100%, a 1px --divider edge, --radius-sm, background-color Canvas. Nothing else, ever: no color-scheme, filter, opacity, blend or shadow on the frame or any ancestor below :root. The reader frame (.report-frame): width 100%, max-width 60rem, margin 0 auto, height 80vh, min-height 24rem, a sheet laid on the paper directly under the byline. The admin preview has the same look at its height attribute (600) at full width.",
+   "name": "Report sheet and frame",
+   "look": "iframe (every frame): display block, max-width 100%, 1px solid edge with border-color var(--divider), --radius-sm, background-color Canvas. Nothing else, ever: no color-scheme, filter, opacity, blend or shadow on the frame or any ancestor below :root. The reader frame (.report-frame): width 100%, height max(24rem, 100vh - 15rem), min-height 24rem, margin 0, inside div.sheet. .stage and .sheet have no fill and no padding, so only --bg is under the strip left of the frame. The admin preview (main[data-hband-admin] > iframe) is width 100% at its height attribute (600).",
    "states": [
-    "report with no background (light): a white sheet on the warm paper, exactly as it looks alone",
-    "report with its own dark rule (dark): its own dark background",
-    "light-only report viewed in dark: Chrome's opaque white canvas on the dark paper, as it looks alone",
+    "report with no background (light): a white sheet on the slate paper, exactly as it looks alone",
+    "report with its own dark rule (dark): its own dark page",
+    "report with no styles in dark: Chrome's #121212 canvas inside the hairline, on the navy paper",
     "keyboard focus on the frame: the focus ring"
    ]
   },
   {
-   "name": "Archive list",
-   "look": "ol.report-list in the 38rem column: width 100%, list-style none, padding 0, margin 0 auto. Each li.report-row: display flex, flex-direction column, gap .375rem, padding --space-5 0. Rows after the first take a 1px --divider top edge. Inside, by CSS order:\n- .published first (order -1): --font-sans --text-xs weight 600 uppercase, letter-spacing .06em, --text-muted, margin 0 ('PUBLISHED 2 JANUARY 2026').\n- The h2: --font-serif --text-2xl weight 600, line-height --leading-tight, letter-spacing -0.01em, margin 0, overflow-wrap anywhere, with the title link in --text and no underline.\n- .numbers last: --text-sm --text-muted, margin 0 ('3 likes · 2 comments · 10 views').\nThe old '·' before .numbers is gone. The page's .legend becomes a footnote after the list (Page layout).",
+   "name": "Reader rail",
+   "look": "div.rail: flex 1 1 var(--rail), min-width 0, display flex, flex-direction column, gap 1rem, holding the Reactions card, then the Letter card.",
    "states": [
-    "title hover: --accent with a 1px underline at offset .15em",
-    "title keyboard focus: the ring",
-    "long title: balances and wraps",
-    "no publish date: title and numbers only",
-    "many reports: an even list, newest first, no cap",
-    "no reports or unavailable: the page-level Empty state, with the footnote under it"
+    "wide: a 320px column to the right of the sheet, top-aligned with it",
+    "stacked (stage under about 930px): full width under the frame, reactions first"
    ]
   },
   {
-   "name": "Data table",
-   "look": "Admin reports list: width 100%, border-collapse separate, border-spacing 0, margin 0, no fill or outer border, --text-sm, tabular-nums. th and td: padding --space-3 / clamp(.375rem, 1.5vw, .75rem), left-aligned, vertical-align middle, 1px --divider bottom rule. thead th: padding-top and padding-bottom --space-2, --text-xs weight 600 uppercase .06em, --text-muted, overflow-wrap normal. Title column: link at --text-md weight 600 --text, no underline. Slug: --font-mono .8125rem muted. Status: the Status pill. First published and Size: muted; Size right-aligned. Body cells inherit overflow-wrap anywhere.",
+   "name": "Archive index",
+   "look": "ol.report-list across the page column: list-style none, padding 0, margin 0, 1px --divider top edge. Each li.report-row: display flex, flex-wrap wrap, align-items baseline, gap .25rem 1.5rem, padding .875rem 0, 1px --divider bottom edge. In CSS order:\n- .published (order -1): flex 0 0 13rem, margin 0, --text-xs weight 600, uppercase .06em, --text-muted.\n- h2: flex 1 1 18rem, min-width 0, margin 0, --text-lg weight 600, line-height --leading-tight, overflow-wrap anywhere, its link --text with no underline.\n- .numbers (order 1): flex 0 1 auto, margin 0, --text-sm --text-muted, tabular-nums, kept as its own block.",
    "states": [
-    "row hover: every cell takes --surface-2",
-    "title link hover: underline; keyboard focus: the ring",
-    "long slug or title: breaks anywhere in its cell",
-    "phone (343px): all five columns stay, side padding drops to 6px, headers wrap between words, no sideways scroll",
-    "no rows: the table is absent and the Empty state 'No reports yet.' shows"
+    "wide: one 52px line per report (date | title | numbers); the title column holds about 85 characters at 1280",
+    "phone: date, then the title (about 40 characters a line), then the numbers, stacked, about 110px for a two-line title",
+    "title hover: --accent with a 1px underline at offset .15em",
+    "title keyboard focus: the ring",
+    "60-character unbroken title: breaks anywhere inside its column",
+    "no publish date: title and numbers only",
+    "many reports: an even ruled list, newest first, no cap",
+    "no reports or unavailable: the page-level Empty state"
+   ]
+  },
+  {
+   "name": "Ledger table",
+   "look": "The /admin reports table as a ledger of entries: each report is its whole title on a line of its own, with its facts on a muted line under it, at every width, re-flowing with no scroll box. Chrome keeps table semantics under display block and flex (Roselli's 2022 tests); Safari may not, and the row still reads title, slug, status, time, size in source order. table, thead and tbody are display block. table is the card: --surface, 1px --divider edge, --radius, overflow clip, padding 0, width 100%, margin 0, --text-sm, tabular-nums.\n- tr: display flex, flex-wrap wrap, align-items baseline, gap .25rem .75rem, padding .75rem var(--panel-pad), 1px --divider bottom edge; the last body row has border-bottom 0.\n- thead tr: --surface-2 fill, padding-top and padding-bottom .5rem. th: --text-xs weight 600, uppercase .06em, --text-muted, overflow-wrap normal.\n- th and td: padding 0, border 0, min-width 0, text-align left. Columns by nth-child, the same in head and body:\n  1. Title: flex 1 1 100%, so it always has a line to itself; the link at --text-md weight 600 --text, line-height --leading-tight, no underline.\n  2. Slug: flex 1 1 10rem (it takes what the facts line leaves), --font-mono .8125rem, --text-muted.\n  3. Status: flex 0 0 6rem, the Status pill.\n  4. First published: flex 0 0 10rem, --font-mono .8125rem, --text-muted ('2026-12-01 09:00 UTC' or 'never').\n  5. Size: flex 0 0 6.5rem, text-align right (th too), --text-muted ('48213 bytes').\n- Body cells inherit overflow-wrap anywhere. Every row has the same widths, so slug, status, time and size line up as columns from entry to entry, and the header band wraps the same way: TITLE above SLUG · STATUS · FIRST PUBLISHED · SIZE.\n- .ledger itself has no styling beyond its flex sizing.",
+   "states": [
+    "1280 (ledger 832px, line 790px): two lines, 71px an entry: the title (about 100 characters of 16px/600) over the slug (about 50 mono characters), status, UTC time and size; the header band is 52px; about 9 entries fit above the fold",
+    "1920 (ledger 1344px, line 1302px): the same two lines; the title holds about 165 characters and a whole 80-character slug fits",
+    "phone (line 279–324px): three lines, about 92px: the title, then slug and status, then time and size (296px needed, 279 at the narrowest test width); a 60-character title or a 40-character slug adds a line of its own, about 130px",
+    "row hover: --surface-2 fill",
+    "title link hover: underline and --accent; keyboard focus: the ring",
+    "200-character title or 80-character slug: wraps within its cell; nothing scrolls sideways",
+    "no rows: the table is absent and the Empty state 'No reports yet.' shows in its place"
    ]
   },
   {
    "name": "Detail list",
-   "look": "dl as a Card: grid, columns max-content minmax(0, 1fr), align-items baseline, gap --space-3 / --space-5, max-width 44rem, margin 0 0 --space-6. dt: --text-sm weight 600 muted. dd: margin 0, min-width 0, overflow-wrap anywhere, tabular-nums, --text. The SHA-256 dd (dd:last-child): --font-mono .8125rem.",
+   "look": "dl as a Card: display grid, columns max-content minmax(0, 1fr), align-items baseline, gap .625rem 1.25rem, margin 0. dt: --text-sm weight 500 --text-muted. dd: margin 0, min-width 0, overflow-wrap anywhere, tabular-nums, --text. dd:nth-of-type(1) (slug), dd:nth-of-type(3) (first published) and dd:last-child (SHA-256) are --font-mono .8125rem.",
    "states": [
     "64-character SHA-256: wraps in its column and never widens the page",
-    "'never' for a never-published report: plain text"
+    "'never' for an unpublished report: plain text"
    ]
   },
   {
-   "name": "Plain list",
-   "look": "ul and ol default to padding-left --space-5. .report-list, .own-feedback, .blocked-comments and .blocked-feedback drop bullets and padding. In the blocked lists each li has padding --space-3 0 and a 1px --divider top edge; its time is display block, --text-sm muted; its span.body is serif --text; its 'removed' span is the italic placeholder; its Remove is the Two-step control.",
+   "name": "Overview tiles",
+   "look": "div.overview: display flex, flex-wrap wrap, align-items stretch, gap 1rem, margin 0 0 2rem. Items:\n- the dl: flex 3 1 24rem.\n- .tile (Votes): flex 1 1 10rem, a Card.\n- .tile.tile-danger (Delete): flex 2 1 14rem, a Card with the same --divider edge; danger appears only on its summary and its tray.\nA tile's h2 is an eyebrow: --text-xs weight 600, uppercase .06em, --text-muted, margin 0 0 .75rem. .tally: display block, margin 0, --text-2xl weight 700 --text, line-height 1.25, tabular-nums; .tally + .tally has margin-top .25rem.",
    "states": [
-    "long list: even separators, no cap",
-    "empty: the inline Empty state ('No comments.', 'No feedback.')"
+    "wide: Details | Votes | Delete on one row of equal height (about 600 / 216 / 336px at 1280)",
+    "phone: Details, Votes and Delete stacked full width; Delete ends at about 745px, inside the first screen",
+    "Delete open: the danger tray inside the tile, and the row grows with it"
+   ]
+  },
+  {
+   "name": "Paired columns",
+   "look": "div.pair: display flex, flex-wrap wrap, align-items flex-start, gap 2rem, margin 0 0 2rem. Each child (section.feedback-inbox, section.moderation) is flex 1 1 24rem, min-width 0. Section h2: --text-lg weight 700, margin 0 0 .75rem. Cards are stacked with margin .75rem 0 0. .mod is a Card holding the Byline, .reply-to (margin .25rem 0 0), the body and the Comment-action-style row of Remove and Block (details inline-block, margin-right 1rem).",
+   "states": [
+    "wide: inbox on the left, moderation on the right, each 576px at 1280",
+    "phone: inbox, then moderation",
+    "long moderation list: the right column runs long; the left ends early",
+    "no feedback / nothing visible: the inline Empty state under the heading"
+   ]
+  },
+  {
+   "name": "Split and upload panel",
+   "look": "div.split: display flex, flex-wrap wrap, align-items flex-start, gap 1.5rem 2rem. .ledger: flex 999 1 0, min-inline-size 60%. section.upload: flex 1 1 var(--rail), a Card. Its h2 is --text-lg weight 700, margin 0 0 .5rem; its p is --text-sm --text-muted. Its form has no card of its own; inputs and select are width 100%. The Replace form on the admin report (main > form[action='/admin/reports']) is a Card with max-width 40rem.",
+   "states": [
+    "1280: the ledger 832px and the 320px upload panel side by side, both starting under the page head; the panel is about 700px tall and ends just above the fold",
+    "1920: the ledger 1344px and the same 320px panel",
+    "stacked (split under about 880px, so windows under about 930px): the ledger, then the upload panel at full width",
+    "refused upload: the error notice under the page head, the form refilled"
+   ]
+  },
+  {
+   "name": "Blocked-account card",
+   "look": "section.blocked-account, a Card laid out as a grid: columns minmax(0, 1fr) auto, column-gap 1rem.\n- Row 1: the h2, in column 1 (display flex, align-items center, gap .625rem, --text-lg weight 700, margin 0, with a 2rem avatar).\n- Row 2: '.blocked-account > h2 + p', in column 1: margin .125rem 0 0, --text-sm --text-muted, with a mono time.\n- The form spans column 2, rows 1 to 3, align-self center, margin 0, holding the neutral Unblock.\n- Everything after spans 1 / -1. Each h3 is an eyebrow (--text-xs weight 600, uppercase .06em, --text-muted, margin 1.25rem 0 .5rem).\n- The lists (.blocked-comments, .blocked-feedback): no bullets, no padding, margin 0. Each li has padding .75rem 0 and a 1px --divider top edge. Its time is display block, --font-mono .8125rem, --text-muted. Its span.body is --text-md --text. Its 'removed' span is the italic placeholder. Its Remove is the Two-step control.\nOn the Blocked page, main[data-hband-admin]:has(> .blocked-account) is a grid board: repeat(auto-fill, minmax(min(100%, 30rem), 1fr)), column-gap 1.5rem, row-gap 1rem, align-items start. Every child that is not a .blocked-account spans 1 / -1.",
+   "states": [
+    "one account: one card in the first column",
+    "several accounts: two cards a row at 1280, three at 1920, one on phones",
+    "account with no login: 'GitHub user <id>'",
+    "no comments or no messages: the inline Empty state",
+    "nobody blocked: the page-level Empty state 'Nobody is blocked.' (no board)"
    ]
   },
   {
    "name": "Empty state",
-   "look": "Page-level (.empty, main.reader > h1:first-child + p:last-child, main.reader > .legend + p:last-child): --surface-2 fill, --radius, padding --space-7 --space-5, centred. On reader pages it is serif italic --text-lg --text-muted, width 100%, max-width 38rem, margin-left and margin-right auto. On admin pages (.empty) it is sans --text-md muted. Inline admin (.empty-inline, .feedback-inbox > h2 + p:last-child, .moderation > h2 + p:last-child, .blocked-account > h3 + p): --surface-2, --radius-sm, padding --space-3 --space-4, margin --space-2 0 0, --text-sm muted. The reader's .no-comments is the italic line in Comment thread, not a box.",
+   "look": "Page level (.empty, main.reader > h1:first-child + p:last-child, main.reader > .legend + p:last-child): a Card with padding 2rem 1.5rem, --text-md --text-muted, left-aligned. The reader ones have max-width var(--measure) and margin 0. Inline (.empty-inline, .feedback-inbox > h2 + p:last-child, .moderation > h2 + p:last-child, .blocked-account > h3 + p): --surface-2 fill, --radius-sm, padding .75rem 1rem, margin .5rem 0 0, --text-sm --text-muted, no edge. The reader's .no-comments is the italic line in Comment thread, not a box.",
    "states": [
-    "static; the text comes from the markup unchanged"
+    "static; the words come from the markup unchanged (No reports yet. / Reports cannot be shown right now. Try again in a moment. / Nobody is blocked.)"
    ]
   },
   {
    "name": "Code",
-   "look": "Inline code: --font-mono .875em, --surface-2, --radius-sm, padding .0625rem .3125rem, --text. pre (not shown today): --font-mono --text-sm, padding --space-3 --space-4, --surface-2, --radius-sm, overflow-x auto.",
+   "look": "Inline code: --font-mono .875em, --surface-2, radius .25rem, padding .0625rem .3125rem, --text. pre (not drawn today): --font-mono --text-sm, padding .75rem 1rem, --surface-2, --radius-sm, white-space pre-wrap, overflow-wrap anywhere. It never scrolls sideways.",
    "states": [
     "static"
    ]
   },
   {
    "name": "Headings",
-   "look": "Reader title (main.reader > h1): --font-serif, --text-display, weight 600, line-height --leading-display, letter-spacing -0.015em, balance, centred, max-width 44rem, margin 0 auto --space-3. Reader h2: serif --text-2xl weight 600, line-height 1.2, letter-spacing -0.01em, margin 0 0 --space-4. Archive and letter-card h2 as in their components. Admin h1: serif --text-3xl weight 600 (Page head). Admin h2: sans --text-xl weight 600, letter-spacing -0.01em, margin 2.5rem 0 --space-4. h3: sans --text-lg weight 600, margin --space-5 0 --space-2. Eyebrow h3 in .blocked-account: --text-xs weight 600 uppercase .06em muted. Not allowed h1: serif --text-3xl weight 600, margin 0 0 --space-4. p: margin --space-3 0.",
+   "look": "Reader title (main.reader > h1): --text-display, weight 700, line-height --leading-display, letter-spacing -0.02em, left-aligned, max-width 48rem, margin 0 0 .5rem, overflow-wrap anywhere. Reader section heads (.comments > h2): --text-xl weight 700, letter-spacing -0.01em. Rail card h2: --text-lg weight 700. Admin h1: the Page head. Admin h2 (main[data-hband-admin] > h2: Preview, Replace): --text-lg weight 700, margin 2rem 0 .75rem. Eyebrow h2/h3 in tiles and blocked cards. Not allowed h1: --text-display weight 700, margin 0 0 1rem. p: margin .75rem 0.",
    "states": [
-    "long report title: balanced over two or three lines; 36px on a phone, 56px on a desktop"
+    "long report title: balanced over two or three lines, 28px on a phone and 40px on a desktop",
+    "60-character unbroken title: breaks anywhere"
    ]
   }
  ],
- "layout": "html carries --bg. The Site header spans the full width on the paper, with its content inset by max(1rem, (100% - 70rem) / 2) and a hairline under it.\n\n**Reader pages** (main.reader): main is centred, at most 72rem, padding 1.5rem 1rem 4rem (literal), plus padding-top clamp(2rem, 1rem + 3vw, 4rem) as a longhand.\n- Report and home: the serif title centred in 44rem, then the Author byline, then the report sheet (60rem, centred).\n- Then one centred 38rem reading column holds the Reactions row, the Letter card and Comments, separated by --space-section.\n- Branch page: the title, then the centred 'Back to the full report' link, then the 'Thread' section in the 38rem column.\n- All reports: main.reader:has(> .legend) is display flex, flex-direction column. Its h1 has margin-bottom --space-head; the archive list and any empty state follow in the 38rem column (width 100%, auto side margins). The .legend takes order 1, so it becomes a footnote after the list: width 100%, max-width 38rem, margin 2.5rem auto 0, text-align left, --text-sm muted. The writing leads and the counting note follows.\n\n**Admin pages**: below the header, div.admin (at most 72rem, centred, flex, wrap, align-items flex-start) holds the Admin sidebar (flex 1 1 13rem) and main[data-hband-admin] (flex 999 1 40rem, max-width none, margin 0, padding 1.5rem 1rem 4rem, padding-top 2rem). Each main opens with the Page head. Cards and forms are 44rem; the table and preview are full width.\n\n**Other pages** (Not allowed): body > main is centred at 38rem with padding-top --space-8.\n\n**Rhythm**:\n- 48 to 64px between reader sections; 40px from the frame to the reactions rule.\n- 2.5rem plus a hairline between top-level comments; 16px between replies; 4px from a byline to its words.\n- 24px of padding in each archive row.\n- 40px above an admin h2; 32px under the admin page head; 16px between cards and form rows; 12px from a field to its button; 8px from a label to its field.\n\n**Phone width.** There are no at-rules, so nothing switches at a breakpoint; everything changes by wrapping and clamp():\n- The header nav wraps under the brand.\n- Titles shrink from 56px to 36px and section gaps from 64px to 48px.\n- The report sheet becomes 343px wide.\n- The reactions line and its pills wrap, and the byline wraps centred.\n- The letter card's padding drops to 16px.\n- On admin pages the sidebar becomes one row above the page head, the page-head action wraps under the title, and table cell padding drops to 6px.\n- Every long word (logins, slugs, the SHA-256, unbroken comment bodies) breaks anywhere.\n\nAt 375 the content is 343px and a level-5 comment keeps 259px (244px at 360). No screen scrolls sideways.",
- "foundation": "**The stylesheet.** Every visual decision lives in internal/server/static/site.css, served same-origin at /static/site.css from staticFS under the unchanged siteCSP (style-src 'self'; no webfont, no url()). The file runs in this order:\n1. Line 1: `:root { color-scheme: light dark; }`.\n2. A second :root with every token. Colours are light-dark(#hex6, #hex6). The font families and the type, space and shape scales come next, under the same names as today, so internal/server/stylesheet_test.go's nonColourTokens and pairRows hold unedited.\n3. The `[hidden]:not(:target) { display: none !important; }` guard.\n4. The element baseline.\n5. The components, bound to today's classes, elements and form actions, plus the admin classes already in the markup (.admin, .admin-nav, .page-head, .crumb, .pill, .pill-*, .lede, .empty, .empty-inline, .upload) and one new reader class, .author.\n6. The page parts, keeping every pinned rule text.\n\nThere is no at-rule, so dark mode comes only from light-dark() under color-scheme, which follows the visitor's prefers-color-scheme.\n\n**The shell.** The one stylesheet link is in the \"head\" partial of internal/layout/templates/base.html (embedded by internal/layout/layout.go as layout.FS). \"page-start\" and \"page-end\" open and close every page:\n- internal/server parses them first through parsePages() in internal/server/router.go. Its \"header\" and \"admin-nav\" defines live in internal/server/templates/layout.html.\n- internal/auth/owner.go parses layout.FS, then internal/auth/templates/forbidden.html, which defines its brand-only \"header\".\n\n**The pages.** No page has its own head, style block or style attribute:\n- report.html, branch.html and all_reports.html take the look through the shell. report.html gains the author span in its meta line.\n- admin.html, admin_report.html and admin_blocked.html wrap their main in div.admin after admin-nav.\n- forbidden.html takes the shell and its own brand-only header.\n- comments.html and feedback.html are partials of report.html and branch.html.\n\nA later page gets the look by opening with page-start and closing with page-end; a later admin page also takes .admin and admin-nav. A later colour is a new light-dark() token in :root plus a row in TestStylesheetTokens."
+ "layout": "html carries --bg; body has no fill and margin 0.\n\n**Header band.** The site header is a full-width --surface band with a hairline under it, its content inset onto the page column. The page column is --page = max(76rem, 100% - 12rem):\n- 1216px in a 1280 window, with content 1184px wide starting 40px in;\n- about 1713–1728px at 1920, with content starting about 112px in;\n- the whole width below 1248px.\nEvery main has max-width var(--page), margin 0 auto and padding 1.5rem 1rem 4rem. The 1rem gutter is literal.\n\n**Reader report and home (main.reader).**\n- main.reader adds padding-top clamp(1.25rem, .75rem + 1.5vw, 2rem).\n- The title is left-aligned (max 48rem), then the byline.\n- Then div.stage: display flex, flex-wrap wrap, align-items flex-start, gap 1.5rem 2rem.\n  - div.sheet: flex 999 1 0, min-inline-size 62%. It holds the report frame at height max(24rem, 100vh - 15rem), so the report runs from under the byline to just above the fold.\n  - div.rail: flex 1 1 20rem, a column of the Reactions card and the Letter card.\n  - They sit side by side while the stage is at least about 930px wide, and stack below that.\n- section.comments follows as a direct child of main.reader: max-width 42rem, left-aligned, margin-top --space-section.\n- At 1280 the sheet is 832×660 beside a 320px rail. At 1920 it is 1329×720.\n\n**Branch.** The title, the Back link, then the Thread in the 42rem column.\n\n**All reports.** The title, the legend as a subtitle (max 48rem, margin 0 0 --space-head), then the archive index across the page column.\n\n**Admin pages.**\n- div.admin is a plain block. The header band loses its hairline (.site-header:has(+ .admin)) and continues into the full-width --surface tab strip, inset to the page column, with 'View site' at its right end.\n- main is on the page column: the page head, then the content.\n- /admin: div.split, with the ledger (832px at 1280, 1344px at 1920) and the 320px upload panel beside it. Every ledger entry is two lines, the whole title over its mono facts, 71px.\n- Admin report: div.overview (Details | Votes | Delete), then div.pair (inbox | moderation), then Preview at full width, then Replace (form max 40rem).\n- Blocked: the lede, then a board of account cards in auto-fill columns of at least 30rem.\n\n**Other pages (Not allowed).** A brand-only band. body > main:not(.reader) takes padding-top 4rem; its content is left-aligned on the page column, with no border or panel.\n\n**Rhythm.**\n- 20–24px from the byline to the sheet; 24–40px from the stage to Comments.\n- 1.25rem plus a hairline between top-level comments; 16px between replies; 4px from a byline to its words.\n- Admin: 24px under the page head, 32px under the overview, 16px between cards and between form rows, 12px from a field to its button, 8px from a label to its field, 71px a ledger entry.\n\n**Phone width.** There are no at-rules, so nothing switches at a breakpoint. Everything changes by wrapping, min-inline-size and clamp():\n- The signed-in nav wraps onto its own lines under the brand. The signed-out header stays one 56px row when the band has about 336px, which it has at 390.\n- The tab strip stays one row of three.\n- The stage stacks into frame, Reactions, Letter, Comments. The frame is 358×604 at 390.\n- Titles drop from 40 to 28px (admin from 30 to 24px), and section gaps to 24px.\n- Archive rows stack into date, title, numbers.\n- Ledger entries take three lines (title; slug and status; time and size), with the header band wrapping the same way; the upload panel follows at full width.\n- The overview tiles and the pair stack.\n- The blocked board becomes one column.\n- Every long word (logins, slugs, the SHA-256, unbroken bodies, 60-character titles) breaks anywhere.\n- A level-5 comment keeps 256px at 360. No screen scrolls sideways, and no box scrolls inside itself.\n\n**Large (1920).** The page column grows to about 1713px. The extra width goes to the report sheet (1329px) and the ledger (1344px), never to a new pane. Reading columns keep their 42–48rem measure.",
+ "foundation": "**The stylesheet.** Every visual decision lives in internal/server/static/site.css. It is served same-origin at /static/site.css from staticFS under the unchanged siteCSP (style-src 'self'; no webfont, no url()), and it is rewritten from scratch in this order:\n1. Line 1: `:root { color-scheme: light dark; }`.\n2. A second :root holding every token. The colour names are kept, each with a new light-dark(#hex6, #hex6) value. The type, space and shape tokens follow. New: --page, --measure and --rail. Dropped: --font-serif and --radius-pill.\n3. The `[hidden]:not(:target) { display: none !important; }` guard.\n4. The element baseline.\n5. The controls.\n6. The role bindings (the same selectors probe.js reads).\n7. The components.\n8. The page layouts.\nThe rules are flat, one per line, with no at-rule, no url(), no motion, no translucent colour, no gradient or background image, no fixed or sticky position and no overflow auto or scroll. Dark mode comes only from light-dark() under color-scheme.\n\n**The shell.**\n- The one stylesheet link is in the \"head\" partial of internal/layout/templates/base.html (layout.FS). Its \"page-start\" and \"page-end\" open and close every page, and the file is unchanged.\n- internal/server parses it first through parsePages() in internal/server/router.go. Its \"header\" and \"admin-nav\" defines live in internal/server/templates/layout.html and are unchanged: CSS turns them into the band and the tab strip.\n- internal/auth/owner.go parses layout.FS, then internal/auth/templates/forbidden.html, which defines the brand-only \"header\" (header.site-header with a.brand).\n\n**The pages.** No page has its own head, style block or style attribute.\n- report.html gains div.stage/div.sheet/div.rail.\n- admin_report.html gains div.overview/div.tile/div.tile.tile-danger/div.pair, with the Delete block moved into the overview byte-for-byte.\n- admin.html gains div.split/div.ledger.\n- comments.html, feedback.html, branch.html, all_reports.html, admin_blocked.html and forbidden.html keep their bytes and take the look through the shell.\n\n**Later pages.** A later page gets the look by opening with page-start and closing with page-end. A later admin page also takes div.admin and admin-nav. A later colour is a new light-dark() token in :root plus a row in TestStylesheetTokens' pairRows. A later non-colour token is added to nonColourTokens in internal/server/stylesheet_test.go."
 }

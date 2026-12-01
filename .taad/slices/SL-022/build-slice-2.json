@@ -1,0 +1,281 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-022",
+ "stage": "build-slice",
+ "attempt": 2,
+ "at": "2026-12-01T03:13:24.144Z",
+ "head": "70f45b34ec29d34d24a217265688253c6d85ce4c",
+ "run_id": 12627,
+ "summary": "Closed the two accepted code-review defects with the smallest change. O-026: site.css now writes the meta-link rules as `.meta a:not(.back)` (and its hover), so the branch page's Back link keeps the cobalt link colour in both schemes. The planted test is at internal/server/branch_back_link_test.go. O-028: the four SL-022 site.css fitness patterns in .taad/fitness.yaml are now case-insensitive. The gradient pattern also catches `image-set(` and `cross-fade(`. 29 fire/quiet corpus rows were added to rule_spellings.json, with a bounded_by entry. The planted test is at internal/fitnessrules/sl022_case_test.go. The full suite passes, and E-014 lines 2, 4 and 7 pass through the ledger runner.",
+ "payload": {
+  "status": "complete",
+  "summary": "Closed the two accepted code-review defects with the smallest change. O-026: site.css now writes the meta-link rules as `.meta a:not(.back)` (and its hover), so the branch page's Back link keeps the cobalt link colour in both schemes. The planted test is at internal/server/branch_back_link_test.go. O-028: the four SL-022 site.css fitness patterns in .taad/fitness.yaml are now case-insensitive. The gradient pattern also catches `image-set(` and `cross-fade(`. 29 fire/quiet corpus rows were added to rule_spellings.json, with a bounded_by entry. The planted test is at internal/fitnessrules/sl022_case_test.go. The full suite passes, and E-014 lines 2, 4 and 7 pass through the ledger runner.",
+  "files": [
+   {
+    "path": "internal/server/static/site.css",
+    "change": "modified",
+    "why": "O-026: `.meta a` and `.meta a:hover` become `.meta a:not(.back)` and `.meta a:not(.back):hover`, so the Back link inside p.meta takes the global link colour (--anchor), as look.json specifies"
+   },
+   {
+    "path": "internal/server/branch_back_link_test.go",
+    "change": "added",
+    "why": "O-026: the engine's planted test, TestBranchBackLinkIsTheLinkColour, checking a.back's computed colour equals --anchor in light and dark on the reader branch page"
+   },
+   {
+    "path": ".taad/fitness.yaml",
+    "change": "modified",
+    "why": "O-028: the overflow, background-image and position patterns of the three SL-022 site.css rules get (?i). The gradient pattern becomes (?i)(gradient|image-set|cross-fade)\\( so the image functions that need no url( are refused too"
+   },
+   {
+    "path": "internal/fitnessrules/testdata/rule_spellings.json",
+    "change": "modified",
+    "why": "O-028: 29 new rows (16 fire, 13 quiet) for letter case, minified, !important, line-break and tab, vendor and logical spellings, plus a bounded_by entry naming the class and what stays unbounded"
+   },
+   {
+    "path": "internal/fitnessrules/sl022_case_test.go",
+    "change": "added",
+    "why": "O-028: the engine's planted test, TestSiteCSSRulesIgnoreLetterCase, running the three rules on upper-case spellings"
+   }
+  ],
+  "obligations": [
+   {
+    "key": "O-026",
+    "done": true,
+    "how": "The meta-link rules now exclude the Back link: `.meta a:not(.back) { color: var(--ink-muted); }` and `.meta a:not(.back):hover { color: var(--ink); }`. a.back on the branch page then takes the global link colour (--anchor) with .back's own hover underline. I put the engine's test at internal/server/branch_back_link_test.go unchanged. It passes with the fix. With the fix removed it fails with `dark=false: ... is rgb(75, 85, 103), want ... rgb(39, 71, 201)` and the same for dark. The whole suite passes. Run on the real seeded product, the served /static/site.css holds the new rules and the branch page renders p.meta > a.back.",
+    "mutation": {
+     "file": "internal/server/static/site.css",
+     "find": ".meta a:not(.back) { color: var(--ink-muted); }",
+     "replace": ".meta a { color: var(--ink-muted); }",
+     "test_command": "go test -count=1 -run ^TestBranchBackLinkIsTheLinkColour$ ./internal/server"
+    }
+   },
+   {
+    "key": "O-028",
+    "done": true,
+    "how": "I added the corpus rows and the engine's test first and ran them against the unfixed patterns: TestRuleSpellingsCorpus failed 16 rows (upper-case overflow, Background-Image, Linear-Gradient, Position: Sticky and the rest, plus image-set and cross-fade) and TestSiteCSSRulesIgnoreLetterCase failed all three cases. Then I prefixed the overflow, background-image and position patterns with (?i), as single-quoted scalars like line 621. I widened the gradient pattern to (gradient|image-set|cross-fade)\\(. Now every row passes, and the whole fitnessrules package passes, including TestRulesHoldOnTheTree over the real site.css. The class is bounded by who produces its members: letter case, spacing and line breaks around the colon, minified and !important forms, vendor and logical spellings, and the shorthand `background` carrying an image function. The corpus has a quiet row for each, with the same words in a harmless place. The bounded_by entry names what stays unbounded: a comment or escape inside a property name, a value built through var(), and nesting. probe.js still reads computed overflow-x and position on the seeded screens.",
+    "corpus": "internal/fitnessrules/testdata/rule_spellings.json",
+    "mutation": {
+     "file": ".taad/fitness.yaml",
+     "find": "'(?i)position\\s*:\\s*(-webkit-)?(fixed|sticky)'",
+     "replace": "'position\\s*:\\s*(-webkit-)?(fixed|sticky)'",
+     "test_command": "go test -count=1 -run ^TestSiteCSSRulesIgnoreLetterCase$ ./internal/fitnessrules"
+    }
+   }
+  ],
+  "tests": [
+   {
+    "command": "go test -count=1 -run ^(TestSiteCSSRulesIgnoreLetterCase|TestRuleSpellingsCorpus)$ ./internal/fitnessrules",
+    "outcome": "failed",
+    "note": "Before the pattern fix, as intended: 16 corpus rows must-fire-but-quiet and 3 planted cases not firing."
+   },
+   {
+    "command": "go test -count=1 ./internal/fitnessrules",
+    "outcome": "passed",
+    "note": "After the fix, with the 29 new corpus rows and TestRulesHoldOnTheTree."
+   },
+   {
+    "command": "go test -count=1 -run ^TestBranchBackLinkIsTheLinkColour$ ./internal/server",
+    "outcome": "passed",
+    "note": "With the fix. With `.meta a { ... }` restored it fails: rgb(75, 85, 103) and rgb(163, 174, 192) instead of the link colour."
+   },
+   {
+    "command": "go test -count=1 -p 4 ./...",
+    "outcome": "passed",
+    "note": "All packages ok, exit 0, including internal/server (look rig, TestEveryScreenIsDesigned, stylesheet and phone tests) and every tests/acceptance package."
+   },
+   {
+    "command": "pwsh -NoProfile -File .taad/slices/SL-022/checks/run-e014-line.ps1 -Line 2 (and 4, 7)",
+    "outcome": "passed",
+    "note": "Line 2: 459 of 1132 rules shared with 7ba860e (40.5%, under the 50% bar). Line 4: 7188 texts judged, lowest 5.55:1. Line 7: 227 rules read, 22 colour tokens."
+   },
+   {
+    "command": "go run ./internal/testutil/seeded -port 18743, then GET /static/site.css and /reports/e004-look/comments/5",
+    "outcome": "passed",
+    "note": "The real seeded product served the new `.meta a:not(.back)` rules and the branch page with p.meta > a.back. I stopped the launcher afterwards and the port is free."
+   }
+  ],
+  "cases": [
+   {
+    "key": "C-001",
+    "test_name": "server.TestThreadFitsPhoneWidth",
+    "test_command": "go test -count=1 -run ^TestThreadFitsPhoneWidth$ ./internal/server"
+   },
+   {
+    "key": "C-002",
+    "test_name": "server.TestEveryScreenIsDesigned",
+    "test_command": "go test -count=1 -run ^TestEveryScreenIsDesigned$ ./internal/server"
+   },
+   {
+    "key": "C-003",
+    "test_name": "server.TestEveryScreenIsDesigned",
+    "test_command": "go test -count=1 -run ^TestEveryScreenIsDesigned$ ./internal/server"
+   },
+   {
+    "key": "C-004",
+    "test_name": "server.TestFrameOracleSeesADroppedCanvas",
+    "test_command": "go test -count=1 -run ^TestFrameOracleSeesADroppedCanvas$ ./internal/server"
+   },
+   {
+    "key": "C-005",
+    "test_name": "server.TestReportFrameKeepsItsOwnCanvas",
+    "test_command": "go test -count=1 -run ^TestReportFrameKeepsItsOwnCanvas$ ./internal/server"
+   },
+   {
+    "key": "C-006",
+    "test_name": "server (package: every behaviour test)",
+    "test_command": "go test -count=1 ./internal/server"
+   },
+   {
+    "key": "C-007",
+    "test_name": "server.TestEveryScreenIsDesigned",
+    "test_command": "go test -count=1 -run ^TestEveryScreenIsDesigned$ ./internal/server"
+   },
+   {
+    "key": "C-008",
+    "test_name": "server.TestEveryScreenIsDesigned",
+    "test_command": "go test -count=1 -run ^TestEveryScreenIsDesigned$ ./internal/server"
+   },
+   {
+    "key": "C-009",
+    "test_name": "server.TestLookProbeSeesTheStylesheetBeforeTheDesign",
+    "test_command": "go test -count=1 -run ^TestLookProbeSeesTheStylesheetBeforeTheDesign$ ./internal/server"
+   },
+   {
+    "key": "C-010",
+    "test_name": "TestE014Line2TheLookIsNew (ledger body, run by the slice's checks script)",
+    "test_command": "pwsh -NoProfile -File .taad/slices/SL-022/checks/run-e014-line.ps1 -Line 2"
+   },
+   {
+    "key": "C-011",
+    "test_name": "server.TestReportScriptsNeverRun",
+    "test_command": "go test -count=1 -run ^TestReportScriptsNeverRun$ ./internal/server"
+   },
+   {
+    "key": "C-012",
+    "test_name": "server.TestEveryScreenIsDesigned",
+    "test_command": "go test -count=1 -run ^TestEveryScreenIsDesigned$ ./internal/server"
+   },
+   {
+    "key": "C-013",
+    "test_name": "server.TestEveryScreenIsDesigned",
+    "test_command": "go test -count=1 -run ^TestEveryScreenIsDesigned$ ./internal/server"
+   }
+  ],
+  "deviations": [
+   "Colour tokens renamed (design: keep names unless the e014_2 log shows 35% or more shared rules). The measured share was 695 of 1132 (61%), which fails line 2's 50% bar, so the 22 colour tokens were renamed (bg->paper, surface->panel, surface-2->sunken, text->ink, text-muted->ink-muted, border->edge, divider->rule, thread->reply-line, link->anchor, accent->action, danger->critical, ok->success, warning->caution, focus->ring and their -hover/-soft/on- variants). Share is now 459 of 1132 (40.5%). pairRows, decorativeTokens and look_test tokens() follow with the same bars. (Carried from attempt 1; unchanged.)",
+   "Finding M1's premise did not reproduce: without a min-inline-size the stage already stacks at 360-430 px because Chrome gives an iframe a 300 px minimum. What the missing trigger leaves undecided is the stack point, so the trigger and its measurement target 800, 960 and 1280 as well as 360 and 375. (Carried from attempt 1.)",
+   "The ledger table has no `overflow: clip` (design had it for the rounded card): the computed overflow check refuses hidden and clip, so corners are rounded on the header and last rows instead. (Carried from attempt 1.)",
+   "Reader empty panels use margin-top .75rem (design: margin 0) so the title and the panel do not touch. (Carried from attempt 1.)",
+   "`position: -webkit-sticky` is dropped by this Chrome (computes static), so the vendor spelling is held only by the regex and its corpus rows. (Carried from attempt 1.)",
+   "The E-014 bodies stay in the ledger and are run by .taad/slices/SL-022/checks/run-e014-line.ps1, not committed under tests/acceptance (Q-039). Cases C-007 and C-008 name TestEveryScreenIsDesigned in place of the e014 packages that do not exist in the tree. (Carried from attempt 1.)",
+   "This attempt: the gradient fitness pattern also refuses image-set( and cross-fade(, beyond the instance the review named. background: image-set(\"a.png\" 1x) is a banned image that needs no url(, so lintStylesheet's url check does not see it. It belongs to the same class (a banned declaration spelled so the pattern misses it)."
+  ],
+  "not_built": [
+   "A stepped screen for the Block tray on the owner admin report at phone: the staging seed's non-author commenter is not proven, so a missed step could land on the Blocked users tab. Recorded as unjudged. (Carried from attempt 1.)",
+   "The engine's phone viewport change from 390 to 375/360 (taad_v3 screenlook.py, outside this repository): filed as a follow-up; the design is stated across 360-430 px. (Carried from attempt 1.)"
+  ],
+  "follow_ups": [
+   "Change TAAD's screen-check phone viewport from 390x844 to 375 (and add 360) in taad_v3 backend/taad3/screenlook.py WIDTHS; the engine lives outside this repository.",
+   ".taad/look.json still names the old colour tokens (--bg, --surface, --text ...); the designer stage should record the renamed set (--paper, --panel, --ink, --action, --critical ...).",
+   "Run Fitness op=check on the tree: the four SL-022 site.css patterns use single-quoted scalars and the Go loader passes, but the engine's strict parser could not be run from here (lesson #971).",
+   "SC-059 to SC-061 (lintStylesheet's brace-free reader) stay dropped; the new stylesheet was written in the shapes it reads plainly."
+  ],
+  "screens": [
+   {
+    "name": "Reader home and header (signed out)",
+    "open": "/",
+    "steps": []
+   },
+   {
+    "name": "Report page as a reader",
+    "open": "/auth/github/login?next=%2Freports%2Fe004-look",
+    "steps": [
+     "Continue as a reader"
+    ]
+   },
+   {
+    "name": "Report page as a reader, Reply opened",
+    "open": "/auth/github/login?next=%2Freports%2Fe004-look",
+    "steps": [
+     "Continue as a reader",
+     "Reply"
+    ]
+   },
+   {
+    "name": "Report page as the owner, Remove opened",
+    "open": "/auth/github/login?next=%2Freports%2Fe004-look",
+    "steps": [
+     "Continue as the owner",
+     "Remove"
+    ]
+   },
+   {
+    "name": "All reports",
+    "open": "/reports",
+    "steps": []
+   },
+   {
+    "name": "Thread branch page",
+    "open": "/reports/e004-look/comments/5",
+    "steps": []
+   },
+   {
+    "name": "Not allowed page",
+    "open": "/auth/github/login?next=%2Fadmin",
+    "steps": [
+     "Continue as a reader"
+    ]
+   },
+   {
+    "name": "Admin: Reports",
+    "open": "/auth/github/login?next=%2Fadmin",
+    "steps": [
+     "Continue as the owner"
+    ]
+   },
+   {
+    "name": "Admin: report page (published)",
+    "open": "/auth/github/login?next=%2Fadmin%2Freports%2Fe004-look",
+    "steps": [
+     "Continue as the owner"
+    ]
+   },
+   {
+    "name": "Admin: report page (published), Delete opened",
+    "open": "/auth/github/login?next=%2Fadmin%2Freports%2Fe004-look",
+    "steps": [
+     "Continue as the owner",
+     "Delete"
+    ]
+   },
+   {
+    "name": "Admin: report page (draft)",
+    "open": "/auth/github/login?next=%2Fadmin%2Freports%2Fe004-draft",
+    "steps": [
+     "Continue as the owner"
+    ]
+   },
+   {
+    "name": "Admin: Blocked users, Remove opened",
+    "open": "/auth/github/login?next=%2Fadmin%2Fblocked",
+    "steps": [
+     "Continue as the owner",
+     "Remove"
+    ]
+   }
+  ],
+  "app": {
+   "command": "go run ./internal/testutil/seeded -port {port}",
+   "url": "http://127.0.0.1:{port}/"
+  },
+  "architecture": [
+   {
+    "block": "C-008",
+    "kind": "line",
+    "find": "with the like count, comments, vote controls and the feedback box shown below it",
+    "replace": "with the like count, vote controls and the feedback box in a rail beside it on wide screens (below it on narrow ones) and the comments below",
+    "why": "internal/server/templates/report.html wraps the frame in div.stage > div.sheet and the votes section and feedback template in div.rail; internal/server/static/site.css .stage/.sheet/.rail put them side by side from about 930 px of content and stack them below"
+   }
+  ]
+ }
+}
