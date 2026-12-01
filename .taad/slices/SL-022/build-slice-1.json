@@ -1,0 +1,470 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-022",
+ "stage": "build-slice",
+ "attempt": 1,
+ "at": "2026-12-01T02:27:25.563Z",
+ "head": "e169096b0ce42e53ad586efa0d65c073396a3a52",
+ "run_id": 12622,
+ "summary": "Built the redraw. site.css is rewritten from scratch to look.json: cool slate paper, cobalt accent, one sans family with mono for machine facts, flat panels, danger the only warm colour, an 18 px thread indent (256 px at the cap at 360). Three templates gain wrappers: report.html (.stage/.sheet/.rail), admin_report.html (.overview with tiles, Delete moved up byte-identical, .pair) and admin.html (.split/.ledger). The rig is extended: overlap, overflow, position and per-kind-position checks in probe.js, 503 / owner-branch / long-title states, a 3900 px capture assertion, a frame-canvas helper with two mutation tests, and a wrap-trigger lint with a corpus. All 34 packages pass under `go test -count=1 ./...`, and all seven E-014 ledger bodies pass through a ledger-reading runner. The design's rename trigger fired on line 2, so the 22 colour tokens were renamed.",
+ "payload": {
+  "status": "complete",
+  "summary": "Built the redraw. site.css is rewritten from scratch to look.json: cool slate paper, cobalt accent, one sans family with mono for machine facts, flat panels, danger the only warm colour, an 18 px thread indent (256 px at the cap at 360). Three templates gain wrappers: report.html (.stage/.sheet/.rail), admin_report.html (.overview with tiles, Delete moved up byte-identical, .pair) and admin.html (.split/.ledger). The rig is extended: overlap, overflow, position and per-kind-position checks in probe.js, 503 / owner-branch / long-title states, a 3900 px capture assertion, a frame-canvas helper with two mutation tests, and a wrap-trigger lint with a corpus. All 34 packages pass under `go test -count=1 ./...`, and all seven E-014 ledger bodies pass through a ledger-reading runner. The design's rename trigger fired on line 2, so the 22 colour tokens were renamed.",
+  "files": [
+   {
+    "path": "internal/server/static/site.css",
+    "change": "modified",
+    "why": "Rewritten from scratch to look.json (tokens, controls, role bindings, components, page layouts); colour tokens renamed after E-014 line 2 measured 61% shared rules; passes lintStylesheet and every pinned rule"
+   },
+   {
+    "path": "internal/server/templates/report.html",
+    "change": "modified",
+    "why": "Found state gains div.stage > div.sheet (the frame) and div.rail (votes, feedback); comments stay a direct child of main.reader"
+   },
+   {
+    "path": "internal/server/templates/admin_report.html",
+    "change": "modified",
+    "why": "div.overview (dl, Votes tile, danger Delete tile with the byte-identical details.delete moved up) and div.pair around inbox and moderation"
+   },
+   {
+    "path": "internal/server/templates/admin.html",
+    "change": "modified",
+    "why": "div.split > div.ledger around the table or empty panel, upload section beside it"
+   },
+   {
+    "path": "internal/server/stylesheet_test.go",
+    "change": "modified",
+    "why": "Look change (token vocabulary): nonColourTokens drops --font-serif and --radius-pill and adds --page, --measure, --rail; decorativeTokens and pairRows follow the renamed colour tokens with the same bars"
+   },
+   {
+    "path": "internal/server/look_test.go",
+    "change": "modified",
+    "why": "New states (two 503 states, owner branch, four long-title states with an 80-char slug), 360 px pass for the long-title admin states, 3900 px capture-coverage and reader-height assertions, token lookups renamed, bare count 11, TestLookProbeSeesWhatTheDesignForbids"
+   },
+   {
+    "path": "internal/server/frame_test.go",
+    "change": "modified",
+    "why": "Oracle extracted into frameCanvas with a per-scheme blindness self-check and a rect.left>=24 guard; TestFrameOracleSeesADroppedCanvas and TestFrameOracleSeesAFrameTooNearTheEdge added"
+   },
+   {
+    "path": "internal/server/wrap_test.go",
+    "change": "added",
+    "why": "lintWrapTriggers, its corpus test, the real-stylesheet census, and a browser test that rows stack at 360/375/800/960 and hold columns at 1280, with a test that it fails without .sheet's minimum"
+   },
+   {
+    "path": "internal/server/testdata/wrap_trigger_corpus.json",
+    "change": "added",
+    "why": "Corpus for the class 'intrinsic two-column wrapper with no wrap trigger': 12 fire rows and 18 quiet rows"
+   },
+   {
+    "path": "internal/server/testdata/look/probe.js",
+    "change": "modified",
+    "why": "Adds overlap check (own summary of a closed details probed, dt/dd and iframe added, frame corners and rail intersection), computed overflow and position checks against bare.html defaults, per-kind page tops and page height"
+   },
+   {
+    "path": "internal/server/testdata/look/bare.html",
+    "change": "modified",
+    "why": "An img and an iframe added so the browser's own overflow default of each is read"
+   },
+   {
+    "path": ".taad/fitness.yaml",
+    "change": "modified",
+    "why": "Kept the three SL-022 site.css rules a earlier stage had added and fixed them: background-image banned outright (RE2-evaluable), overflow pattern widened to auto|scroll|overlay|hidden, position pattern widened to -webkit- spellings; single-quoted scalars"
+   },
+   {
+    "path": "internal/fitnessrules/testdata/rule_spellings.json",
+    "change": "modified",
+    "why": "Rules under test and 27 fire/quiet rows for the three SL-022 rules"
+   },
+   {
+    "path": ".taad/slices/SL-022/checks/run-e014-line.ps1",
+    "change": "added",
+    "why": "Runs one E-014 ledger body: reads it in place read-only, checks its sha256, copies the worktree to scratch, runs go test -v for that one test, exits 0 only on '--- PASS: <Name>'"
+   }
+  ],
+  "obligations": [
+   {
+    "key": "O-001",
+    "done": true,
+    "how": "TestThreadFitsPhoneWidth reads the new literal indent (.375rem + .625rem + 2px = 18 px) and gutter (16+16) and logs 256 px at level 5 at 360; TestEveryScreenIsDesigned also measures a body at the cap at 375 and 360."
+   },
+   {
+    "key": "O-002",
+    "done": true,
+    "how": "TestEveryScreenIsDesigned asserts per state and per kind, at 375 and 1280 with every details closed, that the first drawn Delete summary (and every other kind) is above 3900 px, exempting only the Preview frame and Replace form on the published owner admin report. Mutation: pushing .overview down 5000 px fails it."
+   },
+   {
+    "key": "O-003",
+    "done": true,
+    "how": "TestEveryScreenIsDesigned has 'reports unavailable: home' and 'reports unavailable: all reports' on a harness whose store is closed, measured at both widths in both schemes."
+   },
+   {
+    "key": "O-004",
+    "done": true,
+    "how": "TestFrameOracleSeesADroppedCanvas serves site.css without its one `background-color: Canvas;` and requires the oracle to report the site reaching into the report under light and under dark (light inside #eef1f5 vs #ffffff alone, dark frame-c #0f1724 vs #121212)."
+   },
+   {
+    "key": "O-005",
+    "done": true,
+    "how": "TestReportFrameKeepsItsOwnCanvas now includes the per-scheme self-check: the site paper beside the frame must differ from frame-c opened alone by more than 8 (light 17/14/10 from #fff, dark blue 18 from #121212), plus the rect.left>=24 guard."
+   },
+   {
+    "key": "O-006",
+    "done": true,
+    "how": "`go test -count=1 ./internal/server` and the whole suite (34 packages) pass with the wrappers and the Delete move; no markup assertion changed; TestReaderPagesShareOneLayout, TestFeedbackBox order, remove_test order and TestDeleteIsBehindATwoStepConfirm hold."
+   },
+   {
+    "key": "O-007",
+    "done": true,
+    "how": "TestEveryScreenIsDesigned runs every state at a true 375 px mobile viewport with every details closed and then opened (reply forms, Remove/Block trays, Delete tray, feedback composer), plus 360 for threads and the long-title admin states; E-014 line 3 also passes through the ledger runner."
+   },
+   {
+    "key": "O-008",
+    "done": true,
+    "how": "TestEveryScreenIsDesigned runs dark with trays open, the current tab (--sunken fill, weight 600) and the Author badge; contrast lowest 5.55:1; E-014 line 4 passes through the ledger runner."
+   },
+   {
+    "key": "O-009",
+    "done": true,
+    "how": "TestLookProbeSeesTheStylesheetBeforeTheDesign passes unchanged: site.before.css over the new wrapper markup still gives scrollWidth 600 at 375 on /admin/reports/x and flags fit, so no target-state change was needed."
+   },
+   {
+    "key": "O-010",
+    "done": true,
+    "how": "E-014 line 2 run through run-e014-line.ps1: first run 695 of 1132 rules shared with 7ba860e (61%, fail); after renaming the colour tokens 459 of 1132 (40.5%), PASS (bar 50%)."
+   },
+   {
+    "key": "O-011",
+    "done": true,
+    "how": "TestReportScriptsNeverRun passes under the new chrome: blank-found red=0 green=0 and W1/W1s/W2/W3/W4 reads unchanged; no token within 8 of #ff0000/#00ff00."
+   },
+   {
+    "key": "O-012",
+    "done": true,
+    "how": "Four long-title states (report, all reports, admin, admin report) with a 60-char unbroken title and an 80-char unbroken slug pass at 375 and 1280; the admin pair also at 360. overflow-wrap: anywhere on .ledger td is what holds it (mutation fails the test)."
+   },
+   {
+    "key": "O-013",
+    "done": true,
+    "how": "probe.js elementFromPoint overlap check runs on every state at both widths and reports nothing on the new look (0 lines); TestLookProbeSeesWhatTheDesignForbids shows it fires for a header over a heading, a rail over the frame, a body over a closed Reply summary, and a list over the shown feedback-sent note."
+   },
+   {
+    "key": "O-016",
+    "done": true,
+    "how": ".sheet and .ledger carry min-inline-size percentages (62%, 60%), the other row items a length basis; lintWrapTriggers + corpus + census guard the class, TestWrappersStackWhereTheyShould measures stack/side-by-side at 360, 375, 800, 960 and 1280, and TestWrapMeasurementSeesASqueezedFrame shows the pre-fix stylesheet (no min) failing at 960. The design's squeeze at 375 did not reproduce: Chrome gives an iframe a 300 px minimum, so the stage stacks by accident on phones.",
+    "corpus": "internal/server/testdata/wrap_trigger_corpus.json",
+    "mutation": {
+     "file": "internal/server/static/site.css",
+     "find": "min-inline-size: 62%;",
+     "replace": "",
+     "test_command": "go test -count=1 -run ^TestSiteCSSHasAWrapTriggerOnEveryGrowingBox$ ./internal/server"
+    }
+   },
+   {
+    "key": "O-017",
+    "done": true,
+    "how": "Coverage is asserted per (state, kind) at 375 and 1280 with details closed at under 3900 px, exceptions named (Preview frame and Replace form on the published owner admin report); Remove and Block are required and hold (first instance ~1.6 k px). Reader states are also held under 3900 px tall at 375 (max measured 3481). Every kind must be drawn on some state.",
+    "mutation": {
+     "file": "internal/server/static/site.css",
+     "find": ".overview > dl { flex: 3 1 24rem;",
+     "replace": ".overview { margin-top: 5000px; }\n.overview > dl { flex: 3 1 24rem;",
+     "test_command": "go test -count=1 -run ^TestEveryScreenIsDesigned$ ./internal/server"
+    }
+   },
+   {
+    "key": "O-018",
+    "done": true,
+    "how": "Bodies stay in the ledger, nothing committed under tests/acceptance. .taad/slices/SL-022/checks/run-e014-line.ps1 SELECTs a body in place (mode=ro), verifies its sha256, copies the worktree to scratch, writes the body at its ledger path, runs `go test -v -run ^<Name>$` there and exits 0 only on '--- PASS: <Name>'. All seven bodies are Go; lines 1-7 pass (line 2 at 459/1132 shared; line 5 ran go test ./... green). The script exited 1 when line 2 failed at 61%.",
+    "not_mutable": "The fix is a harness script and a statement of where the ledger bodies run, not product code a test observes; it was checked by running it on a failing line (exit 1, no PASS line) and on all seven lines (exit 0)."
+   },
+   {
+    "key": "O-019",
+    "done": true,
+    "how": "Stepped screens are named in the report's `screens`: owner admin report with step 'Delete', owner report with 'Remove', reader report with 'Reply', owner Blocked users with 'Remove'. The Block step on the admin report is not named (staging seed precondition unproven); that tray at phone is recorded unjudged. Precondition 1 holds by engine source: a details opens only through a declared step.",
+    "not_mutable": "A declaration of screens and steps in the build report, with no code a test can observe."
+   },
+   {
+    "key": "O-020",
+    "done": true,
+    "how": ".taad/fitness.yaml bans `background-image\\s*:` outright (no lookahead); corpus rows gradient-f002 (background-image: none fires) pins it under Go's RE2.",
+    "mutation": {
+     "file": ".taad/fitness.yaml",
+     "find": "'background-image\\s*:'",
+     "replace": "'background-image\\s*:(?!\\s*none)'",
+     "test_command": "go test -count=1 -run ^TestRuleSpellingsCorpus$ ./internal/fitnessrules"
+    }
+   },
+   {
+    "key": "O-021",
+    "done": true,
+    "how": "frameCanvas reports a blind-oracle problem when the frame starts under x=24; main keeps `margin: 0 auto` (phone_test reads it as 0) so the frame sits at x=40 at 1280. TestFrameOracleSeesAFrameTooNearTheEdge serves main uncentred and requires the report under both schemes.",
+    "mutation": {
+     "file": "internal/server/frame_test.go",
+     "find": "if rect[0] < 24 {",
+     "replace": "if rect[0] < 0 {",
+     "test_command": "go test -count=1 -run ^TestFrameOracleSeesAFrameTooNearTheEdge$ ./internal/server"
+    }
+   },
+   {
+    "key": "O-022",
+    "done": true,
+    "how": "probe.js probes iframe at its centre and four corners inset 6 px, and fails when the frame's box intersects any .rail box; a test serves a rail pulled over the middle of the frame (centre and corners uncovered) and requires 'is covered by the rail'.",
+    "mutation": {
+     "file": "internal/server/testdata/look/probe.js",
+     "find": "if (w > 2 && h > 2) { bad(\"overlap\", f,",
+     "replace": "if (w > 2e9 && h > 2) { bad(\"overlap\", f,",
+     "test_command": "go test -count=1 -run ^TestLookProbeSeesWhatTheDesignForbids$ ./internal/server"
+    }
+   },
+   {
+    "key": "O-023",
+    "done": true,
+    "how": "probe.js reports any box whose computed overflow-x is not visible and not its element's browser default (compared with bare.html; .body exempt) and any computed fixed/sticky position; fitness patterns widened to auto|scroll|overlay|hidden and -webkit- spellings, with 27 corpus rows including the quiet `.body { overflow: clip }`. -webkit-sticky is not accepted by this Chrome so only the regex covers it.",
+    "mutation": {
+     "file": "internal/server/testdata/look/probe.js",
+     "find": "s.overflowX !== \"visible\" && s.overflowX !== ownOverflow(el)",
+     "replace": "false",
+     "test_command": "go test -count=1 -run ^TestLookProbeSeesWhatTheDesignForbids$ ./internal/server"
+    }
+   },
+   {
+    "key": "O-024",
+    "done": true,
+    "how": "The overlap check skips only the descendants of a closed details, not its own summary; dt, dd and iframe are probed; the closest('[hidden]') skip is dropped so the shown feedback-sent note is probed. Tests cover a body over a closed Reply summary and a list over the note.",
+    "mutation": {
+     "file": "internal/server/testdata/look/probe.js",
+     "find": "if (closed) { const own = closed.querySelector(\":scope > summary\"); if (!(own && own.contains(el))) continue; }",
+     "replace": "if (closed) continue;",
+     "test_command": "go test -count=1 -run ^TestLookProbeSeesWhatTheDesignForbids$ ./internal/server"
+    }
+   },
+   {
+    "key": "O-025",
+    "done": true,
+    "how": "The long-title harness uses a 60-char unbroken title and an exact 80-char lower-case slug with no hyphen; 'long title: admin' and 'long title: admin report' are also run at 360 (a named look_test change); the 360 pass makes the claim true.",
+    "mutation": {
+     "file": "internal/server/static/site.css",
+     "find": ".ledger td { overflow-wrap: anywhere; }",
+     "replace": ".ledger td { overflow-wrap: normal; }",
+     "test_command": "go test -count=1 -run ^TestEveryScreenIsDesigned$ ./internal/server"
+    }
+   }
+  ],
+  "mandatory": [],
+  "cases": [
+   {
+    "key": "C-001",
+    "test_name": "server.TestThreadFitsPhoneWidth",
+    "test_command": "go test -count=1 -run ^TestThreadFitsPhoneWidth$ ./internal/server"
+   },
+   {
+    "key": "C-002",
+    "test_name": "server.TestEveryScreenIsDesigned",
+    "test_command": "go test -count=1 -run ^TestEveryScreenIsDesigned$ ./internal/server"
+   },
+   {
+    "key": "C-003",
+    "test_name": "server.TestEveryScreenIsDesigned",
+    "test_command": "go test -count=1 -run ^TestEveryScreenIsDesigned$ ./internal/server"
+   },
+   {
+    "key": "C-004",
+    "test_name": "server.TestFrameOracleSeesADroppedCanvas",
+    "test_command": "go test -count=1 -run ^TestFrameOracleSeesADroppedCanvas$ ./internal/server"
+   },
+   {
+    "key": "C-005",
+    "test_name": "server.TestReportFrameKeepsItsOwnCanvas",
+    "test_command": "go test -count=1 -run ^TestReportFrameKeepsItsOwnCanvas$ ./internal/server"
+   },
+   {
+    "key": "C-006",
+    "test_name": "server (package: every behaviour test)",
+    "test_command": "go test -count=1 ./internal/server"
+   },
+   {
+    "key": "C-007",
+    "test_name": "server.TestEveryScreenIsDesigned",
+    "test_command": "go test -count=1 -run ^TestEveryScreenIsDesigned$ ./internal/server"
+   },
+   {
+    "key": "C-008",
+    "test_name": "server.TestEveryScreenIsDesigned",
+    "test_command": "go test -count=1 -run ^TestEveryScreenIsDesigned$ ./internal/server"
+   },
+   {
+    "key": "C-009",
+    "test_name": "server.TestLookProbeSeesTheStylesheetBeforeTheDesign",
+    "test_command": "go test -count=1 -run ^TestLookProbeSeesTheStylesheetBeforeTheDesign$ ./internal/server"
+   },
+   {
+    "key": "C-010",
+    "test_name": "TestE014Line2TheLookIsNew (ledger body, run by the slice's checks script)",
+    "test_command": "pwsh -NoProfile -File .taad/slices/SL-022/checks/run-e014-line.ps1 -Line 2"
+   },
+   {
+    "key": "C-011",
+    "test_name": "server.TestReportScriptsNeverRun",
+    "test_command": "go test -count=1 -run ^TestReportScriptsNeverRun$ ./internal/server"
+   },
+   {
+    "key": "C-012",
+    "test_name": "server.TestEveryScreenIsDesigned",
+    "test_command": "go test -count=1 -run ^TestEveryScreenIsDesigned$ ./internal/server"
+   },
+   {
+    "key": "C-013",
+    "test_name": "server.TestEveryScreenIsDesigned",
+    "test_command": "go test -count=1 -run ^TestEveryScreenIsDesigned$ ./internal/server"
+   }
+  ],
+  "deviations": [
+   "Colour tokens renamed (design: keep names unless the e014_2 log shows 35% or more shared rules). The measured share was 695 of 1132 (61%), which fails line 2's 50% bar, so the 22 colour tokens were renamed (bg->paper, surface->panel, surface-2->sunken, text->ink, text-muted->ink-muted, border->edge, divider->rule, thread->reply-line, link->anchor, accent->action, danger->critical, ok->success, warning->caution, focus->ring and their -hover/-soft/on- variants). Share is now 459 of 1132 (40.5%). pairRows, decorativeTokens and look_test tokens() follow with the same bars; .taad/look.json still names the old tokens (documentation only).",
+   "Finding M1's premise did not reproduce: without a min-inline-size the stage already stacks at 360-430 px because Chrome gives an iframe a 300 px minimum. What the missing trigger leaves undecided is the stack point (side by side at 960 px with a 560 px frame). The trigger and the measurement therefore target 800/960/1280 as well as 360/375.",
+   "The ledger table has no `overflow: clip` (design had it for the rounded card): the computed overflow check refuses hidden and clip. Corners are rounded on the header and last rows instead.",
+   "Reader empty panels use margin-top .75rem (design: margin 0) so the title and the panel do not touch.",
+   "`position: -webkit-sticky` is dropped by this Chrome (computes static), so the vendor spelling is held only by the regex and its corpus row; the planted test case uses plain sticky and fixed.",
+   "The E-014 bodies stay in the ledger and are run by .taad/slices/SL-022/checks/run-e014-line.ps1, not committed under tests/acceptance (Q-039). Cases C-007/C-008 name TestEveryScreenIsDesigned in place of the e014 packages that do not exist in the tree.",
+   "The 'Block' tray on the admin report is not given a stepped screen (staging seed precondition unproven); Remove is photographed on the owner report and on Blocked users, Delete on the admin report."
+  ],
+  "not_built": [
+   "A stepped screen for the Block tray on the owner admin report at phone: the staging seed's non-author commenter is not proven, so a missed step could land on the Blocked users tab. Recorded as unjudged.",
+   "The engine's phone viewport change from 390 to 375/360 (taad_v3 screenlook.py, outside this repository): filed as a follow-up; the design is stated across 360-430 px."
+  ],
+  "follow_ups": [
+   "Change TAAD's screen-check phone viewport from 390x844 to 375 (and add 360) in taad_v3 backend/taad3/screenlook.py WIDTHS; the engine lives outside this repository.",
+   ".taad/look.json still names the old colour tokens (--bg, --surface, --text ...); the designer stage should record the renamed set (--paper, --panel, --ink, --action, --critical ...).",
+   "Run Fitness op=check on the tree: the three SL-022 rules use single-quoted scalars and the Go loader passes, but the engine's strict parser could not be run from here (lesson #971).",
+   "SC-059 to SC-061 (lintStylesheet's brace-free reader) stay dropped; the new stylesheet was written in the shapes it reads plainly."
+  ],
+  "tests": [
+   {
+    "command": "go test -count=1 ./...",
+    "outcome": "passed",
+    "note": "34 packages ok, including every e001-e006 acceptance package, internal/server (look, frame, wrap, stylesheet, phone, comment, feedback tests) and fitnessrules; TestConcurrentVotesNoBusy did not flake"
+   },
+   {
+    "command": "pwsh -NoProfile -File .taad/slices/SL-022/checks/run-e014-line.ps1 -Line 1..7 (each)",
+    "outcome": "passed",
+    "note": "All seven ledger bodies pass with their sha256 verified: line 1 24 pages one head; line 2 459/1132 rules shared with 7ba860e (40.5%, first run before the rename 61% failed with exit 1); line 3 25 screens 200 measurements 3116 controls; line 4 7188 texts lowest 5.55:1; line 5 ran go test ./... green; line 6 toggle works; line 7 227 rules 22 colour tokens"
+   },
+   {
+    "command": "go test -count=1 -run ^TestEveryScreenIsDesigned$ -v ./internal/server",
+    "outcome": "passed",
+    "note": "27 states x 2 widths x 2 schemes: 7868 texts (lowest 5.55:1), 1656 controls, 0 overlap/overflow/position lines; reader pages at 375 max 3481 px tall; owner admin report 6134 px with Delete well above 3900"
+   },
+   {
+    "command": "go test -count=1 -run TestLookProbeSeesWhatTheDesignForbids|TestFrameOracle|TestWrap|TestSiteCSSHas|TestWrappersStack ./internal/server",
+    "outcome": "passed",
+    "note": "The new measurements each fail on their planted fault: header over heading, rail over the frame, body over a closed Reply summary, list over the shown note, clipped and scrolled boxes, sticky and fixed bands, dropped Canvas in both schemes, a frame under 24 px from the edge, and a stylesheet without .sheet's minimum"
+   },
+   {
+    "command": "mutation runs for O-016, O-017, O-020..O-025 (apply the replacement, run the named test, restore the file)",
+    "outcome": "passed",
+    "note": "Every named test went red under its mutation (exit 1) and the file was restored byte for byte; the first O-017 try placed margin-top before the margin shorthand and stayed green, the corrected later-rule mutation fails with 'the first delete summary is drawn at 5245 px'"
+   },
+   {
+    "command": "go run ./internal/testutil/seeded -port 18765, then GET / /reports /reports/e004-look /static/site.css and chrome --headless=new --screenshot at 1280x900 and 500x900",
+    "outcome": "passed",
+    "note": "The real seeded product served 200 on all four with the unchanged siteCSP; the screenshots show the dark scheme, header band, report sheet beside the rail at 1280 and stacked at 500, with the Canvas frame white on the navy paper; launcher stopped afterwards"
+   }
+  ],
+  "screens": [
+   {
+    "name": "Reader home and header (signed out)",
+    "open": "/",
+    "steps": []
+   },
+   {
+    "name": "Report page as a reader",
+    "open": "/auth/github/login?next=%2Freports%2Fe004-look",
+    "steps": [
+     "Continue as a reader"
+    ]
+   },
+   {
+    "name": "Report page as a reader, Reply opened",
+    "open": "/auth/github/login?next=%2Freports%2Fe004-look",
+    "steps": [
+     "Continue as a reader",
+     "Reply"
+    ]
+   },
+   {
+    "name": "Report page as the owner, Remove opened",
+    "open": "/auth/github/login?next=%2Freports%2Fe004-look",
+    "steps": [
+     "Continue as the owner",
+     "Remove"
+    ]
+   },
+   {
+    "name": "All reports",
+    "open": "/reports",
+    "steps": []
+   },
+   {
+    "name": "Thread branch page",
+    "open": "/reports/e004-look/comments/5",
+    "steps": []
+   },
+   {
+    "name": "Not allowed page",
+    "open": "/auth/github/login?next=%2Fadmin",
+    "steps": [
+     "Continue as a reader"
+    ]
+   },
+   {
+    "name": "Admin: Reports",
+    "open": "/auth/github/login?next=%2Fadmin",
+    "steps": [
+     "Continue as the owner"
+    ]
+   },
+   {
+    "name": "Admin: report page (published)",
+    "open": "/auth/github/login?next=%2Fadmin%2Freports%2Fe004-look",
+    "steps": [
+     "Continue as the owner"
+    ]
+   },
+   {
+    "name": "Admin: report page (published), Delete opened",
+    "open": "/auth/github/login?next=%2Fadmin%2Freports%2Fe004-look",
+    "steps": [
+     "Continue as the owner",
+     "Delete"
+    ]
+   },
+   {
+    "name": "Admin: report page (draft)",
+    "open": "/auth/github/login?next=%2Fadmin%2Freports%2Fe004-draft",
+    "steps": [
+     "Continue as the owner"
+    ]
+   },
+   {
+    "name": "Admin: Blocked users, Remove opened",
+    "open": "/auth/github/login?next=%2Fadmin%2Fblocked",
+    "steps": [
+     "Continue as the owner",
+     "Remove"
+    ]
+   }
+  ],
+  "app": {
+   "command": "go run ./internal/testutil/seeded -port {port}",
+   "url": "http://127.0.0.1:{port}/"
+  },
+  "architecture": [
+   {
+    "block": "C-008",
+    "kind": "line",
+    "find": "with the like count, comments, vote controls and the feedback box shown below it",
+    "replace": "with the like count, vote controls and the feedback box in a rail beside it on wide screens (below it on narrow ones) and the comments below",
+    "why": "internal/server/templates/report.html wraps the frame in div.stage > div.sheet and the votes section and feedback template in div.rail; internal/server/static/site.css .stage/.sheet/.rail put them side by side from about 930 px of content and stack them below"
+   }
+  ]
+ }
+}

@@ -1,0 +1,407 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-022",
+ "stage": "code-review",
+ "attempt": 1,
+ "at": "2026-12-01T03:05:07.175Z",
+ "head": "e169096b0ce42e53ad586efa0d65c073396a3a52",
+ "run_id": 12624,
+ "summary": "The redraw is built as designed. site.css was rewritten under the unchanged lint, and the pinned rules and role bindings are kept. The wrappers (stage/sheet/rail, overview/tile/pair, split/ledger) are in place, and Delete moved up into the overview byte for byte. The rig additions are real.\n- **Overlap and computed-style checks:** probe.js has an elementFromPoint overlap check, computed overflow and position checks against bare.html, and per-kind page tops. Its frame corners and the rail intersection are also checked.\n- **Coverage:** a per-(state, kind) capture-coverage check under 3900 px with named exemptions, plus a height limit for the reader pages at 375.\n- **Frame-canvas helper:** a blindness self-check, an x>=24 guard and two mutation tests.\n- **Wrap triggers:** a lint with a corpus, plus browser stack measurements at 360, 375, 800, 960 and 1280.\n\n**What I ran:**\n- `go test -count=1 -p 4 ./...`: all 34 packages ok, exit 0.\n- `go test -v ./internal/server`: passed. The level-5 reply keeps 256 px at 360. The frame oracle sees a dropped Canvas in light and dark (dark #0f1724 against #121212). TestEveryScreenIsDesigned covered 27 states with lowest contrast 5.55:1. Every planted fault in TestLookProbeSeesWhatTheDesignForbids fires.\n- E-014 line 2 through the ledger runner: 459 of 1132 rules (40.5%), PASS.\n- Fitness op=check: all 48 rules hold.\n- Screenshots of the 503 panel and the long-title /admin ledger at 375 px.\n\n**One contract defect:** on the branch page, the \"Back to the full report\" link sits inside p.meta, so `.meta a` paints it --ink-muted. The look record names that link cobalt (--link) in both its Back-link component and its branch-page layout. A Chrome repro fails in both schemes.\n\nEverything else checks out against the design. The departures the builder declared (token rename, the ledger with no overflow: clip, the empty-panel margin, -webkit-sticky, the E-014 runner, the unjudged Block tray) each match the code.\n\nSecond reader, for inputs: This pass looked only at inputs: which inputs the slice's new readers and checks fail to recognise. Each one was run, not just reasoned about. I used a go test -overlay in a scratch folder. The worktree was never written to, and the scratch folder was removed afterwards.\n\n**Defect 1: the wrap-trigger lint misses some spellings of a zero basis and of a minimum reset to auto.** The builder closed this lint as a class (O-016). `lintWrapTriggers` (internal/server/wrap_test.go) still says nothing on:\n- `flex: 999 1 0.0` and `flex: 999 1 0vw`. Both mean a zero basis, exactly like corpus row zb-001.\n- `min-inline-size: initial` and `min-inline-size: unset`. Both compute to `auto`, which corpus row zb-011 already makes fire.\n- `min-inline-size: 0.0%`. This is the zero that zb-010 makes fire.\n\nThe cause is that the lint matches basis and minimum values as text (`zeroBasisRE` plus a short list of exceptions) rather than reading them as values. The real-page measurement still covers .sheet and .ledger. Any later row, though, is held only by the lint.\n\n**Defect 2: the three new site.css fitness patterns only match lower case.** CSS property names and keywords ignore letter case, and the sibling site.css rule at fitness.yaml:621 uses `(?i)`. The new patterns do not, so `OVERFLOW-X: AUTO`, `Position: Sticky` and `Background-Image:` get past TestRulesHoldOnTheTree. I also checked that lintStylesheet returns nothing for them either. Only probe.js's check of computed styles catches them, and only on elements that the seeded states draw.\n\nBoth repro tests fail on this tree. The existing corpus tests still pass.\n\n**Checked and nothing found:**\n- **Long words in user content.** Every place real content is drawn inherits `overflow-wrap: anywhere` from body. The only nowrap or overflow-wrap:normal rules are on fixed strings (pill, tab links, ledger header cells).\n- **probe.js `ownOverflow`.** It compares each element's computed overflow with the same tag on bare.html, keyed by tag name. The pinned `.body` is the one exemption.\n- **The closed-details summary rule.** Checked with nested details.\n- **The rail/frame intersection check.**\n- **frameCanvas.** Its `rect.left < 24` guard is correct.\n- **run-e014-line.ps1.** It reads the ledger read-only and checks the body's sha256. A PASS needs `--- PASS: Name ` with the trailing space, so a subtest's PASS line is not counted. In a worktree `.git` is a file, so `/XD .git` does not keep it out of the copy. That is harmless: the harness builds with `-buildvcs=false`, and the copy only lets read-only git commands reach the real repository.",
+ "payload": {
+  "status": "complete",
+  "verdict": "needs-fixes",
+  "summary": "The redraw is built as designed. site.css was rewritten under the unchanged lint, and the pinned rules and role bindings are kept. The wrappers (stage/sheet/rail, overview/tile/pair, split/ledger) are in place, and Delete moved up into the overview byte for byte. The rig additions are real.\n- **Overlap and computed-style checks:** probe.js has an elementFromPoint overlap check, computed overflow and position checks against bare.html, and per-kind page tops. Its frame corners and the rail intersection are also checked.\n- **Coverage:** a per-(state, kind) capture-coverage check under 3900 px with named exemptions, plus a height limit for the reader pages at 375.\n- **Frame-canvas helper:** a blindness self-check, an x>=24 guard and two mutation tests.\n- **Wrap triggers:** a lint with a corpus, plus browser stack measurements at 360, 375, 800, 960 and 1280.\n\n**What I ran:**\n- `go test -count=1 -p 4 ./...`: all 34 packages ok, exit 0.\n- `go test -v ./internal/server`: passed. The level-5 reply keeps 256 px at 360. The frame oracle sees a dropped Canvas in light and dark (dark #0f1724 against #121212). TestEveryScreenIsDesigned covered 27 states with lowest contrast 5.55:1. Every planted fault in TestLookProbeSeesWhatTheDesignForbids fires.\n- E-014 line 2 through the ledger runner: 459 of 1132 rules (40.5%), PASS.\n- Fitness op=check: all 48 rules hold.\n- Screenshots of the 503 panel and the long-title /admin ledger at 375 px.\n\n**One contract defect:** on the branch page, the \"Back to the full report\" link sits inside p.meta, so `.meta a` paints it --ink-muted. The look record names that link cobalt (--link) in both its Back-link component and its branch-page layout. A Chrome repro fails in both schemes.\n\nEverything else checks out against the design. The departures the builder declared (token rename, the ledger with no overflow: clip, the empty-panel margin, -webkit-sticky, the E-014 runner, the unjudged Block tray) each match the code.\n\nSecond reader, for inputs: This pass looked only at inputs: which inputs the slice's new readers and checks fail to recognise. Each one was run, not just reasoned about. I used a go test -overlay in a scratch folder. The worktree was never written to, and the scratch folder was removed afterwards.\n\n**Defect 1: the wrap-trigger lint misses some spellings of a zero basis and of a minimum reset to auto.** The builder closed this lint as a class (O-016). `lintWrapTriggers` (internal/server/wrap_test.go) still says nothing on:\n- `flex: 999 1 0.0` and `flex: 999 1 0vw`. Both mean a zero basis, exactly like corpus row zb-001.\n- `min-inline-size: initial` and `min-inline-size: unset`. Both compute to `auto`, which corpus row zb-011 already makes fire.\n- `min-inline-size: 0.0%`. This is the zero that zb-010 makes fire.\n\nThe cause is that the lint matches basis and minimum values as text (`zeroBasisRE` plus a short list of exceptions) rather than reading them as values. The real-page measurement still covers .sheet and .ledger. Any later row, though, is held only by the lint.\n\n**Defect 2: the three new site.css fitness patterns only match lower case.** CSS property names and keywords ignore letter case, and the sibling site.css rule at fitness.yaml:621 uses `(?i)`. The new patterns do not, so `OVERFLOW-X: AUTO`, `Position: Sticky` and `Background-Image:` get past TestRulesHoldOnTheTree. I also checked that lintStylesheet returns nothing for them either. Only probe.js's check of computed styles catches them, and only on elements that the seeded states draw.\n\nBoth repro tests fail on this tree. The existing corpus tests still pass.\n\n**Checked and nothing found:**\n- **Long words in user content.** Every place real content is drawn inherits `overflow-wrap: anywhere` from body. The only nowrap or overflow-wrap:normal rules are on fixed strings (pill, tab links, ledger header cells).\n- **probe.js `ownOverflow`.** It compares each element's computed overflow with the same tag on bare.html, keyed by tag name. The pinned `.body` is the one exemption.\n- **The closed-details summary rule.** Checked with nested details.\n- **The rail/frame intersection check.**\n- **frameCanvas.** Its `rect.left < 24` guard is correct.\n- **run-e014-line.ps1.** It reads the ledger read-only and checks the body's sha256. A PASS needs `--- PASS: Name ` with the trailing space, so a subtest's PASS line is not counted. In a worktree `.git` is a file, so `/XD .git` does not keep it out of the copy. That is harmless: the harness builds with `-buildvcs=false`, and the copy only lets read-only git commands reach the real repository.",
+  "matches_design": true,
+  "findings": [
+   {
+    "id": "m1",
+    "severity": "minor",
+    "dimension": "drift-from-design",
+    "nature": "defect",
+    "file": "internal/server/static/site.css",
+    "line": 128,
+    "end_line": 129,
+    "claim": "On the branch page the Back link ('Back to the full report') is drawn in --ink-muted (light rgb(75, 85, 103), dark rgb(163, 174, 192)), not the cobalt --link/--anchor the look record specifies. branch.html puts a.back inside p.meta. `.meta a { color: var(--ink-muted); }` has specificity (0,1,1) and outranks `.back`, which sets no colour, so the Back component's colour never applies there. look.json's Link component says 'Back link (.back: ... --link, no underline, with a left chevron)', and the Thread branch page layout says '‹ Back to the full report' (cobalt, 600). The admin crumb's a.back is not inside .meta, so it is cobalt as designed: the same component draws in two colours. Measured in Chrome through seedLook and lookBrowser: the computed colour of a.back on the reader branch page equals --ink-muted, not --anchor, in both schemes.",
+    "evidence": "site.css:128 `.meta a { color: var(--ink-muted); }` and :129 `.meta a:hover { color: var(--ink); }`; site.css:182 `.back { display: inline-flex; ... }` sets no colour; internal/server/templates/branch.html line 3 `<p class=\"meta\"><a class=\"back\" ...>`; .taad/look.json Link component and Thread branch page layout",
+    "fix": "Exclude the Back link from the meta-link rules: change site.css:128-129 to `.meta a:not(.back) { color: var(--ink-muted); }` and `.meta a:not(.back):hover { color: var(--ink); }`. Alternatively, add `.meta .back { color: var(--anchor); }` after them.",
+    "quote": {
+     "path": "internal/server/static/site.css",
+     "line": 128,
+     "text": ".meta a { color: var(--ink-muted); }"
+    },
+    "repro": {
+     "path": "internal/server/branch_back_link_test.go",
+     "body": "package server\n\nimport (\n\t\"fmt\"\n\t\"testing\"\n)\n\n// The look's Back link is cobalt (--anchor) wherever it is drawn. On the branch page it\n// sits inside p.meta, and the meta-link rule must not turn it muted grey.\nfunc TestBranchBackLinkIsTheLinkColour(t *testing.T) {\n\tw := seedLook(t)\n\tb := newLookBrowser(t)\n\tb.tab.Viewport(1280, 900, false)\n\tfor i, dark := range []bool{false, true} {\n\t\tb.setScheme(dark)\n\t\tb.visit(lookState{name: \"reader branch\", w: w, sid: w.reader, path: w.branch, scripts: 1})\n\t\tvar got string\n\t\tb.tab.Eval(`getComputedStyle(document.querySelector('a.back')).color`, &got)\n\t\tr, g, bl := hexRGB(b.tok[\"anchor\"][i])\n\t\twant := fmt.Sprintf(\"rgb(%d, %d, %d)\", r, g, bl)\n\t\tif got != want {\n\t\t\tt.Errorf(\"dark=%v: the branch page's Back link is %s, want the link colour %s\", dark, got, want)\n\t\t}\n\t}\n}\n",
+     "command": "go test -count=1 -run ^TestBranchBackLinkIsTheLinkColour$ ./internal/server"
+    }
+   },
+   {
+    "id": "IN-m1",
+    "severity": "minor",
+    "dimension": "missing-edge-cases",
+    "nature": "defect",
+    "file": "internal/server/wrap_test.go",
+    "line": 26,
+    "end_line": 86,
+    "claim": "O-016 closed the class 'intrinsic two-column wrappers with no explicit wrap trigger', but lintWrapTriggers still misses CSS that means the same as rows its own corpus makes fire. It reads the basis and the minimum as text: a basis counts as zero only if it matches `^0(%|px|rem|em)?$`, and any minimum other than 0/auto/min-content counts as a trigger. So:\n- `flex: 999 1 0.0` and `flex: 999 1 0vw` are a zero basis (as in zb-001), and the lint says nothing.\n- `min-inline-size: initial` and `min-inline-size: unset` compute to `auto`, which zb-011 makes fire, yet the lint counts them as a trigger and stays quiet.\n- `min-inline-size: 0.0%` is the zero that zb-010 makes fire, and the lint counts it as a trigger.\nI confirmed all five with an overlay run: lint=false on each. For .sheet and .ledger, TestWrappersStackWhereTheyShould still measures the stack point. Any other or later grow item on a wrapped row has only this lint, so a frame or column squeezed beside its neighbour would pass.",
+    "class_of": "intrinsic two-column wrappers with no explicit wrap trigger",
+    "threat": "accident",
+    "evidence": "internal/server/wrap_test.go:26 zeroBasisRE and lines 81-85 (the min-inline-size/min-width trigger test); internal/server/testdata/wrap_trigger_corpus.json rows zb-001, zb-010 and zb-011 fire on the plain spellings.",
+    "quote": {
+     "path": "internal/server/wrap_test.go",
+     "line": 81,
+     "text": "\t\t\tcase \"min-inline-size\", \"min-width\":\n\t\t\t\tval := strings.TrimSpace(strings.ToLower(d.value))\n\t\t\t\tif val != \"\" && !zeroBasisRE.MatchString(val) && val != \"auto\" && val != \"min-content\" {\n\t\t\t\t\ttrigger = true\n\t\t\t\t}"
+    },
+    "fix": "Read lengths as numbers, not as text. Split a basis or minimum into number and unit (any unit or %), and treat it as zero when strconv.ParseFloat of the number is 0. Treat initial, unset, revert, revert-layer and inherit as auto, so they are not a trigger. Add these corpus rows: zb-013 `.sheet { flex: 999 1 0.0; }` fires; zb-014 `.sheet { flex: 999 1 0vw; }` fires; zb-015 `.sheet { flex: 999 1 0; min-inline-size: initial; }` fires; zb-016 `.sheet { flex: 999 1 0; min-inline-size: unset; }` fires; zb-017 `.sheet { flex: 999 1 0; min-inline-size: 0.0%; }` fires.",
+    "repro": {
+     "path": "internal/server/wrap_trigger_spellings_test.go",
+     "body": "package server\n\nimport \"testing\"\n\n// A zero basis, or a minimum reset to its initial value, written another way is the\n// same CSS as the corpus's fire rows (zb-001, zb-010, zb-011), and the lint has to say so.\nfunc TestWrapTriggerLintReadsEquivalentSpellings(t *testing.T) {\n\tfor _, css := range []string{\n\t\t\".sheet { flex: 999 1 0.0; }\",\n\t\t\".sheet { flex: 999 1 0vw; }\",\n\t\t\".sheet { flex: 999 1 0; min-inline-size: initial; }\",\n\t\t\".sheet { flex: 999 1 0; min-inline-size: unset; }\",\n\t\t\".sheet { flex: 999 1 0; min-inline-size: 0.0%; }\",\n\t} {\n\t\tif len(lintWrapTriggers(css)) == 0 {\n\t\t\tt.Errorf(\"%s: no finding, yet the box grows from a zero basis with no minimum, exactly as zb-001/zb-010/zb-011 do\", css)\n\t\t}\n\t}\n}\n",
+     "command": "go test -count=1 -run ^TestWrapTriggerLintReadsEquivalentSpellings$ ./internal/server"
+    }
+   },
+   {
+    "id": "IN-m2",
+    "severity": "minor",
+    "dimension": "missing-edge-cases",
+    "nature": "defect",
+    "file": ".taad/fitness.yaml",
+    "line": 629,
+    "end_line": 644,
+    "claim": "The three site.css rules this slice added are matched case-sensitively. CSS property names and keywords ignore ASCII case, and Chrome applies `OVERFLOW-X: AUTO`, `Position: Sticky` and `Background-Image: …` exactly as it applies the lower-case forms. None of the three rules fires on them (confirmed by an overlay test calling the project's own loadRules/fires). lintStylesheet also returns nothing for them, so in the local suite only probe.js's computed check remains, and that only sees elements the seeded states draw. The sibling rule on the same file, 'the site never restyles the report frame's colours or scheme' (fitness.yaml:621), is written with (?i), and its corpus row frame-restyle-f004 pins upper case as firing. The new rules dropped that member, while O-023 claims the spellings are widened.",
+    "class_of": "spellings of a banned CSS declaration the site.css fitness patterns do not match",
+    "threat": "accident",
+    "evidence": ".taad/fitness.yaml:632 `'overflow(-[a-z]+)?\\s*:[^;}]*\\b(auto|scroll|overlay|hidden)\\b'`, :637-638 `'gradient\\('` and `'background-image\\s*:'`, :643 `'position\\s*:\\s*(-webkit-)?(fixed|sticky)'`, none of them with (?i). Compare :621 `'(?i)(iframe|\\.report-frame)[^{}]*\\{…'`.",
+    "quote": {
+     "path": ".taad/fitness.yaml",
+     "text": "    - 'position\\s*:\\s*(-webkit-)?(fixed|sticky)'"
+    },
+    "fix": "Prefix each of the four new patterns with (?i), for example `'(?i)position\\s*:\\s*(-webkit-)?(fixed|sticky)'`. Add these corpus rows to internal/fitnessrules/testdata/rule_spellings.json: sideways-f009 `.rail { OVERFLOW-X: AUTO; }` fire; sticky-f005 `.site-header { Position: Sticky; top: 0; }` fire; gradient-f005 `.hero { Background-Image: none; }` fire; gradient-f006 `.hero { background: Linear-Gradient(var(--paper), var(--panel)); }` fire.",
+    "repro": {
+     "path": "internal/fitnessrules/sl022_case_test.go",
+     "body": "package fitnessrules\n\nimport \"testing\"\n\n// CSS property names and keywords are ASCII case-insensitive: Chrome applies each of\n// these declarations, so each rule has to fire on it as it does on the lower-case one.\nfunc TestSiteCSSRulesIgnoreLetterCase(t *testing.T) {\n\trules := loadRules(t, repoRoot(t))\n\tfor _, c := range []struct{ rule, text string }{\n\t\t{\"no box on a site page scrolls sideways inside itself\", \".rail { OVERFLOW-X: AUTO; }\"},\n\t\t{\"no band is fixed or sticky over the page\", \".site-header { Position: Sticky; top: 0; }\"},\n\t\t{\"no text sits on an image or gradient\", \".hero { Background-Image: none; }\"},\n\t} {\n\t\tr := rules[c.rule]\n\t\tif r == nil {\n\t\t\tt.Fatalf(\"fitness.yaml has no rule %q\", c.rule)\n\t\t}\n\t\tfired, skipped := r.fires(\"internal/server/static/site.css\", c.text)\n\t\tif len(skipped) > 0 {\n\t\t\tt.Fatalf(\"%q: patterns Go cannot compile: %v\", c.rule, skipped)\n\t\t}\n\t\tif !fired {\n\t\t\tt.Errorf(\"%q does not fire on %q\", c.rule, c.text)\n\t\t}\n\t}\n}\n",
+     "command": "go test -count=1 -run ^TestSiteCSSRulesIgnoreLetterCase$ ./internal/fitnessrules"
+    }
+   }
+  ],
+  "obligations": [
+   {
+    "key": "O-001",
+    "discharged": "yes",
+    "evidence": "site.css:239 `.replies { margin-left: .375rem; padding-left: .625rem; border-left: 2px solid; ... }` (18 px a level); main padding is 1rem a side (site.css:186). The run logged phone_test.go:199 'a comment at level 5 has 256 px at 360 px'. look_test.go:650-659 also measures the capped reader and branch states in Chrome at 360."
+   },
+   {
+    "key": "O-002",
+    "discharged": "yes",
+    "evidence": "look_test.go:136-168 (captureTop 3900, coverageKinds including 'delete summary', exemptions only for owner admin report preview and upload) and :568-581 (per state and kind, closed pass, 375 and 1280). Delete is moved into div.tile.tile-danger inside .overview in admin_report.html. 'owner admin report' is not exempt for Delete."
+   },
+   {
+    "key": "O-003",
+    "discharged": "yes",
+    "evidence": "look_test.go:489-495 closes the store; states 'reports unavailable: home' and 'reports unavailable: all reports' at :528-529. The artifact reports-unavailable-home-phone-375-light.png shows the 'Reports cannot be shown right now' panel."
+   },
+   {
+    "key": "O-004",
+    "discharged": "yes",
+    "evidence": "frame_test.go:149-170 TestFrameOracleSeesADroppedCanvas strips the single `background-color: Canvas;` through serveStylesheet and requires `lost` under light and dark. The run logged frame-c dark in the frame #0f1724 against #121212 alone."
+   },
+   {
+    "key": "O-005",
+    "discharged": "yes",
+    "evidence": "frame_test.go:111-113 frame-c self-check per scheme (site patch beside the frame against the canvas alone, tolerance 8), raised as an error in TestReportFrameKeepsItsOwnCanvas :137-139. The run logged site #0f1724 against frame-c #121212 in dark."
+   },
+   {
+    "key": "O-006",
+    "discharged": "yes",
+    "evidence": "Wrappers in report.html, admin_report.html and admin.html as designed. go test -count=1 -p 4 ./... passes all 34 packages, including internal/server and the e001-e006 acceptance packages."
+   },
+   {
+    "key": "O-007",
+    "discharged": "yes",
+    "evidence": "look_test.go:540 phone 375 mobile viewport, and :617-621 opens every details and measures again (reply, remove, block, delete trays). The feedback composer is always drawn for the reader."
+   },
+   {
+    "key": "O-008",
+    "discharged": "yes",
+    "evidence": "look_test.go:599-639 runs both schemes with a details-open pass. The roles 'current admin nav item' (sunken fill) and the danger summaries are measured. The owner report draws the Author badge. The run's lowest text contrast was 5.55:1."
+   },
+   {
+    "key": "O-009",
+    "discharged": "yes",
+    "evidence": "TestLookProbeSeesTheStylesheetBeforeTheDesign is unchanged and passed in my run."
+   },
+   {
+    "key": "O-010",
+    "discharged": "yes",
+    "evidence": "I ran .taad/slices/SL-022/checks/run-e014-line.ps1 -Line 2: '/static/site.css has 1132 rules, 459 of them 7ba860e's', --- PASS: TestE014Line2TheLookIsNew, exit 0."
+   },
+   {
+    "key": "O-011",
+    "discharged": "yes",
+    "evidence": "TestReportScriptsNeverRun passed in my run. Token colours (site.css:4-25) are not within 8 of #ff0000 or #00ff00; the nearest is dark --critical #ff9c94."
+   },
+   {
+    "key": "O-012",
+    "discharged": "yes",
+    "evidence": "look_test.go:500-502 builds a 60-character title and an 80-character unbroken slug; states at :530-533; the admin pair is also measured at 360 (:652). site.css:301 `.ledger td { overflow-wrap: anywhere; }`. Screenshot long-title-admin-phone-375-light.png shows the slug wrapping inside its cell."
+   },
+   {
+    "key": "O-013",
+    "discharged": "yes",
+    "evidence": "probe.js:256-291 elementFromPoint overlap check. TestLookProbeSeesWhatTheDesignForbids (look_test.go:801-859) fires 'overlap' for a header over a heading, a rail over the frame, a body over a closed Reply summary, and a list over #feedback-sent. All of them fired in my run."
+   },
+   {
+    "key": "O-014",
+    "discharged": "cannot-tell",
+    "evidence": "Owed to validate-slice. Whether the engine's capture opens details is in taad_v3 screenlook.py, outside this repository. The build declares stepped screens for Delete, Remove and Reply (build-slice-1.json screens)."
+   },
+   {
+    "key": "O-015",
+    "discharged": "cannot-tell",
+    "evidence": "Owed to validate-slice. The coverage assertion measures at 375 and 1280 and keeps a 100 px margin (captureTop 3900, look_test.go:140). Heights at 390 are not measured in this repository."
+   },
+   {
+    "key": "O-016",
+    "discharged": "yes",
+    "evidence": "site.css:197 `.sheet { flex: 999 1 0; min-inline-size: 62%; }` and :283 `.ledger { ...; min-inline-size: 60%; }`; the other row items use length bases. wrap_test.go has lintWrapTriggers and its corpus (wrap_trigger_corpus.json, 12 fire and 18 quiet rows), the census, TestWrappersStackWhereTheyShould (360, 375, 960 stacked; 1280 side by side) and TestWrapMeasurementSeesASqueezedFrame. All passed."
+   },
+   {
+    "key": "O-017",
+    "discharged": "yes",
+    "evidence": "look_test.go:568-581 asserts per (state, kind) under 3900 at 375 and 1280 with details closed. The exemptions are named at :165-168. Reader-state heights are held under 3900 at 375 (:676-683); the run logged a maximum of 3481. Every kind must be drawn on some state (:669-673)."
+   },
+   {
+    "key": "O-018",
+    "discharged": "yes",
+    "evidence": ".taad/slices/SL-022/checks/run-e014-line.ps1 reads the body mode=ro, checks its sha256, copies the tree with robocopy, runs go test -v -run ^Name$, and exits 0 only on '--- PASS: Name '. Nothing is added under tests/acceptance. I ran line 2: exit 0."
+   },
+   {
+    "key": "O-019",
+    "discharged": "yes",
+    "evidence": "build-slice-1.json screens declare steps 'Delete' (admin report), 'Remove' (owner report and Blocked users) and 'Reply' (reader report). The Block tray is declared unjudged."
+   },
+   {
+    "key": "O-020",
+    "discharged": "yes",
+    "evidence": ".taad/fitness.yaml bans `background-image\\s*:` outright. rule_spellings.json gradient-f002 fires on `background-image: none`. Fitness op=check passes."
+   },
+   {
+    "key": "O-021",
+    "discharged": "yes",
+    "evidence": "frame_test.go:90-93 records a blind result when rect.left < 24. TestFrameOracleSeesAFrameTooNearTheEdge (:176-198) passed. site.css:186 keeps `margin: 0 auto` on main."
+   },
+   {
+    "key": "O-022",
+    "discharged": "yes",
+    "evidence": "probe.js:257 adds iframe to the selector; :280 probes the frame at four corners inset 6 px; :258-268 checks the rail-box intersection. The 'a rail over the report frame' case requires 'is covered by the rail' and fired."
+   },
+   {
+    "key": "O-023",
+    "discharged": "yes",
+    "evidence": "probe.js:244-254 reports computed overflowX other than visible that is not the bare.html default, with .body exempt, and any computed fixed or sticky position. bare.html adds img and iframe. The fitness regex is widened, with 27 corpus rows."
+   },
+   {
+    "key": "O-024",
+    "discharged": "yes",
+    "evidence": "probe.js:272-274 skips only the descendants of a closed details, not its own summary. dt, dd and iframe are in the selector. There is no closest('[hidden]') skip."
+   },
+   {
+    "key": "O-025",
+    "discharged": "yes",
+    "evidence": "look_test.go:501 uses slug strings.Repeat(\"abcdefghij\", 8), 80 characters with no hyphen; :652 runs the long-title admin states at 360."
+   }
+  ],
+  "cases": [
+   {
+    "key": "C-001",
+    "exercised": "yes",
+    "evidence": "phone_test.go TestThreadFitsPhoneWidth reads the literal 18 px indent and logged 256 px at level 5 at 360. look_test.go:650-659 also renders the capped reader report and branch states at a 360 mobile viewport and asserts atCap >= 1 with a body width of at least 240 (probe.js:213-224). The seed puts a 300-character W body at the cap."
+   },
+   {
+    "key": "C-002",
+    "exercised": "yes",
+    "evidence": "The 'owner admin report' state (/admin/reports/x) has 14 moderation cards (screenshot). Coverage is measured on the closed pass at 375 and 1280, and the delete summary is not exempt, so moving Delete back to the end (about 6000 px) would fail."
+   },
+   {
+    "key": "C-003",
+    "exercised": "yes",
+    "evidence": "look_test.go:489-495 closes the store after a 200 control. States at :528-529 are anonymous, so there is no session lookup to shadow the 503 (CC-002). The artifact shows the 'Reports cannot be shown right now' panel."
+   },
+   {
+    "key": "C-004",
+    "exercised": "yes",
+    "evidence": "frame_test.go TestFrameOracleSeesADroppedCanvas removes the one Canvas declaration through serveStylesheet and requires lost under light and dark. The run logged frame-c dark #0f1724 against #121212."
+   },
+   {
+    "key": "C-005",
+    "exercised": "yes",
+    "evidence": "TestReportFrameKeepsItsOwnCanvas self-check (frame_test.go:111-113) on the shipped palette in dark: site #0f1724 against frame-c #121212 (blue differs by 18)."
+   },
+   {
+    "key": "C-006",
+    "exercised": "yes",
+    "evidence": "go test -count=1 -p 4 ./... passes with the wrappers in the shipped templates, including TestFeedbackBox order pins, remove_test and TestReaderPagesShareOneLayout."
+   },
+   {
+    "key": "C-007",
+    "exercised": "yes",
+    "evidence": "The named e014_3 package does not exist; the builder declared TestEveryScreenIsDesigned instead. It runs a true 375 mobile viewport (look_test.go:540) and sets every details to open (:620) before measuring fit, overlap and default look. The admin report's Delete, Remove and Block trays and the reader's reply forms are opened."
+   },
+   {
+    "key": "C-008",
+    "exercised": "yes",
+    "evidence": "TestEveryScreenIsDesigned dark pass with details open: the danger-soft trays, the 'current admin nav item' role on the --sunken fill, and the Author badge on the owner report and admin report. Lowest contrast measured 5.55:1."
+   },
+   {
+    "key": "C-009",
+    "exercised": "yes",
+    "evidence": "TestLookProbeSeesTheStylesheetBeforeTheDesign serves testdata/look/site.before.css over the new wrapper markup and passed (it still flags fit at 375 on /admin/reports/x)."
+   },
+   {
+    "key": "C-010",
+    "exercised": "yes",
+    "evidence": "I ran the E-014 line 2 ledger body through run-e014-line.ps1: 459 of 1132 rules shared with 7ba860e (40.5%), PASS. Token names were renamed under the design's trigger; the pinned literal rules are kept."
+   },
+   {
+    "key": "C-011",
+    "exercised": "yes",
+    "evidence": "TestReportScriptsNeverRun passed under the new chrome in my run. The found-state blank report is drawn with the new critical, success and action colours."
+   },
+   {
+    "key": "C-012",
+    "exercised": "yes",
+    "evidence": "The long-title harness (look_test.go:500-502) has a 60-character unbroken title and an 80-character unbroken slug. States cover the report h1, the All reports row, the /admin ledger and the admin report h1 at 375 and 1280, and the admin pair at 360."
+   },
+   {
+    "key": "C-013",
+    "exercised": "yes",
+    "evidence": "The probe's overlap check runs on every state at both widths. TestLookProbeSeesWhatTheDesignForbids plants a header over a heading (adminReport, 1280), a rail over the frame, a body over the Reply summary and a list over #feedback-sent; each fired 'overlap'. Planted coverage is 1280 only, but the unplanted check runs at 375 on every state."
+   },
+   {
+    "key": "C-014",
+    "exercised": "no",
+    "evidence": "Not owed (material false). No state renders at 320; the design states 360-430. The deferral reason still holds: the tab strip measured one row at 360 (probe.js:203-209) and nothing renders 320."
+   }
+  ],
+  "drift": [
+   "On the branch page the Back link is drawn --ink-muted instead of the cobalt --link that .taad/look.json specifies for the Back link and the branch layout. Filed as m1."
+  ],
+  "unreviewed": [
+   "internal/server/look_test.go:1-41, 131-479 and 715-end: read through the commit diff and the targeted ranges 51-130 and 480-714, not in a single whole-file read. The unchanged helpers between the hunks (visit, forcedPass, dump, avatarSamples) were read only where the diff touched them."
+  ],
+  "second_round": {
+   "run_id": 12625,
+   "filed": 2,
+   "reader": "inputs"
+  },
+  "reading_pass": {
+   "state": "none",
+   "why": [],
+   "lens": null,
+   "cut_off": false,
+   "cut_runs": {
+    "line": false,
+    "inputs": false,
+    "any": false
+   },
+   "run_id": null,
+   "session": null,
+   "resumed": null,
+   "asked": [],
+   "asked_hunks": 0,
+   "named": [],
+   "before": {
+    "read_whole": 5,
+    "changed": 13,
+    "listed": 8
+   },
+   "filed": 0,
+   "read_after": 0,
+   "still_unread": []
+  },
+  "unread_measured": {
+   "measured": true,
+   "why": "",
+   "changed": 13,
+   "read_whole": 5,
+   "deleted": [],
+   "runs": [
+    12624,
+    12625
+   ],
+   "range": {
+    "base": "7179cd5cd11d151829366e1a44d20bdf86fb14cc",
+    "head": "e169096b0ce42e53ad586efa0d65c073396a3a52",
+    "source": "commits",
+    "hunk_base": "66973e5254a7ca3ef8632185959a35508beaf9a7",
+    "hunk_base_from": "the merge base with the integration branch"
+   },
+   "items": [
+    {
+     "path": ".taad/fitness.yaml",
+     "state": "partly-opened",
+     "section": "lines 1-644 of 644",
+     "reason": "seen only as 30 Grep lines; seen only through a shell command: $s, git diff",
+     "size_lines": 644,
+     "hunks": []
+    },
+    {
+     "path": "internal/fitnessrules/testdata/rule_spellings.json",
+     "state": "partly-opened",
+     "section": "lines 1-766 of 766",
+     "reason": "seen only through a shell command: git diff",
+     "size_lines": 766,
+     "hunks": []
+    },
+    {
+     "path": "internal/server/look_test.go",
+     "state": "partly-opened",
+     "section": "lines 1-50, 131-479, 720-943 of 943",
+     "reason": "a Read returned only part of it; seen only as 62 Grep lines; seen only through a shell command: git diff",
+     "size_lines": 943,
+     "hunks": []
+    },
+    {
+     "path": "internal/server/stylesheet_test.go",
+     "state": "partly-opened",
+     "section": "lines 1-43, 84-359, 480-493 of 493",
+     "reason": "a Read returned only part of it; seen only as 17 Grep lines; seen only through a shell command: git diff",
+     "size_lines": 493,
+     "hunks": []
+    },
+    {
+     "path": "internal/server/templates/admin.html",
+     "state": "partly-opened",
+     "section": "lines 1-43 of 43",
+     "reason": "seen only through a shell command: get-content, git diff",
+     "size_lines": 43,
+     "hunks": []
+    },
+    {
+     "path": "internal/server/templates/admin_report.html",
+     "state": "partly-opened",
+     "section": "lines 1-85 of 85",
+     "reason": "seen only through a shell command: get-content, git diff",
+     "size_lines": 85,
+     "hunks": []
+    },
+    {
+     "path": "internal/server/templates/report.html",
+     "state": "partly-opened",
+     "section": "lines 1-28 of 28",
+     "reason": "seen only through a shell command: get-content, git diff",
+     "size_lines": 28,
+     "hunks": []
+    },
+    {
+     "path": "internal/server/testdata/look/bare.html",
+     "state": "partly-opened",
+     "section": "lines 1-16 of 16",
+     "reason": "seen only through a shell command: git diff",
+     "size_lines": 16,
+     "hunks": []
+    }
+   ],
+   "notes": []
+  }
+ }
+}

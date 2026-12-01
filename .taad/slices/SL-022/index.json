@@ -71,6 +71,98 @@
   {
    "stage": "design-slice",
    "issue": "Palette anchors: two near-identical cool slate/ink/cobalt sets. Practice's are given as starting values and TestStylesheetTokens decides."
+  },
+  {
+   "stage": "build-slice",
+   "issue": "A stepped screen for the Block tray on the owner admin report at phone: the staging seed's non-author commenter is not proven, so a missed step could land on the Blocked users tab. Recorded as unjudged."
+  },
+  {
+   "stage": "build-slice",
+   "issue": "The engine's phone viewport change from 390 to 375/360 (taad_v3 screenlook.py, outside this repository): filed as a follow-up; the design is stated across 360-430 px."
+  },
+  {
+   "stage": "build-slice",
+   "issue": "Change TAAD's screen-check phone viewport from 390x844 to 375 (and add 360) in taad_v3 backend/taad3/screenlook.py WIDTHS; the engine lives outside this repository."
+  },
+  {
+   "stage": "build-slice",
+   "issue": ".taad/look.json still names the old colour tokens (--bg, --surface, --text ...); the designer stage should record the renamed set (--paper, --panel, --ink, --action, --critical ...)."
+  },
+  {
+   "stage": "build-slice",
+   "issue": "Run Fitness op=check on the tree: the three SL-022 rules use single-quoted scalars and the Go loader passes, but the engine's strict parser could not be run from here (lesson #971)."
+  },
+  {
+   "stage": "build-slice",
+   "issue": "SC-059 to SC-061 (lintStylesheet's brace-free reader) stay dropped; the new stylesheet was written in the shapes it reads plainly."
+  },
+  {
+   "stage": "build-slice",
+   "issue": "deviation: Colour tokens renamed (design: keep names unless the e014_2 log shows 35% or more shared rules). The measured share was 695 of 1132 (61%), which fails line 2's 50% bar, so the 22 colour tokens were renamed (bg->paper, surface->panel, surface-2->sunken, text->ink, text-muted->ink-muted, border->edge, divider->rule, thread->reply-line, link->anchor, accent->action, danger->critical, ok->success, warning->caution, focus->ring and their -hover/-soft/on- variants). Share is now 459 of 1132 (40.5%). pairRows, decorativeTokens and look_test tokens() follow with the same bars; .taad/look.json still names the old tokens (documentation only)."
+  },
+  {
+   "stage": "build-slice",
+   "issue": "deviation: Finding M1's premise did not reproduce: without a min-inline-size the stage already stacks at 360-430 px because Chrome gives an iframe a 300 px minimum. What the missing trigger leaves undecided is the stack point (side by side at 960 px with a 560 px frame). The trigger and the measurement therefore target 800/960/1280 as well as 360/375."
+  },
+  {
+   "stage": "build-slice",
+   "issue": "deviation: The ledger table has no `overflow: clip` (design had it for the rounded card): the computed overflow check refuses hidden and clip. Corners are rounded on the header and last rows instead."
+  },
+  {
+   "stage": "build-slice",
+   "issue": "deviation: Reader empty panels use margin-top .75rem (design: margin 0) so the title and the panel do not touch."
+  },
+  {
+   "stage": "build-slice",
+   "issue": "deviation: `position: -webkit-sticky` is dropped by this Chrome (computes static), so the vendor spelling is held only by the regex and its corpus row; the planted test case uses plain sticky and fixed."
+  },
+  {
+   "stage": "build-slice",
+   "issue": "deviation: The E-014 bodies stay in the ledger and are run by .taad/slices/SL-022/checks/run-e014-line.ps1, not committed under tests/acceptance (Q-039). Cases C-007/C-008 name TestEveryScreenIsDesigned in place of the e014 packages that do not exist in the tree."
+  },
+  {
+   "stage": "build-slice",
+   "issue": "deviation: The 'Block' tray on the admin report is not given a stepped screen (staging seed precondition unproven); Remove is photographed on the owner report and on Blocked users, Delete on the admin report."
+  },
+  {
+   "stage": "code-review",
+   "issue": "drift: On the branch page the Back link is drawn --ink-muted instead of the cobalt --link that .taad/look.json specifies for the Back link and the branch layout. Filed as m1."
+  },
+  {
+   "stage": "code-review",
+   "issue": "not read (measured): .taad/fitness.yaml (not seen: lines 1-644 of 644) -- partly-opened: seen only as 30 Grep lines; seen only through a shell command: $s, git diff (measured by the engine from the review's own tool record)"
+  },
+  {
+   "stage": "code-review",
+   "issue": "not read (measured): internal/fitnessrules/testdata/rule_spellings.json (not seen: lines 1-766 of 766) -- partly-opened: seen only through a shell command: git diff (measured by the engine from the review's own tool record)"
+  },
+  {
+   "stage": "code-review",
+   "issue": "not read (measured): internal/server/look_test.go (not seen: lines 1-50, 131-479, 720-943 of 943) -- partly-opened: a Read returned only part of it; seen only as 62 Grep lines; seen only through a shell command: git diff (measured by the engine from the review's own tool record)"
+  },
+  {
+   "stage": "code-review",
+   "issue": "not read (measured): internal/server/stylesheet_test.go (not seen: lines 1-43, 84-359, 480-493 of 493) -- partly-opened: a Read returned only part of it; seen only as 17 Grep lines; seen only through a shell command: git diff (measured by the engine from the review's own tool record)"
+  },
+  {
+   "stage": "code-review",
+   "issue": "not read (measured): internal/server/templates/admin.html (not seen: lines 1-43 of 43) -- partly-opened: seen only through a shell command: get-content, git diff (measured by the engine from the review's own tool record)"
+  },
+  {
+   "stage": "code-review",
+   "issue": "not read (measured): internal/server/templates/admin_report.html (not seen: lines 1-85 of 85) -- partly-opened: seen only through a shell command: get-content, git diff (measured by the engine from the review's own tool record)"
+  },
+  {
+   "stage": "code-review",
+   "issue": "not read (measured): internal/server/templates/report.html (not seen: lines 1-28 of 28) -- partly-opened: seen only through a shell command: get-content, git diff (measured by the engine from the review's own tool record)"
+  },
+  {
+   "stage": "code-review",
+   "issue": "not read (measured): internal/server/testdata/look/bare.html (not seen: lines 1-16 of 16) -- partly-opened: seen only through a shell command: git diff (measured by the engine from the review's own tool record)"
+  },
+  {
+   "stage": "code-review",
+   "issue": "not reviewed: internal/server/look_test.go:1-41, 131-479 and 715-end: read through the commit diff and the targeted ranges 51-130 and 480-714, not in a single whole-file read. The unchanged helpers between the hunks (visit, forcedPass, dump, avatarSamples) were read only where the diff touched them."
   }
  ],
  "stages": [
@@ -146,6 +238,48 @@
      "caused_by": null,
      "changed": {},
      "details": "critique-review-1.json"
+    }
+   ]
+  },
+  {
+   "stage": "build-slice",
+   "title": "Build",
+   "order": 7,
+   "state": "sent back",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "passed",
+     "at": "2026-12-01T02:27:25.563Z",
+     "head": "e169096b0ce42e53ad586efa0d65c073396a3a52",
+     "summary": "Built the redraw.",
+     "caused_by": null,
+     "changed": {
+      "src": 8,
+      "tests": 4,
+      "config": 2,
+      "listed": 14,
+      "measured_by_git": 18
+     },
+     "details": "build-slice-1.json"
+    }
+   ]
+  },
+  {
+   "stage": "code-review",
+   "title": "Code review",
+   "order": 8,
+   "state": "passed",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "passed",
+     "at": "2026-12-01T03:05:07.175Z",
+     "head": "e169096b0ce42e53ad586efa0d65c073396a3a52",
+     "summary": "The redraw is built as designed.",
+     "caused_by": null,
+     "changed": {},
+     "details": "code-review-1.json"
     }
    ]
   }
