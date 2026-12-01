@@ -1,0 +1,37 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-023",
+ "stage": "validate-slice",
+ "attempt": 1,
+ "at": "2026-12-01T04:25:18.233Z",
+ "head": "638346ed27b078698b977303d8d3fb6332537376",
+ "run_id": null,
+ "summary": "Validated by the engine on the minor lane: the full suite, the fitness rules and the bug catalog all passed in the slice's own tree. No model ran; nothing opened the application.",
+ "payload": {
+  "verdict": "passes",
+  "contact": "code",
+  "summary": "Validated by the engine on the minor lane: the full suite, the fitness rules and the bug catalog all passed in the slice's own tree. No model ran; nothing opened the application.",
+  "checks": [
+   {
+    "what": "the project's full test suite",
+    "command": "go test -count=1 ./...",
+    "outcome": "passed",
+    "evidence": "ok  \tgithub.com/sshubham2/hband/cmd/hband\t9.067s\nok  \tgithub.com/sshubham2/hband/internal/auth\t0.224s\nok  \tgithub.com/sshubham2/hband/internal/comments\t8.287s\nok  \tgithub.com/sshubham2/hband/internal/config\t0.679s\nok  \tgithub.com/sshubham2/hband/internal/feedback\t1.959s\nok  \tgithub.com/sshubham2/hband/internal/fitnessrules\t3.825s\nok  \tgithub.com/sshubham2/hband/internal/layout\t0.654s\nok  \tgithub.com/sshubham2/hband/internal/opens\t1.671s\nok  \tgithub.com/sshubham2/hband/internal/reports\t6.788s\nok  \tgithub.com/sshubham2/hband/internal/server\t61.393s\nok  \tgithub.com/sshubham2/hband/internal/store\t2.350s\n?   \tgithub.com/sshubham2/hband/internal/testutil/e002row\t[no test files]\nok  \tgithub.com/sshubham2/hband/internal/testutil/fakegithub\t0.388s\nok  \tgithub.com/sshubham2/hband/internal/testutil/headless\t3.731s\n?   \tgithub.com/sshubham2/hband/internal/testutil/outside\t[no test files]\nok  \tgithub.com/sshubham2/hband/internal/testutil/program\t14.348s\nok  \tgithub.com/sshubham2/hband/internal/testutil/seeded\t16.832s\nok  \tgithub.com/sshubham2/hband/internal/votes\t10.920s\nok  \tgithub.com/sshubham2/hband/tests/acceptance/e001_1_owner_only_admin\t5.595s\nok  \tgithub.com/sshubham2/hband/tests/acceptance/e001_2_publish_and_read\t6.590s\nok  \tgithub.com/sshubham2/hband/tests/acceptance/e001_3_hidden_and_deleted\t9.042s\nok  \tgithub.com/sshubham2/hband/tests/acceptance/e001_4_replace_keeps_date\t7.784s\nok  \tgithub.com/sshubham2/hband/tests/acceptance/e001_5_upload_refusals\t4.707s\nok  \tgithub.com/sshubham2/hband/tests/acceptance/e001_6_report_isolation\t4.737s\nok  \tgithub.com/sshubham2/hband/tests/acceptance/e002_1_show_all_lists_published\t8.618s\nok  \tgithub.com/sshubham2/hband/tests/acceptance/e002_2_show_all_row_numbers\t5.043s\nok  \tgithub.com/sshubham2/hband/tests/acceptance/e002_3_opens_counted_once\t4.703s\nok  \tgithub.com/sshubham2/hband/tests/acceptance/e002_4_proxy_visitors_hashed\t4.486s\nok  \tgithub.com/sshubham2/hband/tests/acceptance/e003_1_sign_in_and_vote\t5.442s\nok  \tgithub.com/sshubham2/hband/tests/acceptance/e004_1_comments_and_replies\t7.247s\nok  \tgithub.com/sshubham2/hband/tests/acceptance/e004_2_deep_threads_and_toggle\t15.982s\nok  \tgithub.com/sshubham2/hband/tests/acceptance/e005_1_private_feedback\t5.151s\nok  \tgithub.com/sshubham2/hband/tests/acceptance/e006_1_removal_and_placeholders\t5.428s\nok  \tgithub.com/sshubham2/hband/tests/acceptance/e006_2_blocking_and_unblocking\t4.904s\nok  \tgithub.com/sshubham2/hband/tests/acceptance/ported\t2.301s\nok  \tgithub.com/sshubham2/hband/tests/acceptance/suite\t0.360s"
+   },
+   {
+    "what": "the fitness rules",
+    "outcome": "passed",
+    "evidence": "pass: 48 rule(s) checked"
+   },
+   {
+    "what": "the bug catalog",
+    "outcome": "passed",
+    "evidence": "empty: 0 rows / 0 PASS"
+   }
+  ],
+  "not_reached": [
+   "the running application -- a minor-lane batch is judged by its tests, not by using it"
+  ],
+  "obligations": []
+ }
+}

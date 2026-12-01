@@ -1,0 +1,61 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-023",
+ "stage": "build-slice",
+ "attempt": 2,
+ "at": "2026-12-01T04:20:41.203Z",
+ "head": "b04d2aa55f98ddc8e539d9cecfd2455663cce507",
+ "run_id": 12666,
+ "summary": "I cut the change to 68 lines in the two files outside the row's test (wrap_test.go 50 added, 6 deleted; the corpus 12 added), down from 182. wrap_test.go is where lintWrapTriggers lives, and the engine counted it and the corpus as outside the tests; the limit was 120. The fix is unchanged in kind: zeroLength splits a length into number and unit and counts it as zero when ParseFloat gives 0, and a noTrigger set reads auto, min-content and the CSS-wide keywords as no trigger. I dropped the earlier extras: the `!important` stripping, the last-minimum-wins rule, the site.css census test and the large sweep. In their place is one compact unit sweep, and the corpus has zb-013..zb-017 as specified plus zb-018..zb-022, tr-006 and lb-009. I changed no test: wrap_trigger_spellings_test.go is as it stands on disk (comments only changed). The full `go test -count=1 ./...` passed this run, TestConcurrentVotesNoBusy included. With the old text-reading logic put back through an overlay, TestWrapTriggerLintReadsEquivalentSpellings, TestWrapTriggerCorpus and the unit sweep all fail.",
+ "payload": {
+  "status": "complete",
+  "summary": "I cut the change to 68 lines in the two files outside the row's test (wrap_test.go 50 added, 6 deleted; the corpus 12 added), down from 182. wrap_test.go is where lintWrapTriggers lives, and the engine counted it and the corpus as outside the tests; the limit was 120. The fix is unchanged in kind: zeroLength splits a length into number and unit and counts it as zero when ParseFloat gives 0, and a noTrigger set reads auto, min-content and the CSS-wide keywords as no trigger. I dropped the earlier extras: the `!important` stripping, the last-minimum-wins rule, the site.css census test and the large sweep. In their place is one compact unit sweep, and the corpus has zb-013..zb-017 as specified plus zb-018..zb-022, tr-006 and lb-009. I changed no test: wrap_trigger_spellings_test.go is as it stands on disk (comments only changed). The full `go test -count=1 ./...` passed this run, TestConcurrentVotesNoBusy included. With the old text-reading logic put back through an overlay, TestWrapTriggerLintReadsEquivalentSpellings, TestWrapTriggerCorpus and the unit sweep all fail.",
+  "files": [
+   {
+    "path": "internal/server/wrap_test.go",
+    "change": "modified",
+    "why": "lintWrapTriggers reads lengths as numbers (lengthRE, zeroLength) and reads reset keywords as auto (noTrigger); added a compact unit sweep test"
+   },
+   {
+    "path": "internal/server/testdata/wrap_trigger_corpus.json",
+    "change": "modified",
+    "why": "added zb-013..zb-022 as fire rows, tr-006 and lb-009 as quiet rows"
+   },
+   {
+    "path": "internal/server/wrap_trigger_spellings_test.go",
+    "change": "added",
+    "why": "the row's test; already committed, left as it stands on disk (comments only changed)"
+   }
+  ],
+  "obligations": [],
+  "tests": [
+   {
+    "command": "go test -count=1 -run '^(TestWrapTriggerLintReadsEquivalentSpellings|TestWrapTriggerCorpus|TestWrapTriggerLintSweepsUnits|TestSiteCSSHasAWrapTriggerOnEveryGrowingBox)$' ./internal/server",
+    "outcome": "passed",
+    "note": "go vet ./internal/server was also clean."
+   },
+   {
+    "command": "go test -count=1 -overlay <scratch>/overlay_mut2.json -run '^(TestWrapTriggerLintReadsEquivalentSpellings|TestWrapTriggerCorpus|TestWrapTriggerLintSweepsUnits)$' ./internal/server (overlay restores the text regexp for a zero and the old minimum test)",
+    "outcome": "failed",
+    "note": "All three fail with the fix taken out. The engine's own test failed on the unfixed code in attempt 1."
+   },
+   {
+    "command": "go test -count=1 ./...",
+    "outcome": "passed",
+    "note": "Every package ok, including internal/votes (the flaky TestConcurrentVotesNoBusy passed this run)."
+   },
+   {
+    "command": "git diff --numstat bf79090 -- internal ':(exclude)internal/server/wrap_trigger_spellings_test.go'",
+    "outcome": "passed",
+    "note": "Corpus 12 added, 0 deleted; wrap_test.go 50 added, 6 deleted. 68 in total, against a limit of 120."
+   }
+  ],
+  "deviations": [
+   "Dropped from attempt 1 to fit the size limit: `!important` stripping, the last-minimum-wins rule, the site.css census test and the large sweep. Rows that depended on them (zb-028..zb-030, tr-008..tr-013, lb-010..lb-014) went with them."
+  ],
+  "follow_ups": [
+   "A basis or minimum with a trailing `!important` is still read as text (`min-inline-size: 0 !important` counts as a trigger; `flex: 999 !important` reads its basis as `!important`, so it is not a zero basis). The lint also still lets a later `min-width: 0` fail to cancel an earlier trigger. Both were closed in attempt 1 and removed to fit the size limit.",
+   "A basis or minimum written as var() or calc() is still not read as a number: a basis is never treated as zero, and a minimum counts as a trigger. A browser measurement would settle those cases better than more lint (lessons #1018, #1028)."
+  ]
+ }
+}
