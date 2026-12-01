@@ -1,5 +1,5 @@
 {
- "character": "A reading room for one author's long-form HTML reports, visited by a small circle who read closely and come back to talk about them. The report is a document laid on a cool slate desk and gets the most room the screen has. Beside it sit two quiet instrument cards: the reactions, and a private note to the author. Below it, the conversation runs in a measured column. Everything else keeps out of the way: one sans family, heavy left-aligned headings, one cobalt accent only on what can be pressed, flat white panels with hairline edges, 6 px corners, no pills, no shadows, and danger as the only warm colour. The admin is the same building's back office for one expert: the header band continues into a tab strip, pages are ledgers, tiles and paired columns, and machine facts (slugs, hashes, UTC times) are set in mono.",
+ "character": "A reading room for one author's long-form HTML reports, visited by a small circle who read closely and come back to talk about them. The report is a document laid on a cool slate desk and gets the most room the screen has. Beside it sit two quiet instrument cards: the reactions, and a private note to the author. Below it, the conversation runs in a measured column. Everything else keeps out of the way: one sans family, heavy left-aligned headings, one cobalt accent only on what can be pressed, flat white panels with hairline edges, 6 px corners, no pills, no shadows, and danger as the only warm colour. The admin is the same building's back office for one expert: the header band continues into a tab strip, pages are ledgers of entries, tiles and paired columns, and machine facts (slugs, hashes, UTC times) are set in mono.",
  "colours": [
   {
    "name": "--bg",
@@ -11,13 +11,13 @@
    "name": "--surface",
    "light": "#ffffff",
    "dark": "#172131",
-   "use": "Raised surface: the site header band, the admin tab strip, every card (rail cards, tiles, the dl, the ledger table, the upload panel, inbox messages, moderation cards, blocked-account cards, the Replace form, page-level empty states), and text fields and neutral buttons. On admin pages it is also the colour of the header's bottom edge, which hides that hairline under the tab strip."
+   "use": "Raised surface: the site header band, the admin tab strip, every card (rail cards, tiles, the dl, the ledger, the upload panel, inbox messages, moderation cards, blocked-account cards, the Replace form, page-level empty states), text fields and neutral buttons. On admin pages it is also the colour of the header's bottom edge, which hides that hairline under the tab strip."
   },
   {
    "name": "--surface-2",
    "light": "#e2e7ee",
    "dark": "#213047",
-   "use": "Sunken tint: the current admin tab, hover fills (tabs, neutral and quiet buttons, ledger rows), the ledger's header row, inline empty states, the draft pill, inline code, the avatar placeholder. text 14.27 light / 10.91 dark; text-muted 6.05 / 5.94."
+   "use": "Sunken tint: the current admin tab, hover fills (tabs, neutral and quiet buttons, ledger rows), the ledger's header band, inline empty states, the draft pill, inline code, the avatar placeholder. text 14.27 light / 10.91 dark; text-muted 6.05 / 5.94."
   },
   {
    "name": "--text",
@@ -29,7 +29,7 @@
    "name": "--text-muted",
    "light": "#4b5567",
    "dark": "#a3aec0",
-   "use": "Dates, meta lines, hints, the legend, eyebrows (tile headings, archive dates, ledger headers), dt, disclosure summaries at rest, the lede, empty-state text, the 'Signed in as' line. Light 6.63 bg / 7.51 surface / 6.05 surface-2 / 6.08 accent-soft / 6.42 danger-soft / 6.54 ok-soft. Dark 8.02 / 7.22 / 5.94 / 6.25 / 6.96 / 6.39."
+   "use": "Dates, meta lines, hints, the legend, eyebrows (tile headings, archive dates, ledger headers), the ledger's facts line, dt, disclosure summaries at rest, the lede, empty-state text, the 'Signed in as' line. Light 6.63 bg / 7.51 surface / 6.05 surface-2 / 6.08 accent-soft / 6.42 danger-soft / 6.54 ok-soft. Dark 8.02 / 7.22 / 5.94 / 6.25 / 6.96 / 6.39."
   },
   {
    "name": "--border",
@@ -149,7 +149,7 @@
   {
    "name": "--font-mono",
    "value": "ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, Menlo, 'Liberation Mono', monospace",
-   "use": "Machine facts only, at .8125rem (13px): slugs (ledger column 2, the dl's Slug dd), the SHA-256 dd, admin UTC timestamps (ledger column 4, the dl's First published dd, times in admin bylines and blocked lists), and inline code. Reader dates stay sans."
+   "use": "Machine facts only, at .8125rem (13px): slugs (the ledger's facts line, the dl's Slug dd), the SHA-256 dd, admin UTC timestamps (the ledger's facts line, the dl's First published dd, times in admin bylines and blocked lists), and inline code. Reader dates stay sans."
   },
   {
    "name": "--font-serif",
@@ -164,7 +164,7 @@
   {
    "name": "--text-sm",
    "value": ".875rem (14px)",
-   "use": "UI text: buttons, nav and tab links, bylines, the meta line, hints, the legend, labels, summaries, notices, the ledger body, dt, the 'Signed in as' line, the upload help text."
+   "use": "UI text: buttons, nav and tab links, bylines, the meta line, hints, the legend, labels, summaries, notices, the ledger's facts, dt, the 'Signed in as' line, the upload help text."
   },
   {
    "name": "--text-md",
@@ -233,7 +233,7 @@
   },
   {
    "name": "brand",
-   "value": "1.125rem, weight 800, letter-spacing -0.03em, line-height 1",
+   "value": "1.125rem literal, weight 800, letter-spacing -0.03em, line-height 1",
    "use": "The 'hband' wordmark in the header band."
   }
  ],
@@ -241,17 +241,17 @@
   {
    "name": "--space-1",
    "value": ".25rem (4px)",
-   "use": "Byline to body (the .body margin), tray top margin, row gap between nav items."
+   "use": "Byline to body (the .body margin), tray top margin, row gap between nav items, row gap inside a ledger entry."
   },
   {
    "name": "--space-2",
    "value": ".5rem (8px)",
-   "use": "Label to its field, gap between buttons, byline gap, avatar to name, title to byline."
+   "use": "Label to its field, gap between buttons, byline gap, avatar to name, title to byline, nav item gap."
   },
   {
    "name": "--space-3",
    "value": ".75rem (12px)",
-   "use": "Field to its button (textarea margin-bottom), tray and notice padding, ledger row padding (vertical), header nav column gap, tile eyebrow to content, h2 to a card list."
+   "use": "Field to its button (textarea margin-bottom), tray and notice padding, ledger entry vertical padding and column gap, header column gap, tile eyebrow to content, h2 to a card list."
   },
   {
    "name": "--space-4",
@@ -261,12 +261,12 @@
   {
    "name": "--space-5",
    "value": "1.5rem (24px)",
-   "use": "Admin page head to content, archive row column gap, gap between the lede and the cards."
+   "use": "Admin page head to content, archive row column gap, gap between the lede and the cards, the split's row gap."
   },
   {
    "name": "--space-6",
    "value": "2rem (32px)",
-   "use": "Comment composer to the first comment; gap between sheet and rail and between the pair's columns; overview to the pair."
+   "use": "Comment composer to the first comment; gap between sheet and rail, between the ledger and the upload panel, and between the pair's columns; overview to the pair."
   },
   {
    "name": "--space-7",
@@ -291,7 +291,7 @@
   {
    "name": "--panel-pad",
    "value": "clamp(1rem, .75rem + .75vw, 1.25rem): 16px at 390, 20px at 1280",
-   "use": "Inside every card, and the horizontal padding of ledger rows."
+   "use": "Inside every card, and the horizontal padding of ledger entries."
   },
   {
    "name": "--control-h",
@@ -306,7 +306,7 @@
   {
    "name": "--page (new token)",
    "value": "max(76rem, 100% - 12rem)",
-   "use": "The page column every main and the header and tab-strip insets use. 1216px at a 1280 window (content 1184px starting 40px in, so the report frame clears the 24px the frame test needs). 1713px at 1920 (content 1681px starting 112px in), so a big screen gives the report sheet and the ledger more room, not just wider margins. Wider than the window below 1248px, so phones use the full width."
+   "use": "The page column every main and the header and tab-strip insets use. 1216px in a 1280 window (content 1184px starting 40px in, so the report frame clears the 24px the frame test needs). About 1713–1728px at 1920 (content starting about 112px in), so a big screen gives the report sheet and the ledger more room, not just wider margins. Wider than the window below 1248px, so phones use the full width."
   },
   {
    "name": "--measure (new token)",
@@ -345,7 +345,7 @@
   },
   {
    "name": "admin rhythm",
-   "value": "main padding-top 1.5rem; page head margin-bottom 1.5rem; overview margin-bottom 2rem; h2 margin 2rem 0 .75rem (0 0 .75rem inside the pair and in cards); 16px between cards",
+   "value": "main padding-top 1.5rem; page head margin-bottom 1.5rem; overview margin-bottom 2rem; h2 margin 2rem 0 .75rem (0 0 .75rem inside the pair and in cards); 16px between cards; ledger entries 71px (12px padding, a 21px title line, 4px, a 21px facts line, 12px)",
    "use": "A dense but calm back office."
   }
  ],
@@ -358,7 +358,7 @@
   {
    "name": "--radius",
    "value": ".5rem (8px)",
-   "use": "Cards: rail cards, overview tiles, the dl, the ledger table, the upload panel, inbox messages, moderation cards, blocked-account cards, the Replace form, page-level empty states."
+   "use": "Cards: rail cards, overview tiles, the dl, the ledger, the upload panel, inbox messages, moderation cards, blocked-account cards, the Replace form, page-level empty states."
   },
   {
    "name": "--radius-pill",
@@ -434,21 +434,21 @@
  "components": [
   {
    "name": "Site header band",
-   "look": "header.site-header, markup unchanged. A full-width --surface band: display flex, flex-wrap wrap, align-items center, justify-content space-between, gap .5rem 1rem, min-height 3.5rem, padding .5rem plus the header inset at the sides, 1px --divider bottom edge. The Brand sits at the left. nav: flex 0 1 auto, min-width 0, display flex, flex-wrap wrap, align-items center, justify-content flex-start, gap .25rem .75rem, --text-sm. Nav links ('All reports', the owner's 'Admin'): inline-flex, align-items center, min-height --disclosure-h, --text weight 500, no underline. The header avatar is 24px. .who is --text-muted, overflow-wrap anywhere, min-width 0. Sign out is a Quiet button at min-height --disclosure-h. Signed out, 'Sign in with GitHub' is a Primary button. .site-header form has margin 0. On admin pages (.site-header:has(+ .admin)) the bottom edge colour is var(--surface), so the band runs on into the tab strip without a line.",
+   "look": "header.site-header, markup unchanged. A full-width --surface band: display flex, flex-wrap wrap, align-items center, justify-content space-between, gap .5rem .75rem, min-height 3.5rem, padding .5rem plus the header inset at the sides, 1px --divider bottom edge. The Brand sits at the left. nav: flex 0 1 auto, min-width 0, display flex, flex-wrap wrap, align-items center, justify-content flex-start, gap .25rem .5rem, --text-sm. Nav links ('All reports', the owner's 'Admin'): inline-flex, align-items center, min-height --disclosure-h, --text weight 500, no underline. The header avatar is 24px. .who is --text-muted, overflow-wrap anywhere, min-width 0. Sign out is a Quiet button at min-height --disclosure-h. Signed out, 'Sign in with GitHub' is a Primary button. .site-header form has margin 0. On admin pages (.site-header:has(+ .admin)) the bottom edge colour is var(--surface), so the band runs on into the tab strip without a line.",
    "states": [
-    "signed out: 'All reports' and the cobalt 'Sign in with GitHub' at the right, on one row even at 360",
+    "signed out: 'All reports' and the cobalt 'Sign in with GitHub' at the right, on one 56px row when the band has about 336px of content width (390 and up); narrower, the nav wraps under the brand",
     "signed-in reader: All reports, avatar, muted 'Signed in as @login', quiet Sign out",
     "owner: the same with Admin before Sign out",
     "nav link hover: 1px underline at offset .25em",
     "keyboard focus: the 2px --focus ring at offset 2px on the brand, each link and Sign out",
     "39-character login: the who text breaks anywhere and the page never widens",
     "brand only (Not allowed page): the band holds the Brand alone",
-    "phone, signed in: the nav wraps onto its own lines under the brand, left-aligned (about 124px for the owner)"
+    "phone, signed in: the nav wraps onto its own lines under the brand, left-aligned (about 92px for a reader, 124px for the owner)"
    ]
   },
   {
    "name": "Brand",
-   "look": "a.brand: inline-flex, align-items center, gap .5rem, --text, --text-sm-free 1.125rem, weight 800, letter-spacing -0.03em, line-height 1, no underline. ::before is the index mark: content '', a .75rem square, border-radius .1875rem, background-color var(--accent), flex none.",
+   "look": "a.brand: inline-flex, align-items center, gap .5rem, --text, 1.125rem, weight 800, letter-spacing -0.03em, line-height 1, no underline. ::before is the index mark: content '', a .75rem square, border-radius .1875rem, background-color var(--accent), flex none.",
    "states": [
     "hover: 2px underline at offset .25em on the word",
     "keyboard focus: the focus ring"
@@ -463,24 +463,24 @@
     "pressed: --accent-hover text",
     "keyboard focus: the focus ring",
     "desktop: one row on the page column, the current tab tinted with a cobalt base",
-    "phone: still one row of three inside the width (about 280px at 14px), never wrapping"
+    "phone: still one row of three inside the width (about 280px at 14px; 313px available at 360 with a scrollbar), never wrapping"
    ]
   },
   {
    "name": "Page head (admin)",
-   "look": "div.page-head: display flex, flex-wrap wrap, align-items center, justify-content space-between, gap .5rem 1rem, margin 0 0 1.5rem, no rule. .crumb: flex-basis 100%, margin 0, --text-sm, holding the Back link. h1: --text-3xl, weight 700, letter-spacing -0.015em, line-height 1.2, flex 1 1 12rem, min-width 0, margin 0, overflow-wrap anywhere. The page's action (a.primary, or a form with its button) is flex none, margin 0.",
+   "look": "div.page-head: display flex, flex-wrap wrap, align-items center, justify-content space-between, gap .5rem 1rem, margin 0 0 1.5rem, no rule. .crumb: flex-basis 100%, margin 0, --text-sm, holding the Back link. h1: --text-3xl, weight 700, letter-spacing -0.015em, line-height 1.2, flex 1 1 10rem, min-width 0, margin 0, overflow-wrap anywhere. The page's action (a.primary, or a form with its button) is flex none, margin 0.",
    "states": [
-    "/admin: 'Reports' and the cobalt 'Upload a report' at the right",
+    "/admin: 'Reports' and the cobalt 'Upload a report' at the right, one row even at 390 (160 + 16 + 145 of 343px)",
     "draft report: crumb '‹ Reports', title, cobalt 'Publish'",
     "published report: the same with a neutral 'Unpublish'",
     "/admin/blocked: the title alone",
     "60-character unbroken title: breaks anywhere while the action stays at the right",
-    "phone: title and action share a row while the title fits 12rem, otherwise the action wraps under it, left-aligned"
+    "narrower than the title's 10rem plus its action: the action wraps under the title, left-aligned"
    ]
   },
   {
    "name": "Link",
-   "look": "Written as :where(a): --link, a 1px underline at offset .2em; visited is unchanged and never purple. Variants: nav and tab links (--text, no underline); title links (archive h2 a, the ledger's first cell: --text, no underline); meta link (.meta a: --text-muted, underlined); Back link (.back: inline-flex, align-items center, --text-sm weight 600, --link, no underline, with a left chevron ::before); Continue link (.continue: inline-flex, min-height --disclosure-h, --text-sm weight 600, --link).",
+   "look": "Written as :where(a): --link, a 1px underline at offset .2em; visited is unchanged and never purple. Variants: nav and tab links (--text, no underline); title links (archive h2 a, the ledger's title cell: --text, no underline); meta link (.meta a: --text-muted, underlined); Back link (.back: inline-flex, align-items center, --text-sm weight 600, --link, no underline, with a left chevron ::before); Continue link (.continue: inline-flex, min-height --disclosure-h, --text-sm weight 600, --link).",
    "states": [
     "hover: the underline thickens to 2px; title links turn --accent with a 1px underline; nav links gain an underline; meta links turn --text; the Back link gains an underline",
     "pressed: --accent-hover",
@@ -631,7 +631,7 @@
   },
   {
    "name": "Card",
-   "look": "--surface fill, 1px --divider edge, --radius, padding --panel-pad, no shadow; first child margin-top 0, last child margin-bottom 0. Bound to .votes, .feedback (each in its own rule, never the pinned shared rule), dl, .tile, .upload, main > form[action='/admin/reports'], .feedback-inbox .feedback-message, .mod, .blocked-account, .empty and the reader's page-level empty paragraphs.",
+   "look": "--surface fill, 1px --divider edge, --radius, padding --panel-pad, no shadow; first child margin-top 0, last child margin-bottom 0. Bound to .votes, .feedback (each in its own rule, never the pinned shared rule), dl, .tile, .upload, main > form[action='/admin/reports'], .feedback-inbox .feedback-message, .mod, .blocked-account, .empty and the reader's page-level empty paragraphs. The ledger's table is a card too, with padding 0 (its rows carry the padding).",
    "states": [
     "static: no hover or focus of its own"
    ]
@@ -690,11 +690,11 @@
   },
   {
    "name": "Status pill",
-   "look": "span.pill.pill-<status>: inline-flex, align-items center, gap .375rem, padding .125rem .5rem, radius .25rem, --text-xs weight 600, letter-spacing .02em, capitalize, nowrap, with a .375rem currentColor dot (::before, radius 50%). .pill-published: --ok on --ok-soft. .pill-draft: --text-muted on --surface-2.",
+   "look": "span.pill.pill-<status>: inline-flex, align-items center, gap .375rem, padding .125rem .5rem, radius .25rem, --text-xs weight 600, letter-spacing .02em, capitalize, nowrap, with a .375rem currentColor dot (::before, radius 50%). .pill-published: --ok on --ok-soft. .pill-draft: --text-muted on --surface-2. About 91px wide for 'Published', inside its 6rem ledger cell.",
    "states": [
     "published: a green-tinted 'Published' label",
     "draft: a grey 'Draft' label",
-    "phone: never breaks; its ledger cell wraps around it"
+    "never breaks; its ledger cell holds it whole"
    ]
   },
   {
@@ -762,8 +762,8 @@
    "name": "Archive index",
    "look": "ol.report-list across the page column: list-style none, padding 0, margin 0, 1px --divider top edge. Each li.report-row: display flex, flex-wrap wrap, align-items baseline, gap .25rem 1.5rem, padding .875rem 0, 1px --divider bottom edge. In CSS order:\n- .published (order -1): flex 0 0 13rem, margin 0, --text-xs weight 600, uppercase .06em, --text-muted.\n- h2: flex 1 1 18rem, min-width 0, margin 0, --text-lg weight 600, line-height --leading-tight, overflow-wrap anywhere, its link --text with no underline.\n- .numbers (order 1): flex 0 1 auto, margin 0, --text-sm --text-muted, tabular-nums, kept as its own block.",
    "states": [
-    "wide: one line per report: date | title | numbers",
-    "phone: date, then the title, then the numbers, stacked",
+    "wide: one 52px line per report (date | title | numbers); the title column holds about 85 characters at 1280",
+    "phone: date, then the title (about 40 characters a line), then the numbers, stacked, about 110px for a two-line title",
     "title hover: --accent with a 1px underline at offset .15em",
     "title keyboard focus: the ring",
     "60-character unbroken title: breaks anywhere inside its column",
@@ -774,13 +774,14 @@
   },
   {
    "name": "Ledger table",
-   "look": "The /admin reports table, re-flowing with no scroll box (Chrome keeps table semantics under display flex). table, thead and tbody are display block. table is the card: --surface, 1px --divider edge, --radius, overflow clip, width 100%, margin 0, --text-sm, tabular-nums.\n- tr: display flex, flex-wrap wrap, align-items baseline, gap .25rem 1rem, padding .75rem --panel-pad, 1px --divider bottom edge; the last body row has none.\n- thead tr: --surface-2 fill, padding-top and padding-bottom .5rem. th: --text-xs weight 600, uppercase .06em, --text-muted, overflow-wrap normal.\n- th and td: padding 0, border 0, min-width 0, text-align left. Columns by nth-child, the same bases in head and body:\n  1. Title: flex 3 1 12rem; the link at --text-md weight 600 --text, no underline.\n  2. Slug: flex 2 1 8rem, --font-mono .8125rem, --text-muted.\n  3. Status: flex 0 0 5.5rem, the Status pill.\n  4. First published: flex 0 0 10rem, --font-mono .8125rem, --text-muted.\n  5. Size: flex 1 0 5.5rem, text-align right, --text-muted.\n- Body cells inherit overflow-wrap anywhere.\n- The ledger wrapper (.ledger) has no styling of its own beyond its flex sizing.",
+   "look": "The /admin reports table as a ledger of entries: each report is its whole title on a line of its own, with its facts on a muted line under it, at every width, re-flowing with no scroll box. Chrome keeps table semantics under display block and flex (Roselli's 2022 tests); Safari may not, and the row still reads title, slug, status, time, size in source order. table, thead and tbody are display block. table is the card: --surface, 1px --divider edge, --radius, overflow clip, padding 0, width 100%, margin 0, --text-sm, tabular-nums.\n- tr: display flex, flex-wrap wrap, align-items baseline, gap .25rem .75rem, padding .75rem var(--panel-pad), 1px --divider bottom edge; the last body row has border-bottom 0.\n- thead tr: --surface-2 fill, padding-top and padding-bottom .5rem. th: --text-xs weight 600, uppercase .06em, --text-muted, overflow-wrap normal.\n- th and td: padding 0, border 0, min-width 0, text-align left. Columns by nth-child, the same in head and body:\n  1. Title: flex 1 1 100%, so it always has a line to itself; the link at --text-md weight 600 --text, line-height --leading-tight, no underline.\n  2. Slug: flex 1 1 10rem (it takes what the facts line leaves), --font-mono .8125rem, --text-muted.\n  3. Status: flex 0 0 6rem, the Status pill.\n  4. First published: flex 0 0 10rem, --font-mono .8125rem, --text-muted ('2026-12-01 09:00 UTC' or 'never').\n  5. Size: flex 0 0 6.5rem, text-align right (th too), --text-muted ('48213 bytes').\n- Body cells inherit overflow-wrap anywhere. Every row has the same widths, so slug, status, time and size line up as columns from entry to entry, and the header band wraps the same way: TITLE above SLUG · STATUS · FIRST PUBLISHED · SIZE.\n- .ledger itself has no styling beyond its flex sizing.",
    "states": [
-    "wide (row inner 792px at 1280): one line per report, laid out like a table",
-    "phone (row inner about 326px): Title on line 1; Slug and Status on line 2; First published and Size on line 3. The header row wraps the same way, so the columns still line up",
+    "1280 (ledger 832px, line 790px): two lines, 71px an entry: the title (about 100 characters of 16px/600) over the slug (about 50 mono characters), status, UTC time and size; the header band is 52px; about 9 entries fit above the fold",
+    "1920 (ledger 1344px, line 1302px): the same two lines; the title holds about 165 characters and a whole 80-character slug fits",
+    "phone (line 279–324px): three lines, about 92px: the title, then slug and status, then time and size (296px needed, 279 at the narrowest test width); a 60-character title or a 40-character slug adds a line of its own, about 130px",
     "row hover: --surface-2 fill",
     "title link hover: underline and --accent; keyboard focus: the ring",
-    "long slug or 60-character title: breaks anywhere in its cell",
+    "200-character title or 80-character slug: wraps within its cell; nothing scrolls sideways",
     "no rows: the table is absent and the Empty state 'No reports yet.' shows in its place"
    ]
   },
@@ -797,7 +798,7 @@
    "look": "div.overview: display flex, flex-wrap wrap, align-items stretch, gap 1rem, margin 0 0 2rem. Items:\n- the dl: flex 3 1 24rem.\n- .tile (Votes): flex 1 1 10rem, a Card.\n- .tile.tile-danger (Delete): flex 2 1 14rem, a Card with the same --divider edge; danger appears only on its summary and its tray.\nA tile's h2 is an eyebrow: --text-xs weight 600, uppercase .06em, --text-muted, margin 0 0 .75rem. .tally: display block, margin 0, --text-2xl weight 700 --text, line-height 1.25, tabular-nums; .tally + .tally has margin-top .25rem.",
    "states": [
     "wide: Details | Votes | Delete on one row of equal height (about 600 / 216 / 336px at 1280)",
-    "phone: Details, Votes and Delete stacked full width; Delete stays inside the first screen",
+    "phone: Details, Votes and Delete stacked full width; Delete ends at about 745px, inside the first screen",
     "Delete open: the danger tray inside the tile, and the row grows with it"
    ]
   },
@@ -815,8 +816,9 @@
    "name": "Split and upload panel",
    "look": "div.split: display flex, flex-wrap wrap, align-items flex-start, gap 1.5rem 2rem. .ledger: flex 999 1 0, min-inline-size 60%. section.upload: flex 1 1 var(--rail), a Card. Its h2 is --text-lg weight 700, margin 0 0 .5rem; its p is --text-sm --text-muted. Its form has no card of its own; inputs and select are width 100%. The Replace form on the admin report (main > form[action='/admin/reports']) is a Card with max-width 40rem.",
    "states": [
-    "wide: the ledger and a 320px upload panel side by side",
-    "stacked (content under about 880px): the ledger, then the upload panel",
+    "1280: the ledger 832px and the 320px upload panel side by side, both starting under the page head; the panel is about 700px tall and ends just above the fold",
+    "1920: the ledger 1344px and the same 320px panel",
+    "stacked (split under about 880px, so windows under about 930px): the ledger, then the upload panel at full width",
     "refused upload: the error notice under the page head, the form refilled"
    ]
   },
@@ -847,13 +849,13 @@
   },
   {
    "name": "Headings",
-   "look": "Reader title (main.reader > h1): --text-display, weight 700, line-height --leading-display, letter-spacing -0.02em, left-aligned, max-width 48rem, margin 0 0 .5rem. Reader section heads (.comments > h2): --text-xl weight 700, letter-spacing -0.01em. Rail card h2: --text-lg weight 700. Admin h1: the Page head. Admin h2 (main[data-hband-admin] > h2: Preview, Replace): --text-lg weight 700, margin 2rem 0 .75rem. Eyebrow h2/h3 in tiles and blocked cards. Not allowed h1: --text-display weight 700, margin 0 0 1rem. p: margin .75rem 0.",
+   "look": "Reader title (main.reader > h1): --text-display, weight 700, line-height --leading-display, letter-spacing -0.02em, left-aligned, max-width 48rem, margin 0 0 .5rem, overflow-wrap anywhere. Reader section heads (.comments > h2): --text-xl weight 700, letter-spacing -0.01em. Rail card h2: --text-lg weight 700. Admin h1: the Page head. Admin h2 (main[data-hband-admin] > h2: Preview, Replace): --text-lg weight 700, margin 2rem 0 .75rem. Eyebrow h2/h3 in tiles and blocked cards. Not allowed h1: --text-display weight 700, margin 0 0 1rem. p: margin .75rem 0.",
    "states": [
     "long report title: balanced over two or three lines, 28px on a phone and 40px on a desktop",
     "60-character unbroken title: breaks anywhere"
    ]
   }
  ],
- "layout": "html carries --bg; body has no fill and margin 0.\n\n**Header band.** The site header is a full-width --surface band with a hairline under it, its content inset onto the page column. The page column is --page = max(76rem, 100% - 12rem):\n- 1216px in a 1280 window, with content 1184px wide starting 40px in;\n- 1713px at 1920, with content 1681px starting 112px in;\n- the whole width below 1248px.\nEvery main has max-width var(--page), margin 0 auto and padding 1.5rem 1rem 4rem. The 1rem gutter is literal.\n\n**Reader report and home (main.reader).**\n- main.reader adds padding-top clamp(1.25rem, .75rem + 1.5vw, 2rem).\n- The title is left-aligned (max 48rem), then the byline.\n- Then div.stage: display flex, flex-wrap wrap, align-items flex-start, gap 1.5rem 2rem.\n  - div.sheet: flex 999 1 0, min-inline-size 62%. It holds the report frame at height max(24rem, 100vh - 15rem), so the report runs from under the byline to just above the fold.\n  - div.rail: flex 1 1 20rem, a column of the Reactions card and the Letter card.\n  - They sit side by side while the stage is at least about 930px wide, and stack below that.\n- section.comments follows as a direct child of main.reader: max-width 42rem, left-aligned, margin-top --space-section.\n- At 1280 the sheet is 832×660 beside a 320px rail. At 1920 it is 1329×720.\n\n**Branch.** The title, the Back link, then the Thread in the 42rem column.\n\n**All reports.** The title, the legend as a subtitle (max 48rem, margin 0 0 --space-head), then the archive index across the page column.\n\n**Admin pages.**\n- div.admin is a plain block. The header band loses its hairline (.site-header:has(+ .admin)) and continues into the full-width --surface tab strip, inset to the page column, with 'View site' at its right end.\n- main is on the page column: the page head, then the content.\n- /admin: div.split, with the ledger and a 320px upload panel.\n- Admin report: div.overview (Details | Votes | Delete), then div.pair (inbox | moderation), then Preview at full width, then Replace (form max 40rem).\n- Blocked: the lede, then a board of account cards in auto-fill columns of at least 30rem.\n\n**Other pages (Not allowed).** A brand-only band. body > main:not(.reader) takes padding-top 4rem; its content is left-aligned on the page column, with no border or panel.\n\n**Rhythm.**\n- 20–24px from the byline to the sheet; 24–40px from the stage to Comments.\n- 1.25rem plus a hairline between top-level comments; 16px between replies; 4px from a byline to its words.\n- Admin: 24px under the page head, 32px under the overview, 16px between cards and between form rows, 12px from a field to its button, 8px from a label to its field.\n\n**Phone width.** There are no at-rules, so nothing switches at a breakpoint. Everything changes by wrapping, min-inline-size and clamp():\n- The signed-in nav wraps onto its own lines under the brand (the signed-out header stays one 56px row).\n- The tab strip stays one row of three.\n- The stage stacks into frame, Reactions, Letter, Comments. The frame is 358×604 at 390.\n- Titles drop from 40 to 28px (admin from 30 to 24px), and section gaps to 24px.\n- Archive rows stack into date, title, numbers.\n- Ledger rows wrap into three lines, with the header wrapping the same way.\n- The overview tiles and the pair stack.\n- The blocked board becomes one column.\n- Every long word (logins, slugs, the SHA-256, unbroken bodies, 60-character titles) breaks anywhere.\n- A level-5 comment keeps 256px at 360. No screen scrolls sideways, and no box scrolls inside itself.\n\n**Large (1920).** The page column grows to 1713px. The extra width goes to the report sheet (1329px) and the ledger (1329px), never to a new pane. Reading columns keep their 42–48rem measure.",
- "foundation": "**The stylesheet.** Every visual decision lives in internal/server/static/site.css. It is served same-origin at /static/site.css from staticFS under the unchanged siteCSP (style-src 'self'; no webfont, no url()), and it is rewritten from scratch in this order:\n1. Line 1: `:root { color-scheme: light dark; }`.\n2. A second :root holding every token. The colour names are kept, each with a new light-dark(#hex6, #hex6) value. The type, space and shape tokens follow. New: --page, --measure and --rail. Dropped: --font-serif and --radius-pill.\n3. The `[hidden]:not(:target) { display: none !important; }` guard.\n4. The element baseline.\n5. The controls.\n6. The role bindings (the same selectors probe.js reads).\n7. The components.\n8. The page layouts.\nThe rules are flat, one per line, with no at-rule, no url(), no motion, no translucent colour, no gradient or background image, no fixed or sticky position and no overflow auto or scroll. Dark mode comes only from light-dark() under color-scheme.\n\n**The shell.**\n- The one stylesheet link is in the \"head\" partial of internal/layout/templates/base.html (layout.FS). Its \"page-start\" and \"page-end\" open and close every page, and the file is unchanged.\n- internal/server parses it first through parsePages() in internal/server/router.go. Its \"header\" and \"admin-nav\" defines live in internal/server/templates/layout.html and are unchanged: CSS turns them into the band and the tab strip.\n- internal/auth/owner.go parses layout.FS, then internal/auth/templates/forbidden.html, which defines the brand-only \"header\".\n\n**The pages.** No page has its own head, style block or style attribute.\n- report.html gains div.stage/div.sheet/div.rail.\n- admin_report.html gains div.overview/div.tile/div.tile.tile-danger/div.pair, with the Delete block moved into the overview byte-for-byte.\n- admin.html gains div.split/div.ledger.\n- comments.html, feedback.html, branch.html, all_reports.html, admin_blocked.html and forbidden.html keep their bytes and take the look through the shell.\n\n**Later pages.** A later page gets the look by opening with page-start and closing with page-end. A later admin page also takes div.admin and admin-nav. A later colour is a new light-dark() token in :root plus a row in TestStylesheetTokens' pairRows. A later non-colour token is added to nonColourTokens in internal/server/stylesheet_test.go."
+ "layout": "html carries --bg; body has no fill and margin 0.\n\n**Header band.** The site header is a full-width --surface band with a hairline under it, its content inset onto the page column. The page column is --page = max(76rem, 100% - 12rem):\n- 1216px in a 1280 window, with content 1184px wide starting 40px in;\n- about 1713–1728px at 1920, with content starting about 112px in;\n- the whole width below 1248px.\nEvery main has max-width var(--page), margin 0 auto and padding 1.5rem 1rem 4rem. The 1rem gutter is literal.\n\n**Reader report and home (main.reader).**\n- main.reader adds padding-top clamp(1.25rem, .75rem + 1.5vw, 2rem).\n- The title is left-aligned (max 48rem), then the byline.\n- Then div.stage: display flex, flex-wrap wrap, align-items flex-start, gap 1.5rem 2rem.\n  - div.sheet: flex 999 1 0, min-inline-size 62%. It holds the report frame at height max(24rem, 100vh - 15rem), so the report runs from under the byline to just above the fold.\n  - div.rail: flex 1 1 20rem, a column of the Reactions card and the Letter card.\n  - They sit side by side while the stage is at least about 930px wide, and stack below that.\n- section.comments follows as a direct child of main.reader: max-width 42rem, left-aligned, margin-top --space-section.\n- At 1280 the sheet is 832×660 beside a 320px rail. At 1920 it is 1329×720.\n\n**Branch.** The title, the Back link, then the Thread in the 42rem column.\n\n**All reports.** The title, the legend as a subtitle (max 48rem, margin 0 0 --space-head), then the archive index across the page column.\n\n**Admin pages.**\n- div.admin is a plain block. The header band loses its hairline (.site-header:has(+ .admin)) and continues into the full-width --surface tab strip, inset to the page column, with 'View site' at its right end.\n- main is on the page column: the page head, then the content.\n- /admin: div.split, with the ledger (832px at 1280, 1344px at 1920) and the 320px upload panel beside it. Every ledger entry is two lines, the whole title over its mono facts, 71px.\n- Admin report: div.overview (Details | Votes | Delete), then div.pair (inbox | moderation), then Preview at full width, then Replace (form max 40rem).\n- Blocked: the lede, then a board of account cards in auto-fill columns of at least 30rem.\n\n**Other pages (Not allowed).** A brand-only band. body > main:not(.reader) takes padding-top 4rem; its content is left-aligned on the page column, with no border or panel.\n\n**Rhythm.**\n- 20–24px from the byline to the sheet; 24–40px from the stage to Comments.\n- 1.25rem plus a hairline between top-level comments; 16px between replies; 4px from a byline to its words.\n- Admin: 24px under the page head, 32px under the overview, 16px between cards and between form rows, 12px from a field to its button, 8px from a label to its field, 71px a ledger entry.\n\n**Phone width.** There are no at-rules, so nothing switches at a breakpoint. Everything changes by wrapping, min-inline-size and clamp():\n- The signed-in nav wraps onto its own lines under the brand. The signed-out header stays one 56px row when the band has about 336px, which it has at 390.\n- The tab strip stays one row of three.\n- The stage stacks into frame, Reactions, Letter, Comments. The frame is 358×604 at 390.\n- Titles drop from 40 to 28px (admin from 30 to 24px), and section gaps to 24px.\n- Archive rows stack into date, title, numbers.\n- Ledger entries take three lines (title; slug and status; time and size), with the header band wrapping the same way; the upload panel follows at full width.\n- The overview tiles and the pair stack.\n- The blocked board becomes one column.\n- Every long word (logins, slugs, the SHA-256, unbroken bodies, 60-character titles) breaks anywhere.\n- A level-5 comment keeps 256px at 360. No screen scrolls sideways, and no box scrolls inside itself.\n\n**Large (1920).** The page column grows to about 1713px. The extra width goes to the report sheet (1329px) and the ledger (1344px), never to a new pane. Reading columns keep their 42–48rem measure.",
+ "foundation": "**The stylesheet.** Every visual decision lives in internal/server/static/site.css. It is served same-origin at /static/site.css from staticFS under the unchanged siteCSP (style-src 'self'; no webfont, no url()), and it is rewritten from scratch in this order:\n1. Line 1: `:root { color-scheme: light dark; }`.\n2. A second :root holding every token. The colour names are kept, each with a new light-dark(#hex6, #hex6) value. The type, space and shape tokens follow. New: --page, --measure and --rail. Dropped: --font-serif and --radius-pill.\n3. The `[hidden]:not(:target) { display: none !important; }` guard.\n4. The element baseline.\n5. The controls.\n6. The role bindings (the same selectors probe.js reads).\n7. The components.\n8. The page layouts.\nThe rules are flat, one per line, with no at-rule, no url(), no motion, no translucent colour, no gradient or background image, no fixed or sticky position and no overflow auto or scroll. Dark mode comes only from light-dark() under color-scheme.\n\n**The shell.**\n- The one stylesheet link is in the \"head\" partial of internal/layout/templates/base.html (layout.FS). Its \"page-start\" and \"page-end\" open and close every page, and the file is unchanged.\n- internal/server parses it first through parsePages() in internal/server/router.go. Its \"header\" and \"admin-nav\" defines live in internal/server/templates/layout.html and are unchanged: CSS turns them into the band and the tab strip.\n- internal/auth/owner.go parses layout.FS, then internal/auth/templates/forbidden.html, which defines the brand-only \"header\" (header.site-header with a.brand).\n\n**The pages.** No page has its own head, style block or style attribute.\n- report.html gains div.stage/div.sheet/div.rail.\n- admin_report.html gains div.overview/div.tile/div.tile.tile-danger/div.pair, with the Delete block moved into the overview byte-for-byte.\n- admin.html gains div.split/div.ledger.\n- comments.html, feedback.html, branch.html, all_reports.html, admin_blocked.html and forbidden.html keep their bytes and take the look through the shell.\n\n**Later pages.** A later page gets the look by opening with page-start and closing with page-end. A later admin page also takes div.admin and admin-nav. A later colour is a new light-dark() token in :root plus a row in TestStylesheetTokens' pairRows. A later non-colour token is added to nonColourTokens in internal/server/stylesheet_test.go."
 }
