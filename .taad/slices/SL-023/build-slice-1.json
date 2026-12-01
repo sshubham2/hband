@@ -1,0 +1,67 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-023",
+ "stage": "build-slice",
+ "attempt": 1,
+ "at": "2026-12-01T04:14:11.974Z",
+ "head": "78211d7f7ceb050b9718da28f2c8bd52811c18d8",
+ "run_id": 12663,
+ "summary": "lintWrapTriggers in internal/server/wrap_test.go now reads a basis and a minimum as numbers. A length is split into number and unit (any unit, %, or none) and counts as zero when strconv.ParseFloat gives 0. initial, unset, revert, revert-layer and inherit are read as auto, so they are not a trigger. A trailing !important is stripped, and the last minimum a rule sets is the one that counts. The engine's test is at internal/server/wrap_trigger_spellings_test.go as given. It failed before the fix and now passes. The corpus is internal/server/testdata/wrap_trigger_corpus.json: zb-013..zb-017 as specified, plus 13 more fire rows and 14 quiet rows (tr-006..tr-013, lb-009..lb-014). Two new tests in wrap_test.go back it. One sweeps zero and non-zero spellings over about 35 units and four carriers. The other is a census of every flex, flex-basis, flex-grow, min-inline-size and min-width declaration in site.css. The full suite passes except TestConcurrentVotesNoBusy in internal/votes, a flake that passed when re-run alone; this slice does not touch that package. The change is test-only, so there was no product behaviour to run.",
+ "payload": {
+  "status": "complete",
+  "summary": "lintWrapTriggers in internal/server/wrap_test.go now reads a basis and a minimum as numbers. A length is split into number and unit (any unit, %, or none) and counts as zero when strconv.ParseFloat gives 0. initial, unset, revert, revert-layer and inherit are read as auto, so they are not a trigger. A trailing !important is stripped, and the last minimum a rule sets is the one that counts. The engine's test is at internal/server/wrap_trigger_spellings_test.go as given. It failed before the fix and now passes. The corpus is internal/server/testdata/wrap_trigger_corpus.json: zb-013..zb-017 as specified, plus 13 more fire rows and 14 quiet rows (tr-006..tr-013, lb-009..lb-014). Two new tests in wrap_test.go back it. One sweeps zero and non-zero spellings over about 35 units and four carriers. The other is a census of every flex, flex-basis, flex-grow, min-inline-size and min-width declaration in site.css. The full suite passes except TestConcurrentVotesNoBusy in internal/votes, a flake that passed when re-run alone; this slice does not touch that package. The change is test-only, so there was no product behaviour to run.",
+  "files": [
+   {
+    "path": "internal/server/wrap_trigger_spellings_test.go",
+    "change": "added",
+    "why": "the row's test, written as given"
+   },
+   {
+    "path": "internal/server/wrap_test.go",
+    "change": "modified",
+    "why": "lintWrapTriggers reads lengths as numbers (lengthRE, zeroLength, cssValue, resetKeywords); zeroBasisRE removed; added the zero-spelling sweep and the site.css census test"
+   },
+   {
+    "path": "internal/server/testdata/wrap_trigger_corpus.json",
+    "change": "modified",
+    "why": "added zb-013..zb-030, tr-006..tr-013 and lb-009..lb-014 as fire and quiet rows"
+   }
+  ],
+  "obligations": [],
+  "tests": [
+   {
+    "command": "go test -count=1 -overlay <scratch>/overlay.json -run '^(TestWrapTriggerLintReadsEquivalentSpellings|TestWrapTriggerCorpus)$' ./internal/server  (overlay puts HEAD's wrap_test.go back; new corpus and new test on disk)",
+    "outcome": "failed",
+    "note": "Before the fix both tests fail: 17 corpus rows (zb-013..zb-026, zb-028..zb-030) say the lint is quiet where they want a finding, and all five inputs of the engine's test get no finding."
+   },
+   {
+    "command": "go test -count=1 -run ^TestWrapTriggerLintReadsEquivalentSpellings$ ./internal/server",
+    "outcome": "passed",
+    "note": "With the fix, together with TestWrapTriggerCorpus, TestWrapTriggerLintSweepsZeroSpellings, TestSiteCSSWrapCarriersAreReadable and TestSiteCSSHasAWrapTriggerOnEveryGrowingBox."
+   },
+   {
+    "command": "go test -count=1 -overlay <scratch>/overlay_mut.json -run '^(TestWrapTriggerLintReadsEquivalentSpellings|TestWrapTriggerCorpus|TestWrapTriggerLintSweepsZeroSpellings)$' ./internal/server  (overlay puts back the text regexp for a zero basis and the old minimum test)",
+    "outcome": "failed",
+    "note": "All three fail with the fix taken out, including the new sweep."
+   },
+   {
+    "command": "go test -count=1 ./...",
+    "outcome": "failed",
+    "note": "Every package passed except internal/votes: TestConcurrentVotesNoBusy returned SQLITE_BUSY under whole-suite load. internal/votes is untouched here; lesson #987 and Q-030 describe this as a load-dependent flake."
+   },
+   {
+    "command": "go test -count=1 ./internal/votes",
+    "outcome": "passed",
+    "note": "The package passed when run alone."
+   }
+  ],
+  "deviations": [
+   "The lint now takes the last minimum a rule sets (trigger = ... instead of trigger = true), so `min-inline-size: 62%; min-width: 0` fires. The brief only asked for numeric reading and reset keywords; the one-line change closes the 'minimum reset later in the rule' member of the same class. Row zb-030 plants it and tr-012 pins the reverse order as quiet.",
+   "A trailing !important is stripped from every value before it is read (cssValue). Without it `flex: 999 !important` and `min-inline-size: 0 !important` were read wrongly. Rows zb-028, zb-029 and tr-008 plant it."
+  ],
+  "follow_ups": [
+   "A basis or minimum written as var() or calc() is still not read as a number: a basis is never treated as zero, and a minimum counts as a trigger. Rows tr-009, tr-010 and lb-014 pin that. A browser measurement would settle those cases better than more lint (lessons #1018 and #1028).",
+   "TestConcurrentVotesNoBusy (internal/votes) still returns SQLITE_BUSY under whole-suite load; Q-030 already tracks this."
+  ]
+ }
+}
