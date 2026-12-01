@@ -1,0 +1,37 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-023",
+ "stage": "design-slice",
+ "attempt": 1,
+ "at": "2026-12-01T04:14:08.315Z",
+ "head": "bf7909024a7fd7760dfafdc1e53017c62fca6cd7",
+ "run_id": null,
+ "summary": "",
+ "payload": {
+  "status": "complete",
+  "selection_rationale": "Composed by the engine from 1 minor defect a failing test proves (SC-069). Each names the defect and carries the test that shows it, so there was nothing for a tournament to choose between.",
+  "whats_new": [],
+  "whats_reused": [],
+  "components": [],
+  "key_decisions": [
+   {
+    "decision": "SC-069: IN-m1 (minor): O-016 closed the class 'intrinsic two-column wrappers with no explicit wrap trigger', but lintWrapTriggers still misses CSS that means the same as rows its own corpus makes fire.",
+    "reversibility": "cheap",
+    "rationale": "the engine watched internal/server/wrap_trigger_spellings_test.go fail with `go test -count=1 -run ^TestWrapTriggerLintReadsEquivalentSpellings$ ./internal/server`"
+   }
+  ],
+  "proposals": [],
+  "coherence_check": "Each row is fixed on its own and none may undo another. A row whose test already passes is left alone, and the build says so.",
+  "cases": [],
+  "upkeep_rows": [
+   {
+    "key": "SC-069",
+    "title": "IN-m1 (minor): O-016 closed the class 'intrinsic two-column wrappers with no explicit wrap trigger', but lintWrapTriggers still misses CSS that means the same as rows its own corpus makes fire.",
+    "description": "IN-m1 (minor): O-016 closed the class 'intrinsic two-column wrappers with no explicit wrap trigger', but lintWrapTriggers still misses CSS that means the same as rows its own corpus makes fire. It reads the basis and the minimum as text: a basis counts as zero only if it matches `^0(%|px|rem|em)?$`, and any minimum other than 0/auto/min-content counts as a trigger. So:\n- `flex: 999 1 0.0` and `flex: 999 1 0vw` are a zero basis (as in zb-001), and the lint says nothing.\n- `min-inline-size: initial` and `min-inline-size: unset` compute to `auto`, which zb-011 makes fire, yet the lint counts them as a trigger and stays quiet.\n- `min-inline-size: 0.0%` is the zero that zb-010 makes fire, and the lint counts it as a trigger.\nI confirmed all five with an overlay run: lint=false on each. For .sheet and .ledger, TestWrappersStackWhereTheyShould still measures the stack point. Any other or later grow item on a wrapped row has only this lint, so a frame or column squeezed beside its neighbour would pass.\n\nRead lengths as numbers, not as text. Split a basis or minimum into number and unit (any unit or %), and treat it as zero when strconv.ParseFloat of the number is 0. Treat initial, unset, revert, revert-layer and inherit as auto, so they are not a trigger. Add these corpus rows: zb-013 `.sheet { flex: 999 1 0.0; }` fires; zb-014 `.sheet { flex: 999 1 0vw; }` fires; zb-015 `.sheet { flex: 999 1 0; min-inline-size: initial; }` fires; zb-016 `.sheet { flex: 999 1 0; min-inline-size: unset; }` fires; zb-017 `.sheet { flex: 999 1 0; min-inline-size: 0.0%; }` fires.\n\nCLOSE THE CLASS, NOT THIS INSTANCE. IN-m1 is one member of \"intrinsic two-column wrappers with no explicit wrap trigger\" (members come from ordinary input, by accident). Enumerate the class into a corpus committed with the code -- a table of inputs, fire/quiet plant rows, an alias list, a census of every type that carries the value -- in the repository or .taad/slices/SL-022/, make every row pass, and show the code before your fix failing the rows you claim to close. Bound the class by who produces its members, not by every exotic spelling. Answer this obligation with `corpus`: the corpus's path from the repository root. It is not discharged without one.\n\n[shown by a failing run] The engine ran the code review's test for this, internal/server/wrap_trigger_spellings_test.go, with `go test -count=1 -run ^TestWrapTriggerLintReadsEquivalentSpellings$ ./internal/server`, and it FAILED. Put that test at internal/server/wrap_trigger_spellings_test.go as it is -- comments and layout aside -- and make it pass. The engine runs `go test -count=1 -run ^TestWrapTriggerLintReadsEquivalentSpellings$ ./internal/server` again in your tree, and that run is what closes this; your word does not. The test:\n\npackage server\n\nimport \"testing\"\n\n// A zero basis, or a minimum reset to its initial value, written another way is the\n// same CSS as the corpus's fire rows (zb-001, zb-010, zb-011), and the lint has to say so.\nfunc TestWrapTriggerLintReadsEquivalentSpellings(t *testing.T) {\n\tfor _, css := range []string{\n\t\t\".sheet { flex: 999 1 0.0; }\",\n\t\t\".sheet { flex: 999 1 0vw; }\",\n\t\t\".sheet { flex: 999 1 0; min-inline-size: initial; }\",\n\t\t\".sheet { flex: 999 1 0; min-inline-size: unset; }\",\n\t\t\".sheet { flex: 999 1 0; min-inline-size: 0.0%; }\",\n\t} {\n\t\tif len(lintWrapTriggers(css)) == 0 {\n\t\t\tt.Errorf(\"%s: no finding, yet the box grows from a zero basis with no minimum, exactly as zb-001/zb-010/zb-011 do\", css)\n\t\t}\n\t}\n}\n\nDeferred from SL-022 as O-027 (fix, owed to build-slice). Why it was not done there: one more member of a class this slice already closed once: a class that comes back after it was closed is not closed by another lap here, so it is filed and does not go to the builder again",
+    "test_path": "internal/server/wrap_trigger_spellings_test.go",
+    "test_body": "package server\n\nimport \"testing\"\n\n// A zero basis, or a minimum reset to its initial value, written another way is the\n// same CSS as the corpus's fire rows (zb-001, zb-010, zb-011), and the lint has to say so.\nfunc TestWrapTriggerLintReadsEquivalentSpellings(t *testing.T) {\n\tfor _, css := range []string{\n\t\t\".sheet { flex: 999 1 0.0; }\",\n\t\t\".sheet { flex: 999 1 0vw; }\",\n\t\t\".sheet { flex: 999 1 0; min-inline-size: initial; }\",\n\t\t\".sheet { flex: 999 1 0; min-inline-size: unset; }\",\n\t\t\".sheet { flex: 999 1 0; min-inline-size: 0.0%; }\",\n\t} {\n\t\tif len(lintWrapTriggers(css)) == 0 {\n\t\t\tt.Errorf(\"%s: no finding, yet the box grows from a zero basis with no minimum, exactly as zb-001/zb-010/zb-011 do\", css)\n\t\t}\n\t}\n}\n",
+    "test_command": "go test -count=1 -run ^TestWrapTriggerLintReadsEquivalentSpellings$ ./internal/server"
+   }
+  ]
+ }
+}

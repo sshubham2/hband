@@ -25,9 +25,24 @@ import (
 // has to stack and where it has to hold two columns.
 
 var (
-	zeroBasisRE = regexp.MustCompile(`^0(%|px|rem|em)?$`)
-	numberRE    = regexp.MustCompile(`^[0-9]*\.?[0-9]+$`)
+	numberRE = regexp.MustCompile(`^[0-9]*\.?[0-9]+$`)
+	// lengthRE splits a length into its number and its unit (any unit, or %, or none).
+	lengthRE = regexp.MustCompile(`^([+-]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:e[+-]?[0-9]+)?)([a-z]+|%)?$`)
+	// noTrigger are the minimums that leave a box free to shrink: auto, min-content, and
+	// the CSS-wide keywords, each of which computes to auto.
+	noTrigger = setOf(strings.Fields("auto min-content initial unset revert revert-layer inherit"))
 )
+
+// zeroLength reports whether v is a length whose number is zero, in any unit or spelling
+// (0, 0.0, .0, +0px, 0vw, 0.0%). A value that is not a length (var(), calc()) is not zero.
+func zeroLength(v string) bool {
+	m := lengthRE.FindStringSubmatch(v)
+	if m == nil {
+		return false
+	}
+	n, err := strconv.ParseFloat(m[1], 64)
+	return err == nil && n == 0
+}
 
 // lintWrapTriggers returns one "flex-no-trigger: ..." line for each rule of css that
 // makes a box grow from a zero basis (flex with a grow factor above zero and a basis of
@@ -48,7 +63,7 @@ func lintWrapTriggers(css string) []string {
 					continue
 				}
 				switch v[0] {
-				case "none", "initial", "inherit", "unset", "auto":
+				case "none", "initial", "inherit", "unset", "revert", "revert-layer", "auto":
 					continue
 				}
 				g, basis := 1.0, "0%"
@@ -67,7 +82,7 @@ func lintWrapTriggers(css string) []string {
 				}
 				if g > 0 {
 					grows, grow = true, d.value
-					zero = zeroBasisRE.MatchString(basis)
+					zero = zeroLength(basis)
 					basisSet = true
 				}
 			case "flex-grow":
@@ -79,10 +94,10 @@ func lintWrapTriggers(css string) []string {
 				}
 			case "flex-basis":
 				basisSet = true
-				zero = zeroBasisRE.MatchString(strings.TrimSpace(strings.ToLower(d.value)))
+				zero = zeroLength(strings.TrimSpace(strings.ToLower(d.value)))
 			case "min-inline-size", "min-width":
 				val := strings.TrimSpace(strings.ToLower(d.value))
-				if val != "" && !zeroBasisRE.MatchString(val) && val != "auto" && val != "min-content" {
+				if val != "" && !zeroLength(val) && !noTrigger[val] {
 					trigger = true
 				}
 			}
@@ -144,6 +159,35 @@ func TestWrapTriggerCorpus(t *testing.T) {
 	}
 	if c := classes["trigger"]; c[1] < 3 {
 		t.Errorf("corpus class trigger has %d quiet rows, want at least 3", c[1])
+	}
+}
+
+// A zero in any unit, as a basis and as a minimum, fires; a non-zero does not; and a
+// reset keyword as a minimum is auto, which fires.
+func TestWrapTriggerLintSweepsUnits(t *testing.T) {
+	carriers := []string{".a { flex: 999 1 %s; }", ".a { flex-grow: 1; flex-basis: %s; }",
+		".a { flex: 999 1 0; min-width: %s; }", ".a { flex: 999 1 0; min-inline-size: %s; }"}
+	lint := func(c, v string) bool { return len(lintWrapTriggers(fmt.Sprintf(c, v))) > 0 }
+	for _, u := range strings.Fields("% px em rem ex ch vw vh vmin vmax dvw svh cqw cm mm q in pt pc") {
+		for _, c := range carriers {
+			for _, z := range []string{"0", "0.0", ".0", "+0", "00.00", "0e0"} {
+				if !lint(c, z+u) {
+					t.Errorf(c+": zero not read as zero", z+u)
+				}
+			}
+			for _, n := range []string{"0.5", ".5", "62", "1e1"} {
+				if lint(c, n+u) {
+					t.Errorf(c+": non-zero read as zero", n+u)
+				}
+			}
+		}
+	}
+	for _, k := range strings.Fields("auto initial unset revert revert-layer inherit") {
+		for _, c := range carriers[2:] {
+			if !lint(c, strings.ToUpper(k)) {
+				t.Errorf(c+": reset keyword read as a trigger", k)
+			}
+		}
 	}
 }
 

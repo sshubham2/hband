@@ -1,0 +1,215 @@
+{
+ "schema": "slice-record@1",
+ "slice": "SL-023",
+ "title": "Upkeep: SC-069",
+ "status": "active",
+ "branch": "slice/SL-023",
+ "opened_at": "2026-12-01T04:13:30.434Z",
+ "merge_commit": null,
+ "how_to_read": "Each attempt is one line and a `details` filename in this same directory. Open a detail file ONLY when this index points you at one -- the summaries are here so you do not have to. `caused_by` is what sent the stage back; `changed` is what the attempt then touched, counted by kind. Several attempts in a row that were caused by the same stage and changed no `src` is a loop, not progress.",
+ "open": [
+  {
+   "stage": "build-slice",
+   "issue": "A basis or minimum with a trailing `!important` is still read as text (`min-inline-size: 0 !important` counts as a trigger; `flex: 999 !important` reads its basis as `!important`, so it is not a zero basis). The lint also still lets a later `min-width: 0` fail to cancel an earlier trigger. Both were closed in attempt 1 and removed to fit the size limit."
+  },
+  {
+   "stage": "build-slice",
+   "issue": "A basis or minimum written as var() or calc() is still not read as a number: a basis is never treated as zero, and a minimum counts as a trigger. A browser measurement would settle those cases better than more lint (lessons #1018, #1028)."
+  },
+  {
+   "stage": "build-slice",
+   "issue": "deviation: Dropped from attempt 1 to fit the size limit: `!important` stripping, the last-minimum-wins rule, the site.css census test and the large sweep. Rows that depended on them (zb-028..zb-030, tr-008..tr-013, lb-010..lb-014) went with them."
+  },
+  {
+   "stage": "code-review",
+   "issue": "the comment fixer left: internal/server/wrap_test.go:206 -- the variable `zeroFires := true` is never anything else, so it is a constant used as a variable. This is code, not a comment, so I left it."
+  },
+  {
+   "stage": "code-review",
+   "issue": "the comment fixer left: internal/server/wrap_test.go:421-423 -- '960 is just under it' in the TestWrapMeasurementSeesASqueezedFrame comment holds only if the page has a vertical scrollbar. site.css gives a stack point of about 926 px of content (0.62W + 32 + 320 > W), and a 960 px viewport leaves 928 px of content before any scrollbar. I left it because the figure depends on the browser's scrollbar and I could not run the browser to check."
+  },
+  {
+   "stage": "validate-slice",
+   "issue": "not reached: the running application -- a minor-lane batch is judged by its tests, not by using it"
+  }
+ ],
+ "stages": [
+  {
+   "stage": "repro",
+   "title": "Repro",
+   "order": 1,
+   "state": "passed",
+   "attempts": []
+  },
+  {
+   "stage": "build-check",
+   "title": "Build check",
+   "order": 2,
+   "state": "passed",
+   "attempts": []
+  },
+  {
+   "stage": "risk-spike",
+   "title": "Risk spike",
+   "order": 3,
+   "state": "passed",
+   "attempts": []
+  },
+  {
+   "stage": "design-slice",
+   "title": "Design",
+   "order": 4,
+   "state": "passed",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "passed",
+     "at": "2026-12-01T04:14:08.315Z",
+     "head": "bf7909024a7fd7760dfafdc1e53017c62fca6cd7",
+     "summary": "Composed by the engine from 1 minor defect a failing test proves (SC-069).",
+     "caused_by": null,
+     "changed": {},
+     "details": "design-slice-1.json"
+    }
+   ]
+  },
+  {
+   "stage": "critique",
+   "title": "Critique",
+   "order": 5,
+   "state": "passed",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "passed",
+     "at": "2026-12-01T04:14:09.119Z",
+     "head": "bf7909024a7fd7760dfafdc1e53017c62fca6cd7",
+     "summary": "",
+     "caused_by": null,
+     "changed": {},
+     "details": "critique-1.json"
+    }
+   ]
+  },
+  {
+   "stage": "critique-review",
+   "title": "Critique review",
+   "order": 6,
+   "state": "passed",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "passed",
+     "at": "2026-12-01T04:14:10.496Z",
+     "head": "bf7909024a7fd7760dfafdc1e53017c62fca6cd7",
+     "summary": "",
+     "caused_by": null,
+     "changed": {},
+     "details": "critique-review-1.json"
+    }
+   ]
+  },
+  {
+   "stage": "build-slice",
+   "title": "Build",
+   "order": 7,
+   "state": "passed",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "passed",
+     "at": "2026-12-01T04:14:11.974Z",
+     "head": "78211d7f7ceb050b9718da28f2c8bd52811c18d8",
+     "summary": "lintWrapTriggers in internal/server/wrap_test.go now reads a basis and a minimum as numbers.",
+     "caused_by": null,
+     "changed": {
+      "src": 2,
+      "tests": 1,
+      "listed": 3,
+      "measured_by_git": 7
+     },
+     "details": "build-slice-1.json"
+    },
+    {
+     "n": 2,
+     "state": "passed",
+     "at": "2026-12-01T04:20:41.203Z",
+     "head": "b04d2aa55f98ddc8e539d9cecfd2455663cce507",
+     "summary": "I cut the change to 68 lines in the two files outside the row's test (wrap_test.go 50 added, 6 deleted; the corpus 12 added), down from 182.",
+     "caused_by": {
+      "kind": "revoke",
+      "why": "wrong",
+      "reason": "the engine's check of this upkeep batch is red: the change is 182 lines outside its tests, and 1 minor fix may change 120: nobody reviews an upkeep batch, so one this large is not kept. This is the one more turn the batch gets: make every row's test and the full suite pass, changing no test.",
+      "cause": "validation",
+      "stage": "validate-slice",
+      "from": [
+       "validate-slice"
+      ]
+     },
+     "changed": {
+      "src": 2,
+      "tests": 1,
+      "listed": 3,
+      "measured_by_git": 5
+     },
+     "details": "build-slice-2.json"
+    }
+   ]
+  },
+  {
+   "stage": "code-review",
+   "title": "Code review",
+   "order": 8,
+   "state": "passed",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "passed",
+     "at": "2026-12-01T04:18:56.917Z",
+     "head": "78211d7f7ceb050b9718da28f2c8bd52811c18d8",
+     "summary": "",
+     "caused_by": null,
+     "changed": {},
+     "details": "code-review-1.json"
+    },
+    {
+     "n": 2,
+     "state": "passed",
+     "at": "2026-12-01T04:24:10.184Z",
+     "head": "b04d2aa55f98ddc8e539d9cecfd2455663cce507",
+     "summary": "",
+     "caused_by": {
+      "kind": "revoke",
+      "why": "stale",
+      "reason": "code-review passed on 2026-12-01T04:18:56.964Z, and build-slice has judged since (2026-12-01T04:24:07.175Z). Sent back to read the tree as it now stands -- the merge refuses a pass older than the work it judged, so this was owed either way. Scoped `stale`: only the tree moved, so this reads the diff rather than the whole slice.",
+      "cause": "knock-on",
+      "stage": "build-slice",
+      "from": [
+       "build-slice"
+      ]
+     },
+     "changed": {},
+     "details": "code-review-2.json"
+    }
+   ]
+  },
+  {
+   "stage": "validate-slice",
+   "title": "Validate",
+   "order": 9,
+   "state": "passed",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "failed",
+     "at": "2026-12-01T04:25:18.233Z",
+     "head": "638346ed27b078698b977303d8d3fb6332537376",
+     "summary": "Validated by the engine on the minor lane: the full suite, the fitness rules and the bug catalog all passed in the slice's own tree.",
+     "caused_by": null,
+     "changed": {},
+     "details": "validate-slice-1.json"
+    }
+   ]
+  }
+ ]
+}
