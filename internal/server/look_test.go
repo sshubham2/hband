@@ -118,7 +118,7 @@ type lookState struct {
 	capped   bool // the page draws a comment at the depth cap
 	shots    bool // owner screens, held to the signal-colour assay
 	forced   bool // re-measured with hover and focus forced on every control
-	adminNav bool // the page is an admin page, so it draws the sidebar, and no other page does
+	adminNav bool // the page is an admin page, so it draws the tab strip, and no other page does
 	avatars  bool // the page draws avatars whose image is missing, which are judged by their pixels
 }
 
@@ -796,8 +796,10 @@ func serveStylesheet(h *harness, css []byte) {
 // The measurements this slice added have to be able to fail. Each case serves the
 // stylesheet with one rule the design forbids put on the end and the probe has to name
 // it: a header drawn over the heading below it, a rail drawn over the report frame, a
-// box that clips what does not fit, a band that sticks to the top, and a rail that
-// scrolls.
+// comment body drawn over the Reply summary below it, the list of own letters drawn
+// over the note that was sent, a box that clips or scrolls what does not fit (a
+// clipped cell, a scrolling rail, overflow: overlay), and a band that sticks or is
+// fixed to the top.
 func TestLookProbeSeesWhatTheDesignForbids(t *testing.T) {
 	css, err := staticFS.ReadFile("static/site.css")
 	if err != nil {

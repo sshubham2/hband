@@ -184,7 +184,7 @@
         }
       }
 
-      // A page-head action that is not the primary one is the neutral button, never the ink or the danger fill.
+      // A page-head action that is not the primary one is the neutral button, never the accent or the danger fill.
       for (const el of document.querySelectorAll(".page-head form button:not(.primary)")) {
         if (!visible(el)) continue;
         seen["neutral page-head action"] = (seen["neutral page-head action"] || 0) + 1;
@@ -192,7 +192,7 @@
         if (s.backgroundColor === t.accent || s.backgroundColor === t.danger) bad("role", el, "a neutral page-head action has the fill " + s.backgroundColor);
       }
 
-      // The admin sidebar is drawn on the admin pages and on no other page, once, with
+      // The admin tab strip is drawn on the admin pages and on no other page, once, with
       // its current item marked. At phone width it is one row of three, inside the width.
       const navs = document.querySelectorAll("nav.admin-nav");
       const wantNav = args.adminNav ? 1 : 0;
@@ -309,7 +309,7 @@
     const controlSel = "a[href], button, input, select, textarea";
     for (const el of document.body.querySelectorAll(controlSel)) {
       if (!visible(el) || el.disabled || (el.tagName === "INPUT" && (el.type === "hidden" || el.type === "checkbox" || el.type === "radio"))) continue;
-      // The sidebar marks its current page with weight and a tint: that is state, not a
+      // The tab strip marks its current page with weight, a tint and an underline: that is state, not a
       // control's boundary, and the link's own text is judged for 4.5:1 above.
       if (el.matches(".admin-nav a")) continue;
       const edge = (s) => {

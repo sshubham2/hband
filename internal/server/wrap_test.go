@@ -14,10 +14,12 @@ import (
 // The class this file closes: an intrinsic two-column wrapper with no explicit wrap
 // trigger. The design has no at-rule, so a row of boxes wraps only because their
 // sizes do not fit, and a box that grows from a zero basis (flex: 999 1 0) fits down to
-// a width of nothing: beside a 320 px rail, a report frame whose own minimum is its
-// border is squeezed to a sliver at 375 px, and no overflow is ever reported. Such a
-// box needs a minimum (min-inline-size as a percentage of its row) that says where the
-// row gives up and stacks, or a length basis. lintWrapTriggers reads that off the
+// its own minimum: beside a 320 px rail, a report frame is left beside the rail at
+// 960 px, where the design says the stage stacks, and no overflow is ever reported.
+// (Chrome gives an iframe a minimum of its 300 px default width, so at a phone width
+// the row stacks by accident.) Such a box needs a minimum (min-inline-size as a
+// percentage of its row) that says where the row gives up and stacks, or a length
+// basis. lintWrapTriggers reads that off the
 // stylesheet, testdata/wrap_trigger_corpus.json plants each way to write it, and
 // TestWrappersStackWhereTheyShould measures the real pages at the widths where each
 // has to stack and where it has to hold two columns.
