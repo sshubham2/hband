@@ -32,8 +32,8 @@ var (
 	importantRE = regexp.MustCompile(`\s*!\s*important$`)
 )
 
-// resetKeywords are the CSS-wide keywords. For a minimum each computes to auto, and
-// for a basis each is not a zero.
+// resetKeywords are the CSS-wide keywords. The lint reads each as auto for a minimum
+// (so it is no trigger), and as no zero for a basis.
 var resetKeywords = setOf(strings.Fields("initial unset revert revert-layer inherit"))
 
 // cssValue is a declaration's value as the lint reads it: lowercase, trimmed, with no
@@ -58,8 +58,8 @@ func zeroLength(v string) bool {
 // makes a box grow from a zero basis (flex with a grow factor above zero and a basis
 // that is zero in any unit, a basis left out, or flex-grow with a zero or missing basis)
 // and sets no minimum that is not zero (min-inline-size or min-width as a percentage or
-// a length). A minimum left at auto or min-content, or reset to its initial value by a
-// CSS-wide keyword, is not a trigger; the last minimum a rule sets is the one that
+// a length). A minimum left at auto or min-content, or reset by a CSS-wide keyword
+// (read as auto), is not a trigger; the last minimum a rule sets is the one that
 // counts. A basis or minimum the lint cannot read as a number is not a zero basis, and
 // an unreadable minimum (var(), calc()) is a trigger.
 func lintWrapTriggers(css string) []string {
@@ -176,7 +176,8 @@ func TestWrapTriggerCorpus(t *testing.T) {
 
 // The spellings of a zero and of a length, the units that can follow a number, and the
 // CSS-wide keywords: what ordinary input produces for a basis and for a minimum. The
-// corpus plants a few by hand; this sweeps them across both carriers.
+// corpus plants a few by hand; this sweeps them across all four carriers: the flex
+// shorthand's basis, flex-basis, min-inline-size and min-width.
 var (
 	sweepUnits = []string{"%", "px", "em", "rem", "ex", "ch", "lh", "rlh", "cap", "ic", "vw", "vh", "vi", "vb",
 		"vmin", "vmax", "svw", "lvw", "dvw", "svh", "lvh", "dvh", "cqw", "cqh", "cqi", "cqb", "cqmin", "cqmax",
@@ -231,8 +232,9 @@ func TestWrapTriggerLintSweepsZeroSpellings(t *testing.T) {
 }
 
 // The census: every declaration in site.css that carries a basis, a grow factor or a
-// minimum, by property. The lint reads each as a number, a keyword or a function it
-// counts as a trigger; one it cannot read is a shape the lint would pass in silence.
+// minimum, by property. The lint reads each value as a number, a length, a keyword or a
+// var()/calc() function (a minimum written that way counts as a trigger); one it cannot
+// read is a shape the lint would pass in silence.
 func TestSiteCSSWrapCarriersAreReadable(t *testing.T) {
 	raw, err := staticFS.ReadFile("static/site.css")
 	if err != nil {
