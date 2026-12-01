@@ -64,8 +64,8 @@ $env:HBAND_BASE_URL = "http://127.0.0.1:8080"
 .\hband.exe
 ```
 
-It listens on `127.0.0.1:8080` unless `HBAND_ADDR` says otherwise, logs one `listening` line to standard error and
-runs until it gets Ctrl-C or SIGTERM, then stops accepting requests and gives running ones up to 10 seconds to finish.
+It listens on `127.0.0.1:8080` unless `HBAND_ADDR` says otherwise, logs one `listening` line to standard error (with the
+listen address, the base URL and the owner's GitHub ID) and runs until it gets Ctrl-C or SIGTERM, then stops accepting requests and gives running ones up to 10 seconds to finish.
 
 Exit status: `0` after a clean shutdown, `2` for invalid configuration, `1` for any other failure to start
 (data folder, database, report library or listening address) or if the server stops with an error.
@@ -78,10 +78,21 @@ Exit status: `0` after a clean shutdown, `2` for invalid configuration, `1` for 
 go test -count=1 ./...
 ```
 
-This runs every package's tests (about 50 seconds here with `CHROME_BIN` set, all passing). Most of them build the
-real program with `go build` into a folder under the operating system's temporary folder, start it on a loopback port
-with a throwaway data folder and a stand-in for GitHub (`internal/testutil/fakegithub`), and talk to it over HTTP. They
-need no network, no GitHub account and none of the `HBAND_*` settings below, and they leave nothing in the repository.
+This runs every package's tests. Most of them build the real program with `go build` into a folder under the operating
+system's temporary folder, start it on a loopback port with a throwaway data folder and a stand-in for GitHub
+(`internal/testutil/fakegithub`), and talk to it over HTTP. They need no network, no GitHub account and none of the
+`HBAND_*` settings below, and they leave nothing in the repository.
+
+Known failure under load: in two full runs of that command on a Windows machine with `CHROME_BIN` set (about 80 seconds
+each), every package passed except `internal/votes`, whose `TestConcurrentVotesNoBusy` (50 voters and 10 sign-ins
+against one database at the same moment) failed with `database is locked (5) (SQLITE_BUSY)`. The same package passed
+when run alone, twice, and the whole suite passed when the packages were run one at a time:
+
+```
+go test -count=1 -p 1 ./...
+```
+
+That took about 205 seconds here, all passing. The cause of the failure under load was not established.
 
 Some tests drive a real browser: in `internal/server`, `TestReportScriptsNeverRun`, `TestEveryScreenIsDesigned` (it
 measures every screen in light and dark, at several widths) and the three look and avatar probe tests beside it
@@ -157,11 +168,14 @@ settings, OAuth Apps) with:
 - Its client ID and secret in `HBAND_GITHUB_CLIENT_ID` and `HBAND_GITHUB_CLIENT_SECRET`.
 
 The program requests no OAuth scopes: it reads only the signed-in account's public profile (numeric ID, login and
-avatar URL). The numeric ID of an account is what `HBAND_OWNER_GITHUB_ID` must hold; the login name is not accepted.
+avatar URL). The sign-in is the authorization-code flow with a `state` value and PKCE (`S256`). The numeric ID of an
+account is what `HBAND_OWNER_GITHUB_ID` must hold; the login name is not accepted. A profile whose `avatar_url` is not
+an `https` URL is stored with no avatar.
 
 Sessions last 30 days. The session cookie is `hband_sid` (`__Host-hband_sid` when `HBAND_BASE_URL` is `https`),
 `HttpOnly`, `SameSite=Lax`, and `Secure` when the base URL is `https`. Only a SHA-256 hash of the session token is stored.
-A short-lived (10 minute) cookie `hband_oauth` carries the sign-in state while a visitor is at GitHub.
+A short-lived (10 minute) cookie `hband_oauth` (`__Host-hband_oauth` on `https`) carries the sign-in state, the PKCE
+verifier and the local path to return to while a visitor is at GitHub; no sign-in state is kept on the server.
 
 ## What the site serves
 
@@ -186,7 +200,10 @@ characters other than newline and tab are refused. Anything else typed is shown 
 
 Owner pages (everything under `/admin`): an anonymous `GET` or `HEAD` is redirected to sign-in (any other method from an
 anonymous visitor gets a 403), a signed-in non-owner gets a 403 "Not allowed" page, and only the owner gets through.
-The admin pages share a small navigation bar: Reports, Blocked users and View site.
+The admin pages share a small navigation bar: Reports, Blocked users and View site. On a report's admin page the
+destructive actions are each behind a disclosure that has to be opened first to reach the confirm button: `Delete`
+(the red "Delete this report permanently"), and on every comment `Remove` ("Remove for everyone") and `Block`. The
+Blocked users page guards its `Remove` the same way; its `Unblock` is a plain button.
 
 | Path | What |
 |---|---|
