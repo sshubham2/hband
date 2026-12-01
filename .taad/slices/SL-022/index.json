@@ -1,0 +1,153 @@
+{
+ "schema": "slice-record@1",
+ "slice": "SL-022",
+ "title": "Redraw every hband screen from scratch, layout included: a new design replacing the current shared stylesheet and layout, with behaviour unchanged",
+ "status": "active",
+ "branch": "slice/SL-022",
+ "opened_at": "2026-12-01T00:44:42.468Z",
+ "merge_commit": null,
+ "how_to_read": "Each attempt is one line and a `details` filename in this same directory. Open a detail file ONLY when this index points you at one -- the summaries are here so you do not have to. `caused_by` is what sent the stage back; `changed` is what the attempt then touched, counted by kind. Several attempts in a row that were caused by the same stage and changed no `src` is a loop, not progress.",
+ "open": [
+  {
+   "stage": "build-check",
+   "issue": "A new design, replacing SL-019's look, covers every screen in the scope (reader home and /reports/<slug>, show-all, branch page; /admin, /admin/reports/<slug>, /admin/blocked, the forbidden page), in light and dark, at phone and desktop widths, signed in and signed out where they differ: missing"
+  },
+  {
+   "stage": "build-check",
+   "issue": "TAAD's screen check passes with every built screen held to that new design: missing"
+  },
+  {
+   "stage": "build-check",
+   "issue": "Every screen rendered in headless Chrome (CHROME_BIN) at 375 CSS px and desktop width, light and dark, signed in and out: nothing overflows, overlaps or is unreadable: missing"
+  },
+  {
+   "stage": "build-check",
+   "issue": "No page still uses the old stylesheet or layout: missing"
+  },
+  {
+   "stage": "build-check",
+   "issue": "Tests that asserted the old look or layout are changed with this row, each named and justified as a look change, not a behaviour change: missing"
+  },
+  {
+   "stage": "build-check",
+   "issue": "The new stylesheet passes lintStylesheet (or a deliberately updated replacement): missing"
+  },
+  {
+   "stage": "build-check",
+   "issue": "The redraw includes the two-step 'Delete this report permanently' control (SC-058) in its destructive-action styling: missing"
+  },
+  {
+   "stage": "risk-spike",
+   "issue": "engine-screen-check-shoots-phone-and-dark: not measurable on any machine here: The actual pixel width and height of the 145 pictures in screen_checks 1-5 [N-414]; Which browser binary and version the five real checks used, and whether the Edge-refusal precaution was on at the time [N-415]; The URL and any steps behind each picture [N-416] -- needs first: The engine's phone size must become 375 (and ideally also 360, the width where the design's level-5 reply has only 244 px): taad_v3/backend/taad3/screenlook.py:60 `WIDTHS = ((\"wide\", 1280, 900), (\"phone\", 390, 844))`. Until then no phone design stated at 375 or 360 can be checked by a screen check."
+  },
+  {
+   "stage": "risk-spike",
+   "issue": "frame-canvas-oracle-sees-dropped-canvas-in-dark: needs first: Before the dark run can see a dropped frame canvas, the oracle needs either a tolerance well under 5, or a dark paper colour more than 8 from #121212. Alternatively, the test could check the frame's computed background-color directly instead of a patch of pixels. Until then, any palette change that puts --bg within 8 of #121212 in dark leaves the dark run blind to losing `background-color: Canvas`."
+  },
+  {
+   "stage": "design-slice",
+   "issue": "Reader page on wide screens. Practice puts the frame beside a rail of votes and feedback, with comments below. Crossdomain puts the frame full width with a rail left of the comments. Practice was chosen because it adds no box between main and the thread. Crossdomain's gives the report the full column width."
+  },
+  {
+   "stage": "design-slice",
+   "issue": "Current admin tab marker. Practice uses a --surface-2 fill plus weight, keeping the probe.js role. Crossdomain uses an accent bottom edge, which needs a named probe change. Practice was chosen."
+  },
+  {
+   "stage": "design-slice",
+   "issue": "Layout gauge. Crossdomain's G1–G7 datum relations against practice's no new rig. Only the spike's overlap check and capture coverage were taken; the relations are left to the screen check and the designer."
+  },
+  {
+   "stage": "design-slice",
+   "issue": "Mono type. Practice uses it only for slugs, SHA-256 and admin timestamps. Crossdomain uses uppercase mono labels for every date, count and meta line. This is left to the frontend designer."
+  },
+  {
+   "stage": "design-slice",
+   "issue": "Admin report: inbox and moderation side by side (.pair, practice, taken) or stacked (crossdomain)."
+  },
+  {
+   "stage": "design-slice",
+   "issue": "Thread indent ceiling: 20 px (practice) or 18 px (crossdomain, taken for more slack)."
+  },
+  {
+   "stage": "design-slice",
+   "issue": "Palette anchors: two near-identical cool slate/ink/cobalt sets. Practice's are given as starting values and TestStylesheetTokens decides."
+  }
+ ],
+ "stages": [
+  {
+   "stage": "repro",
+   "title": "Repro",
+   "order": 1,
+   "state": "passed",
+   "attempts": []
+  },
+  {
+   "stage": "build-check",
+   "title": "Build check",
+   "order": 2,
+   "state": "passed",
+   "attempts": []
+  },
+  {
+   "stage": "risk-spike",
+   "title": "Risk spike",
+   "order": 3,
+   "state": "passed",
+   "attempts": []
+  },
+  {
+   "stage": "design-slice",
+   "title": "Design",
+   "order": 4,
+   "state": "passed",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "passed",
+     "at": "2026-12-01T01:03:41.254Z",
+     "head": "66973e5254a7ca3ef8632185959a35508beaf9a7",
+     "summary": "Both proposals agree on the skeleton, and the survey and spikes back it.",
+     "caused_by": null,
+     "changed": {},
+     "details": "design-slice-1.json"
+    }
+   ]
+  },
+  {
+   "stage": "critique",
+   "title": "Critique",
+   "order": 5,
+   "state": "passed",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "passed",
+     "at": "2026-12-01T01:24:04.841Z",
+     "head": "66973e5254a7ca3ef8632185959a35508beaf9a7",
+     "summary": "The basic plan holds up against the tree.",
+     "caused_by": null,
+     "changed": {},
+     "details": "critique-1.json"
+    }
+   ]
+  },
+  {
+   "stage": "critique-review",
+   "title": "Critique review",
+   "order": 6,
+   "state": "passed",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "passed",
+     "at": "2026-12-01T01:35:16.092Z",
+     "head": "66973e5254a7ca3ef8632185959a35508beaf9a7",
+     "summary": "All seven first-review findings hold at the severity filed.",
+     "caused_by": null,
+     "changed": {},
+     "details": "critique-review-1.json"
+    }
+   ]
+  }
+ ]
+}

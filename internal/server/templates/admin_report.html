@@ -10,6 +10,7 @@
 
 {{if .Error}}<p class="error" role="alert">{{.Error}}</p>{{end}}
 
+<div class="overview">
 <dl>
 <dt>Slug</dt><dd>{{.Report.Slug}}</dd>
 <dt>Status</dt><dd><span class="pill pill-{{.Report.Status}}">{{.Report.Status}}</span></dd>
@@ -17,11 +18,21 @@
 <dt>Size</dt><dd>{{.Report.SizeBytes}} bytes</dd>
 <dt>SHA-256</dt><dd>{{.Report.SHA256}}</dd>
 </dl>
-
+<div class="tile">
 <h2>Votes</h2>
 <p class="tally">{{.Tally.Likes}} {{if eq .Tally.Likes 1}}like{{else}}likes{{end}}</p>
 <p class="tally">{{.Tally.Dislikes}} {{if eq .Tally.Dislikes 1}}dislike{{else}}dislikes{{end}}</p>
+</div>
+<div class="tile tile-danger">
+<h2>Delete</h2>
+<details class="delete">
+<summary>Delete</summary>
+<form method="post" action="/admin/reports/{{.Report.Slug}}/delete"><button type="submit">Delete this report permanently</button></form>
+</details>
+</div>
+</div>
 
+<div class="pair">
 <section class="feedback-inbox" id="feedback">
 <h2>Feedback for the author</h2>
 {{range .Feedback}}<article class="feedback-message" id="feedback-{{.ID}}">
@@ -61,6 +72,7 @@
 {{end}}</article>
 {{else}}<p>Nothing visible on this report.</p>
 {{end}}</section>
+</div>
 
 <h2>Preview</h2>
 <iframe sandbox="allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" src="/admin/reports/{{.Report.Slug}}/raw" title="Preview of {{.Report.Title}}" width="100%" height="600"></iframe>
@@ -68,12 +80,6 @@
 <h2>Replace</h2>
 <p>Uploading under this slug replaces the file and title and keeps the report's identity and first publish date.</p>
 {{template "uploadform" .Form}}
-
-<h2>Delete</h2>
-<details class="delete">
-<summary>Delete</summary>
-<form method="post" action="/admin/reports/{{.Report.Slug}}/delete"><button type="submit">Delete this report permanently</button></form>
-</details>
 </main>
 </div>
 {{template "page-end" .}}

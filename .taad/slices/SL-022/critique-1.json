@@ -1,0 +1,153 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-022",
+ "stage": "critique",
+ "attempt": 1,
+ "at": "2026-12-01T01:24:04.841Z",
+ "head": "66973e5254a7ca3ef8632185959a35508beaf9a7",
+ "run_id": 12614,
+ "summary": "The basic plan holds up against the tree. Pins are kept, site.css is rewritten under the unchanged lint, the thread uses a literal 18 px indent (phone_test's wrap/boxOf and cssPx read it exactly as the design says), and the frame-canvas mutation runs through serveStylesheet, which works on any harness. Four major problems remain. (1) The reader-page 'flex-wrap sidebar' rests on a misremembered wrap rule. Every Layout says wrapping depends on a minimum percentage width on the non-sidebar item. The .sheet holds an iframe with width=100%, whose min-content width is about 0, so without a stated min-inline-size the stage never stacks from 375 to 430 px. The frame then gets squeezed beside a 320 px rail, and no rig check measures the frame's width. (2) The capture-coverage assertion only asks for 'at least one state', so it cannot fail for Delete. The draft admin report (2592/2317 px) draws the same details.delete at the end of main, so the Delete is under 4000 px even if it is never moved. (3) None of the E-014 finish-line tests the design relies on are in the tree. The e014_3 and e014_4 checks name packages that do not exist. The e014_2 check (-run ^TestE014Line2 on internal/testutil/headless) matches no test, so Go exits 0 and 'the look is new' passes on any stylesheet. Build-check never quoted those bodies (lesson #997). (4) The engine's screen check shoots the page as loaded and opens a <details> only when a declared step clicks its summary (screenlook.py _CLICK). The plan declares no steps, so the opened Delete/Remove/Block trays SL-021 never got judged still never reach a picture. That same source settles precondition 1 ('details as loaded'): it holds. The design filed it for a person, but reading the engine's source is TAAD's to do. Minor findings: one new fitness pattern uses a lookahead, which Go's TestRulesHoldOnTheTree silently skips. The frame's ≥24 px offset is held only by remembering; if it is broken, the self-check reads off-image black and passes. The overlap probe does not check the iframe, which the new rail sits beside.",
+ "payload": {
+  "status": "complete",
+  "verdict": "needs-fixes",
+  "summary": "The basic plan holds up against the tree. Pins are kept, site.css is rewritten under the unchanged lint, the thread uses a literal 18 px indent (phone_test's wrap/boxOf and cssPx read it exactly as the design says), and the frame-canvas mutation runs through serveStylesheet, which works on any harness. Four major problems remain. (1) The reader-page 'flex-wrap sidebar' rests on a misremembered wrap rule. Every Layout says wrapping depends on a minimum percentage width on the non-sidebar item. The .sheet holds an iframe with width=100%, whose min-content width is about 0, so without a stated min-inline-size the stage never stacks from 375 to 430 px. The frame then gets squeezed beside a 320 px rail, and no rig check measures the frame's width. (2) The capture-coverage assertion only asks for 'at least one state', so it cannot fail for Delete. The draft admin report (2592/2317 px) draws the same details.delete at the end of main, so the Delete is under 4000 px even if it is never moved. (3) None of the E-014 finish-line tests the design relies on are in the tree. The e014_3 and e014_4 checks name packages that do not exist. The e014_2 check (-run ^TestE014Line2 on internal/testutil/headless) matches no test, so Go exits 0 and 'the look is new' passes on any stylesheet. Build-check never quoted those bodies (lesson #997). (4) The engine's screen check shoots the page as loaded and opens a <details> only when a declared step clicks its summary (screenlook.py _CLICK). The plan declares no steps, so the opened Delete/Remove/Block trays SL-021 never got judged still never reach a picture. That same source settles precondition 1 ('details as loaded'): it holds. The design filed it for a person, but reading the engine's source is TAAD's to do. Minor findings: one new fitness pattern uses a lookahead, which Go's TestRulesHoldOnTheTree silently skips. The frame's ≥24 px offset is held only by remembering; if it is broken, the self-check reads off-image black and passes. The overlap probe does not check the iframe, which the new rail sits beside.",
+  "findings": [
+   {
+    "id": "M1",
+    "severity": "major",
+    "dimension": "unfounded-assumptions",
+    "nature": "defect",
+    "claim": "The reader page's .stage (sheet | rail) is specified as 'sheet with a large flex-grow, rail with a basis of about 20rem… They stack below roughly 1000 px of content width'. The outside claim it rests on (recalled: 'stack when the narrow one cannot keep its basis') gets the wrap condition wrong. In a wrapping flex row a line breaks only when the items' hypothetical sizes overflow. The .sheet's only content is an iframe with width=100%, a compressible replaced element whose min-content contribution is about 0. So with flex-basis 0 / large grow and no min-inline-size, the sheet's automatic minimum is the frame's 2 px border. The pair stays on one line down to a container of 20rem plus the gap. At 375–430 px (content 343–398 px) the rail keeps its 320 px and the report frame is squeezed to roughly 7–60 px, depending on the gap. Nothing in the rig catches this: fit sees no overflow, the overlap probe does not look at the iframe, contrast and roles are untouched, and TestReportFrameKeepsItsOwnCanvas runs only at 1280. Only the engine's model-judged 390 px pictures might, which means a rebuild. The same missing trigger applies to .split, .pair and the three-item .overview.",
+    "class_of": "intrinsic two-column wrappers with no explicit wrap trigger",
+    "threat": "accident",
+    "file": "internal/server/templates/report.html",
+    "line": 4,
+    "evidence": "Design, Reader page template: 'sheet with a large flex-grow, rail with a basis of about 20rem. They stack … below roughly 1000 px of content width'; outside_claims (recalled, Every Layout 'Sidebar'). The source says otherwise: https://every-layout.dev/blog/sidebar-flex-basis-clamp/ 'wrapping from a two-column to a one-column layout depends on the relationship between two things: 1. A minimum percentage width for the non-sidebar element 2. A preferred width for the sidebar element'. The canonical recipe puts `min-inline-size: 50%` on the not-sidebar ('Wrap when the elements are of equal width'). To settle it by running: render /reports/x at 375 and 430 with `.stage{display:flex;flex-wrap:wrap;gap:1rem}.sheet{flex:999 1 0}.rail{flex:1 1 20rem}` and read iframe.report-frame's getBoundingClientRect().width.",
+    "quote": {
+     "path": "internal/server/templates/report.html",
+     "line": 4,
+     "text": "<iframe class=\"report-frame\" sandbox=\"allow-popups allow-popups-to-escape-sandbox\" referrerpolicy=\"no-referrer\" src=\"/raw/{{.Report.Slug}}\" title=\"{{.Report.Title}}\" width=\"100%\" height=\"800\"></iframe>"
+    },
+    "fix": "State the trigger in the stylesheet contract. For example `.sheet { flex: 999 1 0; min-inline-size: 66%; }`, where the percentage is chosen so the stack happens at the stated ~1000 px. Give every .split/.pair/.overview item a length basis, or give its grow item a percentage min-inline-size. Add one probe or look_test assertion: at 360 and 375, iframe.report-frame's width is at least main's content width minus 2 px (the stage has stacked)."
+   },
+   {
+    "id": "M2",
+    "severity": "major",
+    "dimension": "test-coverage",
+    "nature": "defect",
+    "claim": "The capture-coverage assertion requires each control kind to have its top under 4000 CSS px 'on at least one state'. Because of that it cannot fail on the regression it was introduced for. admin_report.html draws <h2>Delete</h2> + details.delete unconditionally at the end of main, published or draft. The existing state 'owner admin report of a draft' is only 2592 px (375) / 2317 px (1280) tall (spike 5), so the delete summary is under 4000 there even if the move into .overview is undone. The other kinds are met trivially on short pages too. The case 'see the Delete control in the screen check's picture … fails if the move into the overview is undone' is therefore false. The phone-gap rule ('section gaps at most 2rem', with 96 px of headroom on the reader report) is held by nothing. Also, the engine's 390 px shots lay out at 375 px wide on tall pages but with 390 vw (spike: doc.cw 375 at 390), so vw-based clamp() tokens make pages a few px taller than the 375 px measurement. Precondition 2 ('heights do not grow from 375 to 390') holds only within that small margin.",
+    "file": "internal/server/templates/admin_report.html",
+    "line": 72,
+    "end_line": 76,
+    "evidence": "admin_report.html:72-76 (Delete is outside any {{if .Report.Published}}); look_test.go:469 `{name: \"owner admin report of a draft\", … path: \"/admin/reports/draft\"…}`; spike screens-fit-screen-check-capture: 'owner admin report of a draft 2592/2317'.",
+    "quote": {
+     "path": "internal/server/templates/admin_report.html",
+     "line": 72,
+     "text": "<h2>Delete</h2>\n<details class=\"delete\">"
+    },
+    "fix": "Assert per (state, kind): on every state, with details closed, at 375 and 1280, the first drawn instance of every kind on that state has its top under 3900 px (a margin for the 390-vw growth). Name the exceptions explicitly (the Preview iframe and the Replace upload form on 'owner admin report'). The published 'owner admin report' then fails if Delete drifts down, and the reader report's headroom is held."
+   },
+   {
+    "id": "M3",
+    "severity": "major",
+    "dimension": "unfounded-assumptions",
+    "nature": "defect",
+    "claim": "The design leans on E-014 finish-line tests as existing, runnable code. Examples: 'E-014 finish-line tests 1–7 as the target, unchanged', 'No test under tests/acceptance changes', e014_5's deleteAsksTwice, e014_4's aria-current allowance, e014_3's control-only overlap, and e014_2's 50%/35% atom measure against 7ba860e, which drives the conditional token rename. None of them is in the tree: tests/acceptance has only e001–e006, ported, suite and breaks, and 'e014' appears nowhere in the repository except the design JSON. As written, the case checks for 'use every screen on a phone' (./tests/acceptance/e014_3_designed_at_both_widths) and 'read text and see controls in dark' (./tests/acceptance/e014_4_contrast_at_both_widths) name packages that do not exist and exit 1. The 'look is new, not an edit' check (`go test -tags e014line2 -run ^TestE014Line2 ./internal/testutil/headless`) runs a package that exists but has no such test, so Go prints 'no tests to run' and exits 0. That is a vacuous pass for the DONE criterion 'No page still uses the old stylesheet'. The 35% rename trigger also cannot be measured during build. Nothing before this stage recorded those bodies: build-check should have quoted each E-014 body's assertion sites with its sha256 from a mode=ro SELECT (lesson #997), and its survey does not mention E-014 at all.",
+    "evidence": "Glob tests/acceptance/*/*_test.go lists no e014_* package; Grep 'e014' over the repo matches only .taad/slices/SL-022/design-slice-1.json; Grep 'TestE014Line2' over *.go finds nothing. Lessons #997 and #928 say ledger finish bodies are the only copy of approved tests.",
+    "fix": "Send back to build-check to quote the E-014 bodies (id, sha256, assertion sites) in place. In the design, say where those bodies run (validate, from the ledger) or plan their materialization under tests/acceptance. Replace the three case checks with commands that exist and cannot pass vacuously; for e014_2, also require the test name to appear in `go test -v` output."
+   },
+   {
+    "id": "M4",
+    "severity": "major",
+    "dimension": "contract-gaps",
+    "nature": "required",
+    "claim": "The screen-check plan lists screens and no steps. The engine photographs each screen as loaded and opens a <details> only when a declared step clicks its summary: screenlook.py's _CLICK finds a control by its text and calls click(), and screens carry {name, open, steps}. So the opened Delete tray, which the design describes ('a danger-soft tray holding the filled Delete this report permanently button'), is never photographed. Neither are the Remove/Block trays or an open Reply form. Moving Delete up only brings the closed summary into frame. SL-021's check recorded that 'neither the red Delete summary nor the opened danger tray appears anywhere', and the brief requires the SC-058 control in its destructive styling, held by the screen check. The same engine source settles precondition 1 ('details as loaded', N-412): it holds. The design filed it 'for a person', but reading the engine's own source is TAAD's to do and needs no one.",
+    "evidence": "C:/Users/sshub/projets/taad_v3/backend/taad3/screenlook.py (outside this repository): line 161 `_CLICK = r\"\"\"((want, CONTROL) => {`, line 165 matches a control by its normalised text, line 169 `hit.click();`, _CONTROL includes `summary`, line 734 `{\"name\": …, \"open\": \"\", \"steps\": []}`. No other code opens <details>. Spike check 5 quote: 'neither the red Delete summary nor the opened danger tray appears anywhere'.",
+    "fix": "Add stepped screens to the plan. Owner /admin/reports/<published> with step 'Delete' (opens the danger tray). The same page with step 'Block' (or 'Remove'). Owner /reports/<slug> with step 'Remove'. Reader /reports/<slug> with step 'Reply'. Mark precondition 1 as holding (engine source read) and drop the person filing for the N-412 read."
+   },
+   {
+    "id": "m1",
+    "severity": "minor",
+    "dimension": "cross-cutting-conformance",
+    "nature": "defect",
+    "claim": "The new rule 'no text sits on an image or gradient' uses a lookahead, `background-image\\s*:(?!\\s*none)`. Go's RE2 cannot compile it, so TestRulesHoldOnTheTree skips the pattern and only logs it. `go test ./...` never enforces it, and no corpus row can pin it. Only the engine's Fitness check sees a background-image, so a builder's local suite stays green on exactly the shape this rule exists to refuse.",
+    "file": ".taad/fitness.yaml",
+    "line": 640,
+    "evidence": "internal/fitnessrules/rules_test.go:157-160 `re, err := regexp.Compile(p); if err != nil { skipped = append(skipped, p); continue }` and :314 `t.Logf(\"skipped (not valid in Go's regexp, enforced by the engine): %s\", s)`.",
+    "quote": {
+     "path": ".taad/fitness.yaml",
+     "line": 640,
+     "text": "- background-image\\s*:(?!\\s*none)"
+    },
+    "fix": "Ban the property outright with an RE2 pattern, `background-image\\s*:`. The stylesheet has no reason to write `background-image: none`."
+   },
+   {
+    "id": "m2",
+    "severity": "minor",
+    "dimension": "under-engineering",
+    "nature": "defect",
+    "claim": "The frame placement contract ('at 1280 the frame's left edge is at least 24 px in') is held by remembering, and the thread contract works against it. It says main has 'no horizontal margin' and .stage/.sheet have no horizontal padding, yet today's page column is centred by `main { … margin: 0 auto; … }`, which phone_test reads as 0. A builder who reads the contract literally leaves main uncentred, so the frame sits at x=16. frame_test then samples its 'outside' patch at x=-4, off the image, and image.At returns zero (#000000). The new palette-blindness self-check compares that black against frame-c alone (#ffffff light, #121212 dark), sees a difference over 8 in both schemes, and passes falsely.",
+    "file": "internal/server/frame_test.go",
+    "line": 78,
+    "evidence": "site.css:193 `main { max-width: 38rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }`; phone_test.go cssPx: `if v == \"auto\" { return 0 }`; design Thread geometry decision: 'Every rule whose subject is main has horizontal padding of exactly 1rem or none, and no horizontal margin or border.'",
+    "quote": {
+     "path": "internal/server/frame_test.go",
+     "line": 78,
+     "text": "outside := patch(img, int(rect[0])-20, int(rect[1])+1+dy)"
+    },
+    "fix": "In the frame helper, fail when rect.left < 24 ('the outside patch is not on the page'). In the thread contract, allow `margin: 0 auto` (or margin-inline: auto) on main explicitly."
+   },
+   {
+    "id": "m3",
+    "severity": "minor",
+    "dimension": "test-coverage",
+    "nature": "defect",
+    "claim": "The adopted elementFromPoint overlap check probes a, button, input, select, textarea, summary, label, h1–h3, p, li, th, td, time, .meta and .byline, but not iframe. The redraw's main new adjacency is a rail of cards beside the report frame. If a rail card covers part of the frame, the rail's own elements hit themselves and the covered frame is never probed. So the 'nothing overlaps' criterion has no holder for the one box this layout newly places next to another.",
+    "evidence": "Design, Probe additions: 'It looks at a, button, input, select, textarea, summary, label, h1–h3, p, li, th, td, time, .meta and .byline'; spike overlap-check: its mutation was detected only on admin pages at 1280.",
+    "fix": "Add `iframe` to the probed selector. document.elementFromPoint over a frame returns the iframe element in the parent document, so an uncovered frame reports nothing."
+   }
+  ],
+  "dimensions_checked": [
+   {
+    "dimension": "unfounded-assumptions",
+    "result": "M1: the recalled sidebar claim misstates when a flex row wraps; Every Layout puts the wrap trigger on the non-sidebar's min-inline-size, which the design omits. M3: the E-014 tests the design treats as existing are not in the tree. Checked and true: wrap()/boxOf read .comments in the comma list as a thread box; boxOf ignores max-width and is fatal on width/min-width/position/float; cssPx fails on var/calc/% and reads auto as 0; today's indent is 12+8+1 = 21 px; the current admin tab is 600 against 500; the iframe rule has Canvas; serveStylesheet takes any *harness; nonColourTokens is an allowlist, so dropping --font-serif is safe. Imported preconditions: (1) 'details as loaded' HOLDS. Engine source: steps click by text and nothing else opens details; the clip is min(doc h, 4000). (2) 'heights do not grow 375→390' holds only to within a few px: at 390 the engine lays out 375 wide (scrollbar, measured) but vw is 390, so clamp(…vw) tokens grow slightly (folded into M2)."
+   },
+   {
+    "dimension": "missing-edge-cases",
+    "result": "Phones of 400–430 px, inside the stated 360–430 range, are where the squeezed frame in M1 is worst, and no rig width covers them. The long-title states have no long slug in the mono column; low value, not filed."
+   },
+   {
+    "dimension": "under-engineering",
+    "result": "m2: the frame's ≥24 px offset is held by remembering, and a breach makes the new self-check pass falsely. M1 is also an invariant held by remembering (the wrap trigger). Invariants held by construction, as the design claims: no fill on .stage/.sheet (mutation test), card padding off the shared pinned rule (phone_test fails on .comments padding), literal indent (cssPx), Canvas present exactly once (asserted before stripping)."
+   },
+   {
+    "dimension": "over-engineering",
+    "result": "none: each rig addition (503 states, owner branch, long title, overlap, frame mutation) closes a gap measured by the survey or a spike, and the G1–G7 gauge was rightly dropped. The capture-coverage assertion as written guards nothing, but that is a defect (M2), not excess."
+   },
+   {
+    "dimension": "contract-gaps",
+    "result": "M4: the screen-check contract has no steps, so the opened destructive trays the design describes never reach a picture, and the precondition-1 read was wrongly filed for a person. The 503 panel is designed but can never be photographed by the engine (seeded launcher); that is a known limit, covered by look_test, not filed."
+   },
+   {
+    "dimension": "error-paths",
+    "result": "none: the 503 Unavailable branches of report.html and all_reports.html get anonymous closed-store states, where Latest/list is the first store read, so CC-002 is satisfied. The wrappers add no template logic, so render's 500 path is unchanged. The mutation test asserts the stripped text is present exactly once, so it cannot pass on a missing declaration."
+   },
+   {
+    "dimension": "drift-from-design",
+    "result": "Against the brief: behaviour, routes, forms, sandbox and CSP are kept, and the markup pins are respected. The one gap is the SC-058 criterion (destructive styling held by the screen check), which the plan does not photograph open (M4). Keeping base.html and layout.html byte-identical is consistent with 'behaviour unchanged'."
+   },
+   {
+    "dimension": "cross-cutting-conformance",
+    "result": "m1: a lookahead pattern that Go's rule runner skips. The other two new rules are RE2-valid and their `because` scalars are YAML-safe (#971). Note: fitness.yaml already carries the overflow rule, and site.css:78 still has `pre { … overflow-x: auto; }`, so TestRulesHoldOnTheTree fails on the slice branch until the rewrite lands. That is expected sequencing, not a finding."
+   },
+   {
+    "dimension": "test-coverage",
+    "result": "M2: capture coverage is vacuous for Delete because of the draft state. m3: the overlap probe skips the iframe. M3: the e014_2 case check passes vacuously. The rest is covered: the thread at 360, the Canvas mutation in both schemes, the palette self-check, the 503 states, long titles, the blank-report assay (signal colours are held for every colour by the token lint)."
+   },
+   {
+    "dimension": "security",
+    "result": "none: iframe attributes (sandbox, referrerpolicy, src) stay byte-identical inside .sheet, siteCSP is unchanged, there are no new assets or fonts, thread.js is unchanged, and the lint still refuses url(), colour literals outside :root, and frame-reach properties."
+   }
+  ]
+ }
+}

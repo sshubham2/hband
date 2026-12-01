@@ -1,0 +1,664 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-022",
+ "stage": "design-slice",
+ "attempt": 1,
+ "at": "2026-12-01T01:03:41.254Z",
+ "head": "66973e5254a7ca3ef8632185959a35508beaf9a7",
+ "run_id": 12613,
+ "summary": "",
+ "payload": {
+  "status": "complete",
+  "selection_rationale": "Both proposals agree on the skeleton, and the survey and spikes back it. Keep every class, id, form, text and order pin that the 131 markup assertions and e014_5 read. Rewrite site.css whole under the unchanged lintStylesheet. Keep the colour-token names and give them new values. Move Delete up out of the camera's blind spot. Add a few wrapper divs. Spike 1 measured that a pure reorder fails 0 of 513 tests, and the only order pins are feedback_test (votes < feedback < comments; tally < feedback < Preview) and remove_test (feedback < moderation < Preview).\n\nThe practice proposal is the core. Each contested piece was settled against the tree:\n\n(1) Reader page. The practice .stage/.sheet/.rail is chosen over the crossdomain .response/.rail. Practice leaves section.comments a direct child of main.reader, so no new box sits in the thread's width path. Lesson #1021 says there is no room for one. phone_test's wrap() would not see .response at all, and crossdomain's `flex: 999 1 34rem` on .comments is a width that boxOf does not model. Practice needs .sheet only because lintStylesheet refuses flex on an iframe rule.\n\n(2) Current admin tab. It stays a --surface-2 fill at a heavier weight. layout.html puts the three admin links as sibling <a>s, so E-014 line 4's aria-current allowance applies (weight differs from its peers). probe.js's 'current admin nav item' role and roleSeen stay as they are. Crossdomain's accent-edge marker would have cost a named probe change for nothing.\n\n(3) Frame-canvas guard. Practice's self-check is taken, plus a mutation test that runs unattended through look_test.go's existing serveStylesheet helper. Crossdomain's computed-style check (iframe bg ≠ html bg) is rejected. With the Canvas declaration deleted, the iframe computes transparent, which differs from html's background, so that check passes on exactly the mutation it is meant to catch.\n\n(4) From crossdomain: the 18 px/level indent ceiling (256 px at the cap at 360, against 248 for practice and 244 today). Also the capture-coverage assertion, which turns 'Delete is in the camera' into a repeatable test; SL-021's check never judged Delete. Also the owner-branch look state, and the spike-measured elementFromPoint overlap check (0 false lines on 5,592 elements; a mutation gave 16). E-014 line 3 checks only controls overlapping controls; this check covers text under another box.\n\n(5) Not taken: crossdomain's relational gauge G1–G7. It pins today's layout relations into a test before the frontend designer has drawn the screens, so every designer move becomes a test edit. Practice's over_engineering_flag argues for the smaller rig. The screen check and finish lines 3 and 4 hold the look.\n\n(6) Practice's .pair on the admin report and .split on /admin are cheap and sit outside every pinned sequence, so they are taken.",
+  "components": [
+   {
+    "name": "Look direction and look record",
+    "lives_at": ".taad/look.json",
+    "responsibility": "Written by TAAD's frontend designer stage, not by the builder. It replaces SL-019's warm-paper record and covers every screen in `screens` at wide 1280 and phone, in light and dark, signed out, as a reader and as the owner.\n\nDirection (lesson #1015: a look slice with no stated direction gets built twice): 'a reading room, not a blog'.\n- Cool slate paper, deep blue-black ink, one cobalt/ultramarine accent, used only on things that can be pressed.\n- One system-ui sans family throughout, with no serif anywhere. Heavy, left-aligned headings.\n- Mono (ui-monospace stack) for slugs, SHA-256 and admin timestamps.\n- Small corners (about 4–6 px on controls, 8–10 px on panels), never pills.\n- Flat panels with a 1 px edge and no shadows.\n- Danger is the only warm colour on any screen.\n\nThe phone design is stated for every width from 360 to 430 px with one structure and no breakpoints. That way the engine's 390 px pictures and the Go tests at 375 and 360 judge the same design.",
+    "key_interactions": "The engine's screen check holds the built pictures to this record. The record must respect every constraint in the stylesheet, token, layout, frame and thread contracts below."
+   },
+   {
+    "name": "Stylesheet",
+    "lives_at": "internal/server/static/site.css",
+    "responsibility": "The only styling, rewritten from scratch rather than edited. Order of the file:\n1. Line 1 `:root { color-scheme: light dark; }`\n2. The :root token table: the same colour-token names, every value new; --font-serif dropped.\n3. The `[hidden]` guard\n4. Element baseline\n5. Controls\n6. Role bindings\n7. Components\n8. Page layouts\n\nShape: flat brace-free rules, one rule per line, no nesting, no '/*' inside strings, nothing but custom properties on :root after line 1. Lesson #1018: write in the shapes the lint reads plainly.\n\nThe literal rules other tests pin are kept as text with new declarations where allowed:\n- line-anchored `.body {` with overflow: clip, overflow-wrap: anywhere, white-space: pre-wrap\n- `.replies {` with no display\n- `.replies[hidden] { display: none; }`\n- `#feedback-sent:target { display: block; }`\n- `.comments, .feedback, .feedback-inbox {`, holding only vertical properties such as scroll-margin-top: phone_test classes .comments in that selector list as a thread box\n- `.comments textarea, .feedback textarea, .feedback-inbox textarea {`\n- `.feedback-message {`, `.feedback-reply {`, `.own-feedback {`, `.feedback-inbox form {`\n- line-anchored `.login {` with overflow-wrap: anywhere\n- line-anchored `.avatar::after {` (a --surface-2 cover)\n- the iframe rule with `background-color: Canvas`\n\nRole bindings probe.js reads stay on the same selectors:\n- accent fill: .page-head .primary, .signin, the comment, reply, feedback, inbox and upload buttons\n- danger fill: .remove form button, .block form button, form[action$='/delete'] button\n- danger text: .remove, .block and .delete > summary\n- current admin tab: --surface-2 fill with --text at a heavier weight than its siblings\n\nThe feedback and votes card padding goes on its own `.feedback {` / `.votes {` rules, never on the shared pinned rule.",
+    "key_interactions": "Read by lintStylesheet/TestStylesheetTokens/TestStylesheetCorpus, TestThreadFitsPhoneWidth, TestCommentStyles, TestFeedbackBox, probe.js, TestReportFrameKeepsItsOwnCanvas, and finish lines e014_2, e014_3, e014_4 and e014_7."
+   },
+   {
+    "name": "Reader page template",
+    "lives_at": "internal/server/templates/report.html",
+    "responsibility": "The found state becomes:\n- h1, p.meta (bytes unchanged)\n- `<div class=\"stage\"><div class=\"sheet\">` + the unchanged iframe.report-frame + `</div><div class=\"rail\">` + the unchanged section.votes + `{{template \"feedback\" .}}` + `</div></div>`\n- `{{template \"comments\" .}}`, still a direct child of main.reader\n\nThe source order votes < feedback < comments is kept. The empty and Unavailable branches are unchanged. / and /reports/<newest> stay byte-identical for signed-in viewers, because the same template and data serve both (#950).\n\nAt desktop the sheet and rail sit side by side using the flex-wrap sidebar pattern: sheet with a large flex-grow, rail with a basis of about 20rem. They stack (frame, votes, feedback) below roughly 1000 px of content width. Comments run below in a left-aligned column capped by max-width.",
+    "key_interactions": ".sheet exists because lintStylesheet allows only display, width, height, min-height, max-width, margin*, border* and background* on an iframe rule, so the frame cannot itself be a flex item with a basis. thread.js finds button.toggle anywhere and needs no change."
+   },
+   {
+    "name": "Admin report template",
+    "lives_at": "internal/server/templates/admin_report.html",
+    "responsibility": "After div.page-head and the optional p.error comes `<div class=\"overview\">`, holding:\n- the unchanged dl\n- `<div class=\"tile\">` with `<h2>Votes</h2>` and both p.tally\n- `<div class=\"tile tile-danger\">` with `<h2>Delete</h2>` and the byte-identical details.delete, moved up from the end of main\n\nThen `<div class=\"pair\">` wraps the unchanged section.feedback-inbox#feedback and section.moderation#comments. Then <h2>Preview</h2> with its iframe, then <h2>Replace</h2>, its paragraph and the uploadform, at the bottom.\n\nOrder pins kept: tally < id=\"feedback\" < <h2>Preview</h2>, and id=\"feedback\" < section.moderation < <h2>Preview</h2>. Delete stays outside .page-head, so probe.js's neutral page-head action rule still holds. Delete now sits inside the first screenful at both widths, so the 4000 px capture includes it."
+   },
+   {
+    "name": "Admin list template",
+    "lives_at": "internal/server/templates/admin.html",
+    "responsibility": "After the page head and the optional error comes `<div class=\"split\"><div class=\"ledger\">`, holding the existing `{{if .Reports}}` table / p.empty, then `</div>`, then the unchanged section.upload#upload, then `</div>`. The uploadform define is byte-unchanged.\n\nAt desktop the ledger and the upload panel sit side by side; on phones they stack. The table must fit at 360–430 px without a scroll box: rows re-flow through CSS on the unchanged table markup."
+   },
+   {
+    "name": "Templates restyled with markup unchanged",
+    "lives_at": "internal/server/templates/comments.html",
+    "responsibility": "These files keep their bytes: comments.html, feedback.html, branch.html, all_reports.html, admin_blocked.html, layout.html (the header and admin-nav defines), internal/layout/templates/base.html and internal/auth/templates/forbidden.html.\n\nEvery move on those screens is done in CSS:\n- The site header becomes a full-width band.\n- The admin sidebar becomes a one-row tab strip above the page head.\n- Archive rows become a ruled index, with the date first through `order` and 'N comments' kept in its own block (#979).\n- Blocked-account cards get a header row with Unblock at its end.\n- Comment actions (Reply, Remove, the replies toggle) run inline on one row, and an open details becomes block.\n- The Not allowed page is a narrow left-aligned column. main carries no border or panel, because phone_test reads every main rule."
+   },
+   {
+    "name": "Frame-canvas guard",
+    "lives_at": "internal/server/frame_test.go",
+    "responsibility": "The body of TestReportFrameKeepsItsOwnCanvas moves into a helper that returns the problems it finds, per scheme, so it can be run against any stylesheet.\n\nTestReportFrameKeepsItsOwnCanvas keeps its checks and gains a self-check for each scheme: for frame-c (the report that paints nothing), the site patch 20 px left of the frame must differ by more than 8 from frame-c opened alone. Otherwise it fails with 'this palette blinds the canvas check'.\n\nA new TestFrameOracleSeesADroppedCanvas serves site.css with its one `background-color: Canvas;` removed, through look_test.go's serveStylesheet. It first asserts the text was present exactly once. It then requires the helper to report at least one problem under light AND at least one under dark.",
+    "key_interactions": "This turns the spike's no-go (with Canvas deleted, the dark run passed 3/3 at a 5/3/1 distance) into two unattended guards that any later palette also faces."
+   },
+   {
+    "name": "Look rig additions",
+    "lives_at": "internal/server/look_test.go",
+    "responsibility": "New states in TestEveryScreenIsDesigned:\n- 'reports unavailable: home' (/) and 'reports unavailable: all reports' (/reports), anonymous, on a harness whose store is closed (the TestReaderStoreDown technique). These render the 503 'Reports cannot be shown right now' state.\n- 'owner branch' on the seeded world.\n- 'long title: report', 'long title: all reports', 'long title: admin' and 'long title: admin report' on a harness holding one published report whose title is a single 60-character word, with the owner signed in.\n\nNew assertions:\n- Capture coverage. Across all states, with every details closed as loaded, at 1280 and at 375, each control kind must have its top under 4000 CSS px on at least one state. The kinds: report frame, vote form, feedback composer, comment composer, reply summary, remove summary, block summary, delete summary, Unblock button, page-head primary action, admin tab strip, report table, upload form.\n- The overlap lines probe.js now returns.\n\nroleSeen, tokens() and the existing states are unchanged."
+   },
+   {
+    "name": "Probe additions",
+    "lives_at": "internal/server/testdata/look/probe.js",
+    "responsibility": "look() gains two things.\n\n1. The spike's overlap check, run on the 'closed' and 'details open' passes and not on the forced hover/focus passes:\n- It looks at a, button, input, select, textarea, summary, label, h1–h3, p, li, th, td, time, .meta and .byline.\n- It skips elements that are not rendered, are inside [hidden], or are inside a closed details.\n- For each element it calls scrollIntoView to the centre, then elementFromPoint at the centre of each client rect (rects under 4x4 px are skipped).\n- It reports 'overlap: <path> covered by <path> at (x,y)' when the hit is neither the element nor its ancestor or descendant.\n- It ends with scrollTo(0,0).\n\n2. It returns the page-top of the first drawn instance of each capture-coverage kind."
+   },
+   {
+    "name": "Stylesheet contract tests (edited only on trigger)",
+    "lives_at": "internal/server/stylesheet_test.go",
+    "responsibility": "No edit while the new file uses today's token names; dropping --font-serif needs no edit, because nonColourTokens is an allowlist.\n\nEdits that are allowed, each named in the build as a look change (token vocabulary):\n- A new non-colour token (such as --measure or --rail) is added to nonColourTokens.\n- If the e014_2 log shows 35% or more of the new rules are 7ba860e's, colour tokens are renamed, and pairRows plus look_test.go's tokens() are updated to the new names, with the same bars."
+   },
+   {
+    "name": "Screen-check plan",
+    "lives_at": "internal/testutil/seeded/seed.go",
+    "responsibility": "The engine photographs at 1280x900 and 390x844, in light and dark (measured by the spike). The screens:\n- home and report, signed out, as a reader and as the owner\n- the reader's report after #feedback-sent\n- All reports\n- the branch page\n- Not allowed (reader at /admin)\n- /admin\n- /admin/reports/<published> and /admin/reports/<draft>\n- /admin/blocked\n\nSigned-in screens are reached through the launcher's existing 'Continue as the owner' / 'Continue as a reader' picker and its staging seed (draft, feedback reply, blocked account). program.Start is not extended and seed.go is not changed (#1017).\n\nDelete and its tray now sit in the first screenful of the admin report. Preview and Replace may still fall below 4000 px at 390; the same upload form is judged on /admin."
+   }
+  ],
+  "key_decisions": [
+   {
+    "decision": "Markup policy: every element, class, id, attribute and text a test pins stays. Layout freedom comes from CSS, from nine wrapper divs and from one byte-identical block move. The wrappers: stage, sheet, rail in report.html; overview, two tiles, pair in admin_report.html; split, ledger in admin.html. The move: <h2>Delete</h2> + details.delete into the overview. No class renames, no copy changes.",
+    "reversibility": "cheap",
+    "rationale": "There are 131 markup assertions in 26 test files, and e014_5 freezes forms, links and route answers from b8db265. Spike 1 measured a pure reorder at 0 failures out of 513. A wrapper that turns out to cross an unread pin is fixed by moving the wrapper, never by editing the test."
+   },
+   {
+    "decision": "Keep every colour-token name and change every value. Drop --font-serif. Rename tokens only if the e014_2 log reports 35% or more of the new rules as 7ba860e's.",
+    "reversibility": "cheap",
+    "rationale": "The names are a contract with pairRows, decorativeTokens and nonColourTokens in stylesheet_test.go and with tokens() in look_test.go. A new layout, typeface, shape and new values already make most selector+declaration atoms new. The pinned literal rules and role bindings are an estimated ~20%. The trigger is a measured log line, not a guess."
+   },
+   {
+    "decision": "Reader page: the report sheet and a rail (votes card, then the feedback card) side by side on wide screens, using the flex-wrap sidebar pattern, stacking on narrow ones. section.comments stays a direct child of main.reader, below, in a left-aligned max-width column.",
+    "reversibility": "cheap",
+    "rationale": "There are no at-rules, so intrinsic wrapping is the only responsive tool. Keeping the thread out of any new box leaves TestThreadFitsPhoneWidth's model whole; it does not model flex-basis and does not know .response. At phone widths the order (frame, votes, feedback, comments) is today's."
+   },
+   {
+    "decision": "Admin: a one-row tab strip replaces the sidebar (same markup). The current tab is marked by a --surface-2 fill plus a heavier weight than its siblings. The admin report opens with an overview row (Details, Votes, Delete), then the feedback inbox and moderation as a pair, then Preview and Replace. /admin puts the reports ledger and the upload panel side by side.",
+    "reversibility": "cheap",
+    "rationale": "The admin links are sibling <a>s in layout.html, so E-014 line 4's aria-current allowance (weight differs from a peer) applies, and the probe.js role stays unchanged. Moving Delete up closes the measured blind spot: SL-021's check never saw Delete, which sat at 5916–6815 px."
+   },
+   {
+    "decision": "Guard the frame canvas in three ways:\n1. A palette whose --bg is more than 8 away from Chrome's canvas in at least one channel, in each scheme.\n2. A self-check in TestReportFrameKeepsItsOwnCanvas that fails when the palette blinds the oracle.\n3. An unattended mutation test, TestFrameOracleSeesADroppedCanvas, that strips `background-color: Canvas` through serveStylesheet and requires failures in both schemes.\nCrossdomain's computed-style comparison is rejected.",
+    "reversibility": "cheap",
+    "rationale": "Spike frame-canvas-oracle measured the dark run blind (3/3 pass with Canvas deleted). A palette rule alone depends on every later designer remembering it. The computed-style check would compare a transparent iframe against html's opaque background after the mutation, and so pass on the very defect it is meant to catch."
+   },
+   {
+    "decision": "Thread geometry: .replies margin-left + padding-left + border-left is at most 18 px a level, written as literal lengths (for example .375rem + .625rem + 2px, with border-left-color var(--thread)). Every rule whose subject is main has horizontal padding of exactly 1rem or none, and no horizontal margin or border.",
+    "reversibility": "cheap",
+    "rationale": "360 − 32 − 4×18 = 256 px at the cap, 16 px of slack over the 240 floor (today: 244, lesson #1021). TestThreadFitsPhoneWidth reads these literals and fails on var(), calc() or % in them."
+   },
+   {
+    "decision": "The phone design is one structure from 360 to 430 px, with no breakpoints. The 360 and 375 claims are held by the Go/Chrome tests; the 390 claims are held by the engine's pictures.",
+    "reversibility": "cheap",
+    "rationale": "The engine shoots its phone pictures at 390x844, never at 375 (spike, measured), and taad_v3's screenlook.py lies outside this repository. A design stated across a range is judged consistently by both instruments without changing the engine."
+   },
+   {
+    "decision": "Type: one sans family (system-ui stack, ending in sans-serif) for everything. Mono (ui-monospace stack, ending in monospace) for slugs, SHA-256 and admin timestamps. No serif, no webfont.",
+    "reversibility": "cheap",
+    "rationale": "This is the clearest break from SL-019's serif reading voice. siteCSP has no font host, and e014_7 requires every stack to end in a generic family."
+   },
+   {
+    "decision": "Rig additions, kept small:\n- the 503 states, the owner branch state and the long-title states\n- the spike's elementFromPoint overlap check\n- a capture-coverage assertion\nThere is no relational layout gauge.",
+    "reversibility": "cheap",
+    "rationale": "Each addition closes a gap the survey or a spike measured: 503 not rendered, no overlap check, Delete outside the capture. A gauge of layout relations would pin today's layout ahead of the frontend designer. Fit, overlap, contrast and default-look are already held by the finish lines, and the look by the screen check."
+   },
+   {
+    "decision": "lintStylesheet is not changed. The new file is written in the shapes it reads plainly.",
+    "reversibility": "cheap",
+    "rationale": "E-014 line 7 runs TestStylesheetTokens and TestStylesheetCorpus as they stand. Lesson #1018 says to write for the weak reader rather than widen it. SC-059 to SC-061 stay dropped."
+   }
+  ],
+  "proposals": [
+   {
+    "designer": "practice",
+    "selected": "core",
+    "note": "Taken from practice:\n- the markup policy and wrapper set: stage/sheet/rail, overview/tiles/pair, split/ledger\n- the Delete move\n- the token-name policy with a measured rename trigger\n- the current-tab binding with no probe change\n- the frame self-check\n- the 503 states\n- the screen-check plan\n- the test-change ledger\n- the over-engineering trim\nIts 20 px indent was tightened to 18 px. Its 'delete Canvas by hand' proof was made an unattended test."
+   },
+   {
+    "designer": "crossdomain",
+    "selected": "partial",
+    "note": "Taken from crossdomain:\n- the 18 px indent ceiling\n- the capture-coverage assertion (design for inspection)\n- the owner-branch state\n- the elementFromPoint overlap check in probe.js\n\nRejected:\n- .response wrapping the thread: a new box in the width path that phone_test does not model\n- flex-basis on .comments\n- the accent-edge current tab, which forced a probe change\n- the G1–G7 relational gauge, which binds the layout ahead of the designer\n- the computed-style frame check, which passes on the Canvas-deleted mutation"
+   }
+  ],
+  "coherence_check": "Checked at the seams where pieces from the two proposals meet.\n\n(1) Practice reader layout + crossdomain indent. With .comments a direct child of main.reader, the only horizontal contributors are main's 1rem gutter and .replies. phone_test's wrap() (read) classes `.comments` in the shared pinned selector list as a thread box. So the pinned '.comments, .feedback, .feedback-inbox {' rule may hold only vertical properties, and the card padding of .feedback goes on its own rule; `.feedback` alone is not a thread box under wrap(). boxOf (read) does not read max-width, so a max-width column on .comments is allowed.\n\n(2) Practice's current-tab binding + E-014 line 4. layout.html (read) has the three admin <a>s as siblings, so the allowance applies only if the current tab's weight (or decoration, or colour) differs from a peer. The design requires a heavier weight. Today's site.css already pairs 600 with 500.\n\n(3) Frame guard. Crossdomain's computed-style check contradicted the mutation it targets (transparent ≠ opaque html), so it was dropped. Practice's self-check is combined with a serveStylesheet mutation test, and serveStylesheet exists in look_test.go (read). .stage and .sheet must have no fill: a --surface fill equal to #ffffff in light would make a dropped Canvas invisible in light, and the mutation test fails if that happens.\n\n(4) The Delete move + probe's neutral page-head rule + e014_5. Delete sits in .overview, outside .page-head, inside details.delete, closed. e014_5's deleteAsksTwice walks the form's ancestors to the details, through div.tile.\n\n(5) Capture coverage (crossdomain) runs on look_test's seed and not on the engine's staging seed. It proves the layout puts each kind high enough; it does not prove what the engine's picture shows. Stated as such.\n\n(6) Two overlap checks now coexist: E-014 line 3 (control boxes) and the probe's elementFromPoint (text covered). They judge different things and do not conflict.\n\n(7) The architecture rules (no sideways-scroll box, no gradient or background image, no fixed or sticky position) are consistent with every pinned rule. `.body`'s overflow is clip, which the overflow rule does not match. Today's file has `pre { … overflow-x: auto }`, which the rewrite drops.\n\nNot contested by anyone: the palette anchors themselves, which are near-identical in both proposals and held by TestStylesheetTokens and e014_2/4; and whether the new wrappers cross a markup pin nobody has read. Spike 1 measured the reorder, not the wrappers; the full suite decides that in the build.",
+  "screens": [
+   {
+    "name": "Site header (every page except Not allowed)",
+    "changes": "A full-width band holding the 'hband' wordmark, the All reports link, and either 'Sign in with GitHub' (signed out, the accent action) or avatar, 'Signed in as @login', Admin (owner only) and a quiet Sign out. Content aligns to the page column. On phones the nav wraps with no sideways scroll. Markup unchanged."
+   },
+   {
+    "name": "Reader home and report page (/ and /reports/<slug>)",
+    "changes": "Title and meta are left-aligned. Wide screens: the report frame (a sheet on the page paper, no card behind it) sits beside a rail with the votes card (likes, comment count, the vote buttons or 'Sign in to vote', 'Your vote') and the feedback card (form, own messages, author replies, and the 'Sent to the author' note shown only at #feedback-sent). The comments sit below in a left-aligned column: composer, thread with inline Reply/Remove/toggle actions, an 18 px-per-level indent, 'continue this thread' links. Phones: frame, votes, feedback, comments in that order. Variants: signed out, reader, owner (Remove two-step on each comment, no feedback box), reader after sending feedback, no reports ('No reports yet.' panel), reports unavailable (503 'Reports cannot be shown right now' panel)."
+   },
+   {
+    "name": "All reports (/reports)",
+    "changes": "The h1 with the legend as a subtitle, then a ruled index of reports. Each row shows the publish date first as an eyebrow, the title link, then the numbers with 'N comments' kept in its own block (#979). It wraps on phones. The empty state is a panel. A single 60-character unbroken title wraps instead of overflowing."
+   },
+   {
+    "name": "Thread branch page (/reports/<slug>/comments/<id>)",
+    "changes": "The h1, the back link to the report, and the branch thread in the same left-aligned column and indent as the report page. Signed out, reader (reply forms) and owner (Remove two-step) variants."
+   },
+   {
+    "name": "Not allowed page (403 at /admin for a reader)",
+    "changes": "Brand-only header. A narrow left-aligned column with the h1, the explanation, the link home and a neutral Sign out button when signed in. main carries no border or panel."
+   },
+   {
+    "name": "Admin: Reports (/admin)",
+    "changes": "A one-row tab strip (Reports, Blocked users, View site; the current tab filled with --surface-2 and heavier) above the page head (h1 and the accent 'Upload a report' action). Below that, the reports ledger table and the upload panel side by side on wide screens, stacked on phones. The table re-flows to fit 360–430 px without a scroll box. Variants: the refused-upload state with the error alert, and the empty state ('No reports yet.')."
+   },
+   {
+    "name": "Admin: report page (/admin/reports/<slug>, published and draft)",
+    "changes": "Tab strip, then a page head with crumb, h1 and the Unpublish (neutral) or Publish (accent) action. Then an overview row: a Details tile (slug, status pill, first published, size, SHA-256 in mono), a Votes tile (likes and dislikes tallies), and a danger Delete tile with the red-text 'Delete' summary that opens a danger-soft tray holding the filled 'Delete this report permanently' button. Then the feedback inbox and comment moderation side by side on wide screens (Send reply forms; Remove and Block two-step controls in danger styling), stacked on phones. Then the Preview frame and the Replace upload form."
+   },
+   {
+    "name": "Admin: Blocked users (/admin/blocked)",
+    "changes": "Tab strip, page head, a lede, and one card per blocked account. Each card has a header row with avatar, login and Unblock at its end, then its comments (each with a Remove two-step) and its private messages. The empty state is a panel."
+   }
+  ],
+  "contracts": [
+   {
+    "name": "Markup pin contract",
+    "kind": "ui",
+    "notes": "Kept byte-for-byte:\n- Reader page: p.meta (span.author, avatar, '&middot; Published', a.permalink); iframe.report-frame and its attributes; section.votes#votes with p.likes, p.comment-count, p.vote-hint, p.your-vote and the vote form.\n- Feedback: section.feedback#feedback with its h2, p#feedback-sent[hidden], ol.own-feedback, li.feedback-message, div.feedback-reply.\n- Comments: section.comments#comments, article.comment#comment-N, header.byline, span.login, span.badge, p.body, p.removed, details.reply, details.remove, button.toggle, div.replies#replies-N, a.continue.\n- All reports: ol.report-list, li.report-row (p.numbers before p.published).\n- Admin: div.page-head, p.crumb a.back, p.tally ×2, section.feedback-inbox#feedback, article.feedback-message#feedback-N, section.moderation#comments, article.mod, p.reply-to, details.block, <h2>Preview</h2>, <h2>Delete</h2> + details.delete > summary 'Delete' > form > button 'Delete this report permanently'.\n- Blocked: section.blocked-account, ul.blocked-comments, ul.blocked-feedback.\n- Every form's action, method, enctype, field names and hidden values.\n\nNew wrapper classes only: stage, sheet, rail, overview, tile, tile-danger, pair, split, ledger.",
+    "error_cases": "A wrapper that lands inside a pinned sequence (between a summary and its form, between h1 and p.meta, between h2 Delete and details.delete) breaks a behaviour test. The fix is to move the wrapper, never to change the test."
+   },
+   {
+    "name": "Stylesheet shape contract",
+    "kind": "function",
+    "notes": "site.css must pass lintStylesheet, TestStylesheetTokens and TestStylesheetCorpus unchanged.\n\nIt must not contain, anywhere including comments:\n- '@'\n- url(\n- rgb( or rgba(\n- the words red, green or lime\n- transition, animation, opacity, filter, mask, clip-path or blend\n- gradients or background-image\n- position fixed or sticky\n- overflow(-x) auto or scroll\n\nIt must have:\n- exactly one color-scheme, on :root\n- edges written as a literal width and style plus a *-color longhand\n- the line-anchored pinned rules at column 0\n- font stacks that end in a generic family\n- flat rules, one per line",
+    "error_cases": "Lint codes: at-rule, url, motion, frame-reach, frame-prop, colour-literal, edge-var-shorthand, edge-order, token-shape, token-outside-root, undefined-var. TestThreadFitsPhoneWidth fails fatally on var(), calc() or % in a thread box's horizontal margin, padding or border."
+   },
+   {
+    "name": "Token contract",
+    "kind": "function",
+    "notes": "The :root colour names stay: bg, surface, surface-2, text, text-muted, border, divider, thread, link, accent, accent-hover, on-accent, accent-soft, danger, danger-hover, on-danger, danger-soft, ok, ok-soft, warning, warning-soft, focus. Each is light-dark(#rrggbb, #rrggbb), with light ≠ dark.\n\nHard constraints:\n- bg, text and link differ from 7ba860e's (#faf8f4/#171513, #1f1c18/#ece7de, #1e6b5c/#7cc4b0).\n- --bg is more than 8 away from #ffffff (light) and from #121212 (dark) in at least one channel.\n- No colour is within 8 of #ff0000 or #00ff00 (#941).\n- Every pairRow meets its bar (4.5 or 3.0) in both schemes.\n\nStarting anchors (light / dark) the designer may replace within those constraints:\n- bg #f2f4f7/#0f1724\n- surface #ffffff/#172131\n- surface-2 #e5e9f0/#213047\n- text #121826/#e4e9f1\n- text-muted #4a5466/#a3aec0\n- border #7a8496/#6f7f98\n- divider #d6dce5/#26344a\n- thread #b9c2cf/#3a4b66\n- link = accent = focus #2747c9/#93acff\n- accent-hover #1d36a0/#b8c8ff\n- on-accent #ffffff/#0b1430\n- accent-soft #e1e7fb/#1b2a52\n- danger #b3262d/#ff9c94\n- danger-hover #8c1c22/#ffc0ba\n- on-danger #ffffff/#3a0a0c\n- danger-soft #fbe9ea/#3a1a1f\n- ok #13683f/#7fd3a4, ok-soft #e3f3ea/#11301f\n- warning #8a5200/#f2c46b, warning-soft #fcf0d9/#33280e",
+    "error_cases": "A new non-colour token not on nonColourTokens gives token-shape. A pair below its bar fails TestStylesheetTokens with the ratio logged: tune within the hue, never drop the row."
+   },
+   {
+    "name": "Layout contract by screen",
+    "kind": "ui",
+    "notes": "Where things sit (the look is the designer's):\n- Header: a full-width band, content on the page column.\n- Reader found state: h1 and meta left-aligned, then .stage (sheet | rail on wide screens, stacked on narrow), then comments in a left-aligned column.\n- Branch: h1, back link, thread in the same column.\n- All reports: h1, legend, ruled rows.\n- Empty and Unavailable states: one panel.\n- Admin pages: the tab strip, then the page head (title and its action), then the content.\n- /admin: .split (ledger | upload).\n- Admin report: .overview (Details | Votes | Delete) / .pair (inbox | moderation) / Preview / Replace.\n- Blocked: the account cards.\n- Not allowed: a narrow column.\n- Controls: primary uses the accent fill; neutral is a --surface fill with a --border edge; destructive summaries use --danger text, and the open tray is --danger-soft with a 1px --danger edge and a filled danger confirm.\n- Comment actions sit inline on one row.\n- Phone section gaps are at most 2rem: the reader report had 96 px of headroom under the 4000 px capture at 375.",
+    "error_cases": "At 360–430 px: nothing scrolls sideways, no box scrolls sideways inside itself, nothing overlaps, and no text sits on a colour that cannot be measured."
+   },
+   {
+    "name": "Frame placement contract",
+    "kind": "ui",
+    "notes": "iframe rules set only display, width, height, min-height, max-width, border*, margin* and background*, and `background-color: Canvas` stays. .stage and .sheet have no fill and no horizontal padding. At 1280 the frame's left edge is at least 24 px in from the viewport's left edge, with only --bg under that strip (frame_test samples 20 px left of the frame as the site paper).",
+    "error_cases": "A palette within 8 of Chrome's canvas fails the self-check. A dropped Canvas declaration fails TestFrameOracleSeesADroppedCanvas in each scheme."
+   },
+   {
+    "name": "Thread geometry contract",
+    "kind": "ui",
+    "notes": ".replies: margin-left + padding-left + border-left at most 18 px in literal lengths, with border-left-color var(--thread). .comment, .comments and .body carry no horizontal margin, padding, border, width, min-width, position or float. No wrapper sits between main.reader and section.comments, or between main and the branch thread. Every main rule has horizontal padding of 1rem or none. Target: 256 px for a level-5 body at 360.",
+    "error_cases": "probe.js thread-width under 240 at 360; TestThreadFitsPhoneWidth body under 240 or an unreadable length."
+   },
+   {
+    "name": "Test-change ledger",
+    "kind": "function",
+    "notes": "Named changes only.\n(1) frame_test.go: the oracle extracted into a helper, the per-scheme blindness self-check, and the new TestFrameOracleSeesADroppedCanvas. A strengthening forced by spike frame-canvas-oracle, not a look change.\n(2) look_test.go: new states (reports unavailable ×2, owner branch, long title ×4) and the capture-coverage assertion. Coverage of states the redraw restyles.\n(3) probe.js: the elementFromPoint overlap check and per-kind tops. Coverage; spike-measured quiet on the old look.\n(4) Conditional: nonColourTokens additions. A look change (token vocabulary).\n(5) Conditional, only on the ≥35% e014_2 trigger: colour tokens renamed, with pairRows and look_test tokens() following. A look change.\n(6) Conditional: TestLookProbeSeesTheStylesheetBeforeTheDesign's 375 px target state, only if the wrappers stop site.before.css overflowing /admin/reports/x. A look change; the probe must still be shown failing on a known overflow.\n\nNo test under tests/acceptance changes, and no markup assertion changes.",
+    "error_cases": "Any other failing test is a behaviour regression, fixed in the templates or the CSS. TestConcurrentVotesNoBusy (SQLITE_BUSY under -p 4 load, #987) is re-run alone before it is read as a regression."
+   },
+   {
+    "name": "Screen-check contract",
+    "kind": "ui",
+    "notes": "The engine photographs the screens in the screen-check plan at 1280x900 and 390x844, light and dark, through the launcher's owner/reader picker. The look record states the phone design for 360–430 px. Delete and its tray are within the first screenful of the admin report at both widths. Capture coverage (look_test) proves every control kind has its top under 4000 px on at least one state, as loaded.",
+    "auth_model": "Owner and reader sessions come only through the stand-in GitHub picker; no cookie injection, and program.Start is not extended.",
+    "error_cases": "Admin report Preview/Replace at 390 may fall below the 4000 px capture; the upload form is judged on /admin. If the engine's capture opens <details> (N-412, unknown), reader pages run taller; the branch page still shows reply forms within the capture."
+   }
+  ],
+  "cases": [
+   {
+    "behaviour": "read a deep reply on a phone",
+    "shape": "a level-5 reply (the depth cap) at a 360 px viewport",
+    "why": "The new indent, gutter and any new rule on a thread box decide whether the body keeps 240 px. Lesson #1021 left 4 px of slack, and this design moves to 256 px.",
+    "check": "go test -count=1 -run '^TestThreadFitsPhoneWidth$' ./internal/server"
+   },
+   {
+    "behaviour": "see the Delete control in the screen check's picture",
+    "shape": "the owner's admin report with a long moderation list, every details closed, at 375 and 1280",
+    "why": "SL-021's check never judged Delete: at 5916–6815 px it fell below the 4000 px capture. The capture-coverage assertion fails if the move into the overview is undone or pushed down.",
+    "check": "go test -count=1 -run '^TestEveryScreenIsDesigned$' ./internal/server"
+   },
+   {
+    "behaviour": "show the reader pages when reports cannot be read",
+    "shape": "the store is closed: / and /reports answer 503 'Reports cannot be shown right now'",
+    "why": "renderReader switches to stateUnavailable on any read error. The redraw restyles that panel, and no rig rendered it before (survey gap 3).",
+    "check": "go test -count=1 -run '^TestEveryScreenIsDesigned$' ./internal/server"
+   },
+   {
+    "behaviour": "keep the report's own canvas in its frame",
+    "shape": "site.css served with `background-color: Canvas` removed, under light and under dark, for the report that paints nothing (frame-c)",
+    "why": "Spike frame-canvas-oracle measured the dark run passing 3/3 with Canvas deleted. Without this the new palette could leave a scheme blind again.",
+    "check": "go test -count=1 -run '^TestFrameOracleSeesADroppedCanvas$' ./internal/server"
+   },
+   {
+    "behaviour": "keep the report's own canvas in its frame",
+    "shape": "the shipped palette, dark scheme, frame-c: site paper versus Chrome's #121212 canvas",
+    "why": "The self-check fails if the chosen --bg sits within 8 of the canvas, which is the arithmetic of lesson #1019 turned into a test.",
+    "check": "go test -count=1 -run '^TestReportFrameKeepsItsOwnCanvas$' ./internal/server"
+   },
+   {
+    "behaviour": "every behaviour test still holds after the wrappers and the Delete move",
+    "shape": "the reader page with .stage/.sheet/.rail around the frame, votes and feedback; the admin report with .overview/.tile/.pair; /admin with .split/.ledger",
+    "why": "There are 131 markup assertions plus order pins (TestFeedbackBox, remove_test, admin_reports_test's details.delete sequence) and TestReaderPagesShareOneLayout's byte identity. Spike 1 measured only the reorder, not the wrappers.",
+    "check": "go test -count=1 ./internal/server"
+   },
+   {
+    "behaviour": "use every screen on a phone",
+    "shape": "a true 375 CSS px viewport with every details opened (reply forms, Remove/Block trays, the Delete tray, the feedback composer)",
+    "why": "Open disclosures add width (danger tray, textarea, button rows), and the admin table and tab strip must fit with no scroll box. E-014 line 3 judges fit, default look and control overlap here.",
+    "check": "go test -count=1 -timeout 30m ./tests/acceptance/e014_3_designed_at_both_widths"
+   },
+   {
+    "behaviour": "read text and see controls in dark",
+    "shape": "dark scheme with the danger-soft tray open, the current admin tab on its --surface-2 fill, and the Author badge",
+    "why": "These are the tightest pairs (danger on surface-2, border on surface-2). The aria-current allowance holds only if the current tab differs in weight from its sibling links.",
+    "check": "go test -count=1 -timeout 30m ./tests/acceptance/e014_4_contrast_at_both_widths"
+   },
+   {
+    "behaviour": "the look probe can still fail",
+    "shape": "the pre-design site.before.css served over the new wrapper markup at 375 px on /admin/reports/x",
+    "why": "The wrappers may change whether the old stylesheet overflows. If it no longer does, the fit check's self-test goes blind silently.",
+    "check": "go test -count=1 -run '^TestLookProbeSeesTheStylesheetBeforeTheDesign$' ./internal/server"
+   },
+   {
+    "behaviour": "the look is new, not an edit",
+    "shape": "the served site.css compared rule-atom by rule-atom with 7ba860e, with token names and pinned literal rules kept",
+    "why": "Keeping names and pinned rules keeps some atoms identical. At 50% or more E-014 line 2 fails, and at 35% or more the design's rename trigger fires.",
+    "check": "go test -count=1 -tags e014line2 -timeout 30m -run ^TestE014Line2 ./internal/testutil/headless"
+   },
+   {
+    "behaviour": "the blank-report assay still sees a script run",
+    "shape": "the found-state neutral #808080 blank report under the new site chrome (the new danger, ok and accent colours)",
+    "why": "Lesson #941: any site colour within 8 of #ff0000 or #00ff00 makes the assay read 'INVALID RUN: the site chrome contains a signal colour'.",
+    "check": "go test -count=1 -run '^TestReportScriptsNeverRun$' ./internal/server"
+   },
+   {
+    "behaviour": "show a report whose title is one long word",
+    "shape": "a 60-character unbroken title at 375 px on its report page h1, the All reports row, the /admin table and its admin page h1",
+    "why": "The redraw enlarges headings and changes table re-flow. Without overflow-wrap reaching those boxes the page scrolls sideways, and the retired show-all seed no longer carries a long title (#1014).",
+    "check": "go test -count=1 -run '^TestEveryScreenIsDesigned$' ./internal/server"
+   },
+   {
+    "behaviour": "nothing is drawn on top of anything else",
+    "shape": "a heading, paragraph or byline covered by the header band, a rail card or a tile at 375 or 1280",
+    "why": "E-014 line 3 checks only controls against controls. The spike's elementFromPoint check sees text covered by any box (0 false lines on 5,592 elements; a header mutation gave 16).",
+    "check": "go test -count=1 -run '^TestEveryScreenIsDesigned$' ./internal/server"
+   },
+   {
+    "behaviour": "use the admin tab strip on a very narrow phone",
+    "shape": "a 320 px viewport",
+    "why": "The three tabs need about 280 px plus padding, so the strip could overflow below about 300 px.",
+    "material": false,
+    "check": "not owed: the design is stated for 360–430 px, finish lines and the rig test 360/375/1280, and the engine shoots 390. Nothing in scope renders 320."
+   }
+  ],
+  "architecture_rules": [
+   {
+    "name": "no box on a site page scrolls sideways inside itself",
+    "files": "internal/server/static/site.css",
+    "must_not_match": [
+     "overflow(-x|-inline)?\\s*:\\s*(auto|scroll)"
+    ],
+    "because": "The design says every screen fits 360–430 px without sideways scroll. E-014 line 3 judges that only on seeded data. A scroll box hides a fit failure that real data (80-character slugs, 200-character titles, wide tables) brings in production, where no test looks."
+   },
+   {
+    "name": "no text sits on an image or gradient",
+    "files": "internal/server/static/site.css",
+    "must_not_match": [
+     "gradient\\(",
+     "background-image\\s*:(?!\\s*none)"
+    ],
+    "because": "E-014 line 4 and probe.js treat any background-image behind text as a colour that cannot be measured and fail it. The avatar cover and the frame-canvas oracle also rely on plain fills."
+   },
+   {
+    "name": "no band is fixed or sticky over the page",
+    "files": "internal/server/static/site.css",
+    "must_not_match": [
+     "position\\s*:\\s*(fixed|sticky)"
+    ],
+    "because": "Every form POST answers 303 to a fragment (#comment-N, #feedback-sent, #votes; lesson #950). A fixed or sticky band covers the top of that target. The overlap probe scrolls each element to the viewport centre, so it never sees the covering."
+   }
+  ],
+  "code_claims": [
+   {
+    "path": "internal/server/templates/report.html",
+    "symbol": "report-frame",
+    "claim": "The found state renders h1, p.meta, an iframe.report-frame sandboxed with allow-popups allow-popups-to-escape-sandbox from /raw/{{.Report.Slug}}, then section.votes, then the feedback and comments templates in that order."
+   },
+   {
+    "path": "internal/server/templates/report.html",
+    "symbol": "Reports cannot be shown right now",
+    "claim": "The Unavailable branch renders an h1 'hband' and the paragraph 'Reports cannot be shown right now. Try again in a moment.'"
+   },
+   {
+    "path": "internal/server/templates/admin_report.html",
+    "symbol": "details class=\"delete\"",
+    "claim": "<h2>Delete</h2> and details.delete with the 'Delete this report permanently' form are today the last block of main, after the Preview iframe and the Replace upload form."
+   },
+   {
+    "path": "internal/server/templates/admin_report.html",
+    "symbol": "tally",
+    "claim": "Two p.tally elements under <h2>Votes</h2> follow the dl and come before section.feedback-inbox#feedback, which comes before section.moderation#comments and <h2>Preview</h2>."
+   },
+   {
+    "path": "internal/server/templates/admin.html",
+    "symbol": "uploadform",
+    "claim": "The uploadform define is a multipart POST to /admin/reports, used by section.upload#upload on /admin and by the Replace section of admin_report.html."
+   },
+   {
+    "path": "internal/server/templates/layout.html",
+    "symbol": "admin-nav",
+    "claim": "The admin-nav define renders nav.admin-nav with three sibling <a> links (Reports, Blocked users, View site), putting aria-current=\"page\" on the one that matches its argument."
+   },
+   {
+    "path": "internal/server/templates/layout.html",
+    "symbol": "signin",
+    "claim": "The header define shows a.signin 'Sign in with GitHub' to signed-out visitors and a Sign out form to signed-in ones."
+   },
+   {
+    "path": "internal/server/static/site.css",
+    "symbol": "background-color: Canvas",
+    "claim": "The iframe rule gives every frame background-color: Canvas together with a 1px border."
+   },
+   {
+    "path": "internal/server/static/site.css",
+    "symbol": ".replies",
+    "claim": "Today's indent is .replies { margin-left: .75rem; padding-left: .5rem; border-left: 1px solid; border-left-color: var(--thread); }, 21 px a level."
+   },
+   {
+    "path": "internal/server/static/site.css",
+    "symbol": "aria-current=page",
+    "claim": "Today the current admin nav link has a --surface-2 fill and font-weight 600, against 500 on the other admin nav links."
+   },
+   {
+    "path": "internal/server/static/site.css",
+    "symbol": "overflow-x: auto",
+    "claim": "Today's pre rule sets overflow-x: auto, which the rewritten file drops under the no-sideways-scroll rule."
+   },
+   {
+    "path": "internal/server/static/site.css",
+    "symbol": "--bg",
+    "claim": "Today's page token is light-dark(#faf8f4, #171513), which finish line 2 requires the new look to leave."
+   },
+   {
+    "path": "internal/server/phone_test.go",
+    "symbol": "wrap",
+    "claim": "wrap() classes selector subjects html, body, article and section (as element names), *, and .comment, .comments, .body, .reader, .branch as thread boxes that may carry no horizontal margin, padding or border, and splits selector lists at commas."
+   },
+   {
+    "path": "internal/server/phone_test.go",
+    "symbol": "boxOf",
+    "claim": "boxOf fails fatally on width, min-width, inline-size, min-inline-size, position, float or border-width properties of a thread box and does not read max-width."
+   },
+   {
+    "path": "internal/server/phone_test.go",
+    "symbol": "TestThreadFitsPhoneWidth",
+    "claim": "It refuses any '@' in site.css and requires 360 - gutter - (threadDepthCap-1)*indent >= 240, reading the indent from .replies and the gutter from main's padding."
+   },
+   {
+    "path": "internal/server/frame_test.go",
+    "symbol": "TestReportFrameKeepsItsOwnCanvas",
+    "claim": "At 1280x1000 in light and dark it compares a 5x5 patch inside iframe.report-frame with /raw/<slug> opened alone using within(...,8) for frame-a, frame-b and frame-c, and samples the site 20 px left of the frame."
+   },
+   {
+    "path": "internal/server/look_test.go",
+    "symbol": "serveStylesheet",
+    "claim": "serveStylesheet makes the harness answer /static/site.css with given bytes, so a probe can be run on a stylesheet with a rule taken out."
+   },
+   {
+    "path": "internal/server/look_test.go",
+    "symbol": "TestLookProbeSeesTheStylesheetBeforeTheDesign",
+    "claim": "It serves testdata/look/site.before.css and requires the probe to flag /admin/reports/x as not fitting at 375 px."
+   },
+   {
+    "path": "internal/server/look_test.go",
+    "symbol": "TestEveryScreenIsDesigned",
+    "claim": "Its 20 states include no owner branch state and no 503 unavailable state, and it adds a 360 px pass for the capped non-owner branch and reader report states."
+   },
+   {
+    "path": "internal/server/stylesheet_test.go",
+    "symbol": "nonColourTokens",
+    "claim": "nonColourTokens is an allowlist map of non-colour :root custom properties, including --font-serif; any other :root custom property must be a light-dark colour."
+   },
+   {
+    "path": "internal/server/stylesheet_test.go",
+    "symbol": "decorativeTokens",
+    "claim": "decorativeTokens names divider and thread as colour tokens that need no contrast pair row."
+   },
+   {
+    "path": "internal/server/reader_test.go",
+    "symbol": "TestReaderStoreDown",
+    "claim": "A reader test exercises the pages with the harness store closed, the technique the new 503 look states reuse."
+   },
+   {
+    "path": "internal/server/reader_test.go",
+    "symbol": "TestReaderPagesShareOneLayout",
+    "claim": "A test holds / and /reports/<newest> to one layout for signed-in viewers."
+   },
+   {
+    "path": "internal/server/browser_test.go",
+    "symbol": "TestReportScriptsNeverRun",
+    "claim": "The real-browser script assay, whose found-state blank catches signal colours in the site chrome (#941), lives in browser_test.go."
+   },
+   {
+    "path": "internal/server/feedback_test.go",
+    "symbol": "TestFeedbackBox",
+    "claim": "TestFeedbackBox pins the reader-page order id=\"votes\" before id=\"feedback\" before id=\"comments\" and literal site.css rules such as '#feedback-sent:target { display: block; }'."
+   },
+   {
+    "path": "internal/server/comment_test.go",
+    "symbol": "TestCommentStyles",
+    "claim": "TestCommentStyles pins the line-anchored .body and .replies rules and the literal '.replies[hidden] { display: none; }' in site.css."
+   },
+   {
+    "path": "internal/layout/templates/base.html",
+    "symbol": "page-start",
+    "claim": "The one shell opens every page and gates /static/thread.js on .ThreadScript; this design leaves the file unchanged."
+   },
+   {
+    "path": "internal/testutil/seeded/seed.go",
+    "symbol": "ownerChoice",
+    "claim": "The seeded launcher offers the stand-in GitHub picker choices the engine uses to photograph owner and reader screens (lesson #1017)."
+   }
+  ],
+  "outside_claims": [
+   {
+    "claim": "The engine's screen check shoots 1280x900 and 390x844 viewports (deviceScaleFactor 1, not a crop), in light and dark, and clips each picture at min(document height, 4000) px.",
+    "evidence": "measured",
+    "source": "spike engine-screen-check-shoots-phone-and-dark (taad_v3 screenlook.py WIDTHS/SHOT_HEIGHT read, plus a _read_page run)",
+    "if_wrong": "The capture-coverage threshold of 4000 and the 360–430 phone range would no longer match what the screen check sees."
+   },
+   {
+    "claim": "Chrome's canvas behind a report that paints nothing is #ffffff in light and #121212 in dark, and with the iframe's Canvas declaration removed the site's paper shows through in the frame.",
+    "evidence": "measured",
+    "source": "spike frame-canvas-oracle-sees-dropped-canvas-in-dark",
+    "if_wrong": "The palette distance constraint and the mutation test's expectations would target the wrong colours."
+   },
+   {
+    "claim": "light-dark() tokens under :root { color-scheme: light dark } switch with Emulation.setEmulatedMedia prefers-color-scheme in headless Chrome, with no at-rule.",
+    "evidence": "measured",
+    "source": "survey suite run: TestEveryScreenIsDesigned requires and sees html background differ between schemes",
+    "if_wrong": "Dark could not be delivered without @media, which the project forbids."
+   },
+   {
+    "claim": "At a 1280 desktop viewport the classic scrollbar reserves 15 px (clientWidth 1265) on pages taller than the viewport.",
+    "evidence": "measured",
+    "source": "spike engine-screen-check nuance; lesson #1001 (985 at 1000)",
+    "if_wrong": "The frame's left-edge distance at 1280 would shift by a few pixels; the ≥24 px contract has margin for it."
+   },
+   {
+    "claim": "Two flex items in a wrapping flex container, one with a large flex-grow and one with a fixed basis, sit side by side when both fit and stack when the narrow one cannot keep its basis, with no media query.",
+    "evidence": "recalled",
+    "source": "memory (Every Layout 'Sidebar')",
+    "if_wrong": "The stage/rail, split, overview and pair layouts would need another intrinsic technique; the template wrappers stay the same."
+   },
+   {
+    "claim": "A flex item's default min-width is auto (its min-content), so an unbreakable word or a wide table inside it overflows unless overflow-wrap: anywhere or min-width: 0 shrinks that min-content.",
+    "evidence": "recalled",
+    "source": "memory (CSS Flexbox spec, min-width: auto)",
+    "if_wrong": "Long titles and slugs in rail, tile or ledger boxes could overflow; the long-title look state would catch it."
+   },
+   {
+    "claim": "getComputedStyle reports a transparent background (rgba(0, 0, 0, 0)) for an iframe whose background-color declaration was removed.",
+    "evidence": "recalled",
+    "source": "memory",
+    "if_wrong": "The rejection of crossdomain's computed-style check would rest on a wrong premise; the chosen guards (pixel self-check and mutation test) do not depend on it."
+   },
+   {
+    "claim": "A <details> without the open attribute renders closed and its summary toggles it with no script.",
+    "evidence": "recalled",
+    "source": "memory; lesson #978 notes this was recalled",
+    "if_wrong": "The two-step guard on Remove, Block and Delete would need another mechanism; e014_5 reads only the attribute."
+   },
+   {
+    "claim": "A position: fixed or sticky band covers the top of a fragment target scrolled to by a URL #id unless scroll-margin compensates.",
+    "evidence": "recalled",
+    "source": "memory",
+    "if_wrong": "The no-fixed/sticky rule would forbid a harmless pattern; it would be relaxed, not worked around."
+   },
+   {
+    "claim": "system-ui resolves to Segoe UI in Chrome on Windows 11 and to other faces on other systems.",
+    "evidence": "recalled",
+    "source": "memory",
+    "if_wrong": "Measured fits and heights hold only for this machine's fonts, a known limit."
+   }
+  ],
+  "prior_art": [
+   {
+    "pattern": "Redesign the interface, not the app: keep handlers, routing and validation fixed, and change tokens, then shared components, then screen layouts. Verify with screenshot and flow tests.",
+    "where": "https://mowgli.ai/blog/redesign-vibe-coded-app-without-rebuilding",
+    "authority": "community",
+    "basis": "cited",
+    "source_date": "2026-10-03"
+   },
+   {
+    "pattern": "A total redesign rethinks structure, layout and typography and forbids copying the old design. Its palette lock is not applied here: finish line 2 requires new colours.",
+    "where": "https://github.com/fusengine/agents/blob/main/plugins/design-expert/skills/design-method/references/moves/redesign.md",
+    "authority": "oss",
+    "basis": "cited"
+   },
+   {
+    "pattern": "Container-responsive two-column layouts from flex-wrap with a fixed basis and a large flex-grow, with no media queries (Sidebar/Switcher)",
+    "where": "Every Layout (Heydon Pickering, Andy Bell)",
+    "authority": "community",
+    "basis": "recalled"
+   },
+   {
+    "pattern": "light-dark() colours under color-scheme: light dark switch by the visitor's preference without @media",
+    "where": "CSS Color Module Level 5",
+    "authority": "official",
+    "basis": "recalled"
+   },
+   {
+    "pattern": "WCAG 2.2 SC 1.4.3 (4.5:1 text) and SC 1.4.11 (3:1 control boundaries and states)",
+    "where": "W3C WCAG 2.2",
+    "authority": "official",
+    "basis": "recalled"
+   },
+   {
+    "pattern": "Characterization (golden-master) tests pin legacy behaviour before restructuring; every deliberate snapshot edit is named",
+    "where": "Michael Feathers, Working Effectively with Legacy Code",
+    "authority": "community",
+    "basis": "recalled"
+   },
+   {
+    "pattern": "Design for inspection: place every controlled feature where the inspection fixture can see it, and analyse tolerance chains worst-case (stack-up)",
+    "where": "ASME Y14.5 (GD&T) / VLSI design-for-test",
+    "authority": "official",
+    "basis": "recalled"
+   }
+  ],
+  "cross_domain_transfer": {
+   "source_domain": "Mechanical metrology: GD&T, CMM inspection plans and design for inspectability (from the crossdomain proposal, selected in part)",
+   "pattern": "Two parts of the transfer were selected.\n(a) Design for inspection: the inspector's fixture has a fixed field (the engine camera: 1280 and 390 px wide, 4000 px tall, page as loaded). The layout puts every controlled feature inside it: Delete moves into the overview. A capture-coverage assertion proves each control kind is in the field on some screen.\n(b) Worst-case stack-up on the thread: 360 − 32 − 4×18 = 256 ≥ 240.\nThe datum-referenced relational gauge (G1–G7) was NOT selected.",
+   "transfer_found": true,
+   "rationale": "Nobody approves the look, and the one judge of it, the engine's screen check, has a measured, limited field of view. A layout that keeps every control kind inside that field, plus a test that proves it, is what lets that judge actually hold the build to the design. The relational zones were left out because they would pin today's layout ahead of the frontend designer.",
+   "invariants": [
+    {
+     "precondition": "The inspection fixture is as the plan assumes: 1280 and 390 wide, at most 4000 px tall, details as loaded.",
+     "status": "must-verify",
+     "evidence": "Widths and the 4000 px clip were measured in the engine source by the spike. Whether the capture opens <details> is unknown (N-412) and is filed for a person."
+    },
+    {
+     "precondition": "Page heights do not grow from 375 to 390, so a kind above 4000 at 375 is also above it at 390.",
+     "status": "must-verify",
+     "evidence": "Expected, because a wider viewport means less wrapping. The coverage assertion runs at 375 and 1280, not at 390."
+    },
+    {
+     "precondition": "A page's geometry is fixed, as GD&T assumes for a part.",
+     "status": "fails",
+     "evidence": "Heights change with the seed (3846 vs 3904 px for one extra letter, spike 5). So only the field-coverage and stack-up parts of the transfer are used, never absolute positions."
+    },
+    {
+     "precondition": "The stack-up model sees every box between the viewport and a comment body.",
+     "status": "holds",
+     "evidence": "section.comments stays a direct child of main.reader. phone_test's wrap() and boxOf (read) count main and .replies, and refuse horizontal space on every other thread box."
+    }
+   ]
+  },
+  "decidable_disagreements": [],
+  "taste_disagreements": [
+   "Reader page on wide screens. Practice puts the frame beside a rail of votes and feedback, with comments below. Crossdomain puts the frame full width with a rail left of the comments. Practice was chosen because it adds no box between main and the thread. Crossdomain's gives the report the full column width.",
+   "Current admin tab marker. Practice uses a --surface-2 fill plus weight, keeping the probe.js role. Crossdomain uses an accent bottom edge, which needs a named probe change. Practice was chosen.",
+   "Layout gauge. Crossdomain's G1–G7 datum relations against practice's no new rig. Only the spike's overlap check and capture coverage were taken; the relations are left to the screen check and the designer.",
+   "Mono type. Practice uses it only for slugs, SHA-256 and admin timestamps. Crossdomain uses uppercase mono labels for every date, count and meta line. This is left to the frontend designer.",
+   "Admin report: inbox and moderation side by side (.pair, practice, taken) or stacked (crossdomain).",
+   "Thread indent ceiling: 20 px (practice) or 18 px (crossdomain, taken for more slack).",
+   "Palette anchors: two near-identical cool slate/ink/cobalt sets. Practice's are given as starting values and TestStylesheetTokens decides."
+  ],
+  "filed_for_later": [
+   {
+    "what": "Change TAAD's screen-check phone viewport from 390x844 to 375 (and add 360) in taad_v3 backend/taad3/screenlook.py WIDTHS. Also record whether its capture opens <details> before shooting (N-412).",
+    "why": "The engine lives outside this repository, and no slice of hband can change it. Spike engine-screen-check measured 390 in all 72 phone pictures. This design copes by stating the phone design for 360–430 px, so the change is an improvement, not a blocker.",
+    "who": "person"
+   }
+  ],
+  "open_questions": [],
+  "whats_new": [
+   "A new internal/server/static/site.css written from scratch: cool slate paper, ink, one cobalt accent, one sans family with mono for slugs/hashes/admin times, small corners, flat 1px-edged panels, and a header band.",
+   "report.html: .stage/.sheet/.rail wrappers put the votes and feedback cards beside the report frame on wide screens.",
+   "admin_report.html: an .overview row (Details, Votes, Delete tiles) under the page head, with Delete moved up byte-identical, and a .pair of the feedback inbox and moderation.",
+   "admin.html: a .split of the reports ledger and the upload panel.",
+   "An admin tab strip replaces the sidebar (CSS only).",
+   "A thread indent of at most 18 px a level: 256 px at the cap at 360 (was 244).",
+   "frame_test.go: the oracle as a helper, a palette-blindness self-check, and TestFrameOracleSeesADroppedCanvas (an unattended Canvas-removed mutation in both schemes).",
+   "look_test.go: new states (two 503 'Reports cannot be shown right now', owner branch, four long-title states) and a capture-coverage assertion.",
+   "probe.js: the spike's elementFromPoint overlap check and per-kind page tops.",
+   "Three architecture rules on site.css: no sideways-scroll box, no gradient or background image, no fixed or sticky position.",
+   "A new .taad/look.json from the frontend designer stage, for 1280 and 360–430 px, light and dark."
+  ],
+  "whats_reused": [
+   "internal/layout/templates/base.html shell, unchanged (one head, one site.css link, gated thread.js).",
+   "layout.html, comments.html, feedback.html, branch.html, all_reports.html, admin_blocked.html and internal/auth/templates/forbidden.html, byte-unchanged.",
+   "internal/server/static/thread.js, unchanged.",
+   "lintStylesheet, TestStylesheetTokens and TestStylesheetCorpus as the stylesheet gate, unchanged.",
+   "The colour-token names, pairRows, decorativeTokens and look_test tokens(), unchanged unless the measured rename trigger fires.",
+   "probe.js role bindings and roleSeen (accent, danger and current-tab roles), unchanged.",
+   "TestThreadFitsPhoneWidth, TestCommentStyles and TestFeedbackBox stylesheet pins, met by the new file without edits.",
+   "look_test.go's serveStylesheet helper, reused for the Canvas mutation test.",
+   "The TestReaderStoreDown closed-store technique, reused for the 503 look states.",
+   "The seeded launcher's owner/reader picker and staging seed for the engine's screen check (#1017); program.Start is not extended.",
+   "headless.Open / CDP with CHROME_BIN for every Chrome check (#1001).",
+   "E-014 finish-line tests 1–7 as the target, unchanged."
+  ],
+  "stack_chosen": [],
+  "reason": "This composes the practice proposal as the core, with four pieces taken from crossdomain. Every contested piece was checked against the tree. phone_test's wrap() and boxOf were read; layout.html shows the admin links are siblings; frame_test and serveStylesheet were read; admin_report.html and report.html give the pin order. Crossdomain's computed-style frame check was rejected because it passes on the very mutation it targets.",
+  "epic_parts": []
+ }
+}
