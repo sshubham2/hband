@@ -1,0 +1,416 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-024",
+ "stage": "validate-slice",
+ "attempt": 1,
+ "at": "2026-12-03T17:33:07.413Z",
+ "head": "e274b74cc552c9654ab4e7cec7e539ac88c56d57",
+ "run_id": 12765,
+ "summary": "SL-024 does what it set out to do, checked in a real headless Chrome 158 (CHROME_BIN) against the in-process server, a clean clone of slice/SL-024 at e274b74, and a scratch probe I mapped in with go -overlay.\n\n**Layout.** The reader page is now exactly one window tall (scrollHeight equals innerHeight at every size measured). Frame share of the viewport:\n\n| Window | Frame share |\n|---|---|\n| 1536x640 | 65.8–66.0% |\n| 1280x900 | 72.9–73.0% |\n| 375x844 | 65.9–66.0%, or 61.3% for a reader who has voted |\n| 375x812, voted reader with a 39-character login | 60.1% |\n| 360x640 | 51.4–57.7% |\n| 1920x960 | 76.2% |\n\n- The frame is as wide as main's content at every size: 1440, 1184, 343, 358, 328 and 1824 px.\n- The vote buttons, or the sign-in link back to `/reports/x`, are wholly in view and not covered for every viewer, in light and dark.\n- `/` lays out the same as `/reports/x`.\n\n**Pop-ups.** #comments is never drawn in the page flow.\n- Fragment landings open the right pop-up: #comments opens at scrollTop 0 with its heading showing, and the depth-cap comment is scrolled into the pop-up. #feedback-sent opens feedback with the note drawn. #votes and unknown fragments open nothing.\n- Escape and a click on the title close an open pop-up.\n\n**Tests.**\n- All seven approved E-016 finish bodies, read from the ledger in place (read-only), pass in the scratch clone. Each test ran and passed; none skipped.\n- The 13 tests named for the planned cases pass.\n- Two mutations of my own each made their named test fail: removing the closed-pop-up guard rule, and removing thread.js's reveal call.\n- `go vet` is clean.\n- `go test -p 4 ./...` in the worktree: 33 packages pass. internal/fitnessrules fails only because the code-review stage left untracked files under `.taad-scratch/review/`. The same package passes in the clean clone, and Fitness op=check's 18 violations are all in those files too.\n\n**Smaller things that don't hold the slice:**\n- After a click inside the report frame on desktop, Escape no longer closes a pop-up, because focus is in the cross-origin frame. Close and a click on the title still work.\n- The engine's 'unusable' findings are the open sheet covering the band, its own openers and (on a phone) the vote link. That is the accepted pop-up design.\n- The CSP console errors come from the seed's deliberately broken avatars.example images.\n- The engine's Comments photographs show the pop-up scrolled past its heading. That comes from the photographing tool itself scrolling inside the pop-up; a real #comments landing opens at the top.",
+ "payload": {
+  "status": "complete",
+  "verdict": "passes",
+  "contact": "code",
+  "summary": "SL-024 does what it set out to do, checked in a real headless Chrome 158 (CHROME_BIN) against the in-process server, a clean clone of slice/SL-024 at e274b74, and a scratch probe I mapped in with go -overlay.\n\n**Layout.** The reader page is now exactly one window tall (scrollHeight equals innerHeight at every size measured). Frame share of the viewport:\n\n| Window | Frame share |\n|---|---|\n| 1536x640 | 65.8–66.0% |\n| 1280x900 | 72.9–73.0% |\n| 375x844 | 65.9–66.0%, or 61.3% for a reader who has voted |\n| 375x812, voted reader with a 39-character login | 60.1% |\n| 360x640 | 51.4–57.7% |\n| 1920x960 | 76.2% |\n\n- The frame is as wide as main's content at every size: 1440, 1184, 343, 358, 328 and 1824 px.\n- The vote buttons, or the sign-in link back to `/reports/x`, are wholly in view and not covered for every viewer, in light and dark.\n- `/` lays out the same as `/reports/x`.\n\n**Pop-ups.** #comments is never drawn in the page flow.\n- Fragment landings open the right pop-up: #comments opens at scrollTop 0 with its heading showing, and the depth-cap comment is scrolled into the pop-up. #feedback-sent opens feedback with the note drawn. #votes and unknown fragments open nothing.\n- Escape and a click on the title close an open pop-up.\n\n**Tests.**\n- All seven approved E-016 finish bodies, read from the ledger in place (read-only), pass in the scratch clone. Each test ran and passed; none skipped.\n- The 13 tests named for the planned cases pass.\n- Two mutations of my own each made their named test fail: removing the closed-pop-up guard rule, and removing thread.js's reveal call.\n- `go vet` is clean.\n- `go test -p 4 ./...` in the worktree: 33 packages pass. internal/fitnessrules fails only because the code-review stage left untracked files under `.taad-scratch/review/`. The same package passes in the clean clone, and Fitness op=check's 18 violations are all in those files too.\n\n**Smaller things that don't hold the slice:**\n- After a click inside the report frame on desktop, Escape no longer closes a pop-up, because focus is in the cross-origin frame. Close and a click on the title still work.\n- The engine's 'unusable' findings are the open sheet covering the band, its own openers and (on a phone) the vote link. That is the accepted pop-up design.\n- The CSP console errors come from the seed's deliberately broken avatars.example images.\n- The engine's Comments photographs show the pop-up scrolled past its heading. That comes from the photographing tool itself scrolling inside the pop-up; a real #comments landing opens at the top.",
+  "checks": [
+   {
+    "what": "go vet over the whole module",
+    "command": "go vet ./...",
+    "outcome": "passed",
+    "evidence": "exit 0 (TAAD3_HOME, TMP and TEMP set to a new scratch folder)"
+   },
+   {
+    "what": "Full suite in the slice worktree",
+    "command": "go test -count=1 -p 4 ./...",
+    "outcome": "failed",
+    "nature": "extra",
+    "evidence": "exit 1 in 175 s. 33 packages ok, including internal/server (169.9 s), internal/testutil/headless, internal/testutil/seeded, every tests/acceptance package (e001_6 isolation, e002_3 opens counted once, e003_1 vote, e004_1/2 comments, e005_1 feedback, e006_x) and ported. The only failure is internal/fitnessrules TestRulesHoldOnTheTree, and every violation is in an untracked file the code-review stage left in the worktree: .taad-scratch/review/finish.py and .taad-scratch/review/finish/line4-7.go. Nothing this slice committed triggers it. The same package passes in a clean clone (next check)."
+   },
+   {
+    "what": "Fitness rules test in a clean clone of slice/SL-024 at e274b74, with no scratch files",
+    "command": "git clone -b slice/SL-024 <worktree> <scratch>\\clone; go test -count=1 ./internal/fitnessrules",
+    "outcome": "passed",
+    "evidence": "ok github.com/sshubham2/hband/internal/fitnessrules 2.685s. The clone's git status was empty before the run."
+   },
+   {
+    "what": "Fitness op=check on the worktree",
+    "command": "mcp__taad3__Fitness op=check",
+    "outcome": "failed",
+    "nature": "extra",
+    "evidence": "50 rules over 186 files. All 18 violations are in untracked .taad-scratch/review/finish.py (14 lines, the 'no Python' rule) and .taad-scratch/review/finish/line4.go, line5.go, line6.go and line7.go (http.StatusSeeOther and an HTML string literal). None is in a tracked file."
+   },
+   {
+    "what": "E-016 finish line 1, approved body read from the ledger (epics id 54, opened mode=ro) and placed only in the scratch clone",
+    "command": "go test -count=1 -tags e016line1 -timeout 30m -run ^TestE016Line1 ./internal/testutil/headless -v",
+    "outcome": "passed",
+    "evidence": "exit 0, --- PASS: TestE016Line1ReportFrameCoversMostOfTheViewport. Logged frame share: 73.2% at 1280x900 signed out and 74.7% signed in, 65.9% at 1536x640, 65.1% at 375x844, light and dark."
+   },
+   {
+    "what": "E-016 finish line 2 (votes stay in view as loaded and after the frame is scrolled to the top)",
+    "command": "go test -count=1 -tags e016line2 -timeout 30m -run ^TestE016Line2 ./internal/testutil/headless -v",
+    "outcome": "passed",
+    "evidence": "exit 0, --- PASS: TestE016Line2VoteControlsStayInViewWhileReading (6.06s)"
+   },
+   {
+    "what": "E-016 finish line 3 (comments pop-up opens with one click, closes with Escape and a pointer)",
+    "command": "go test -count=1 -tags e016line3 -timeout 30m -run ^TestE016Line3 ./internal/testutil/headless -v",
+    "outcome": "passed",
+    "evidence": "exit 0, --- PASS: TestE016Line3CommentsOpenOverThePageAndClose (12.93s)"
+   },
+   {
+    "what": "E-016 finish line 4 (post a comment and a reply in the pop-up, behaviour as before)",
+    "command": "go test -count=1 -tags e016line4 -timeout 30m -run ^TestE016Line4 ./internal/testutil/headless -v",
+    "outcome": "passed",
+    "evidence": "exit 0, --- PASS: TestE016Line4CommentsAreWrittenAndReadInThePopUp (5.98s)"
+   },
+   {
+    "what": "E-016 finish line 5 (votes and feedback as before), placed in a new package directory in the scratch clone only",
+    "command": "go test -count=1 -timeout 30m ./tests/acceptance/e016_5_votes_and_feedback_as_before -v",
+    "outcome": "passed",
+    "evidence": "exit 0, --- PASS: TestE016Line5VotesAndFeedbackWorkAsBefore (4.37s)"
+   },
+   {
+    "what": "E-016 finish line 6 (report stays in its sandbox)",
+    "command": "go test -count=1 -timeout 30m ./tests/acceptance/e016_6_report_stays_in_its_sandbox -v",
+    "outcome": "passed",
+    "evidence": "exit 0, --- PASS: TestE016Line6ReportStaysInItsSandbox (2.29s)"
+   },
+   {
+    "what": "E-016 finish line 7 (nothing spills, overlaps or is cut off)",
+    "command": "go test -count=1 -tags e016line7 -timeout 30m -run ^TestE016Line7 ./internal/testutil/headless -v",
+    "outcome": "passed",
+    "evidence": "exit 0, --- PASS: TestE016Line7NothingOverflowsOverlapsOrIsCutOff (12.96s). Checked that none of the seven finish paths exists in the slice worktree (Test-Path False for each)."
+   },
+   {
+    "what": "The tests named for the 14 planned cases, run verbosely in the clone",
+    "command": "go test -count=1 -run '^(TestReaderScreenFillsTheViewport|TestReaderScreenVotesStayInReach|TestCommentsPopUpOpensAndCloses|TestFragmentLandingsOpenTheirPopUp|TestFeedbackPopUpOpensAndCloses|TestClosedPopUpStaysUndrawn|TestPopUpPositionComesFromTheBrowser|TestLookProbeSeesWhatTheDesignForbids|TestThreadFitsPhoneWidth|TestCommentsArePostedFromThePopUp|TestNothingSpillsFromTheReadingScreen|TestReaderPagesShareOneLayout|TestReadingScreenSurvivesTheRulesOfTheSideBySideRail)$' -v ./internal/server",
+    "outcome": "passed",
+    "evidence": "exit 0, all 13 PASS. Logs: 1536x640 65.9% with 1 band row; 375x812 voted 39-character reader 59.5% with 3 band rows and a 56 px header; 60-character title at 375x844 and 1280x900, scrolled and not, page scroll 0 and 0 problems; after vote=down the landing is #votes with Scroll 0, FrameShown 565.3, VoteIn true; level 5 has 247 px inside the pop-up at 360 px; planted overlap faults fire."
+   },
+   {
+    "what": "Mutation: remove the closed-pop-up guard rule from site.css in the clone",
+    "command": "edit site.css '[popover]:not(:popover-open) { display: none !important; }' -> comment; go test -count=1 -run ^TestClosedPopUpStaysUndrawn$ ./internal/server; git checkout -- site.css",
+    "outcome": "passed",
+    "evidence": "The test exits 1 when the rule is removed: 'site.css has no single [popover]:not(:popover-open) { display: none !important; }'. Restored afterwards; git status clean."
+   },
+   {
+    "what": "Mutation: stop thread.js calling reveal() on load and on hashchange, in the clone",
+    "command": "comment out 'reveal();' and the hashchange listener; go test -count=1 -run ^TestFragmentLandingsOpenTheirPopUp$ ./internal/server; git checkout -- thread.js",
+    "outcome": "passed",
+    "evidence": "The test exits 1: '1280x900: a hashchange to #feedback leaves \"\" open (0 open) ... want only the feedback'. Restored afterwards."
+   },
+   {
+    "what": "Scratch geometry probe: 7 sizes (1536x640, 1280x900, 375x844 mobile, 375x812 mobile, 390x844 non-mobile, 360x640 mobile, 1920x960) x 4 viewers (anon, unvoted reader, voted 39-character reader, owner), light plus dark for the voted reader, on /reports/x and /",
+    "command": "go test -count=1 -overlay <scratch>\\probe\\overlay.json -run ^TestValProbe$ -v ./internal/server (probe file kept outside the tree)",
+    "outcome": "passed",
+    "evidence": "exit 0. scrollHeight equals innerHeight in every case. The frame is as wide as main's content in every case (1440, 1184, 343, 358, 328, 1824). Frame height is the remainder, never the height=800 attribute, with min-height 320 or 384 px. Vertical space outside the frame: 189.5–190.5 px at 1536x640 and at 1280x900; 234.7–235.7 at 375x844 unvoted and 278.7 voted. Vote buttons or the hint are wholly in view and hit by elementFromPoint in all 56 loads. #comments is display none. The header is one 56/57 px row, even for the 39-character login."
+   },
+   {
+    "what": "Scratch probe: fragment landings and closing, at 375x844, 1280x900 and 1536x640, anon and voted reader",
+    "command": "same probe, FRAG / CLICKOPEN / AFTERH1 / ESC-DIRECT readings",
+    "outcome": "passed",
+    "evidence": "#comments opens 'comments' at scrollTop 0 with the h2 shown. #comment-5 (the depth cap) opens comments with the target inside the pop-up at top ~129 px. #feedback opens feedback. #feedback-sent (reader) opens feedback with the note in view. #votes and #nothing open nothing. Page scrollY stays 0 and the frame does not move. A click opens comments; Escape with focus in the page closes it; a click on the h1's first line closes it."
+   },
+   {
+    "what": "Scratch probe: Escape after a click inside the report frame",
+    "command": "same probe, AFTERFRAMECLICK / AFTERESC-FOCUS-IN-FRAME readings",
+    "outcome": "failed",
+    "nature": "extra",
+    "evidence": "At 1280x900 and 1536x640, after a click in the frame, activeElement is the IFRAME and a trusted Escape leaves the comments pop-up open. At 375x844 mobile, focus stayed on BODY and Escape closed it. Close and a click on the title still close it, and finish line 3 passes. This is cross-origin focus behaviour the build already recorded, not something any criterion asked for."
+   },
+   {
+    "what": "Engine screen faults reviewed against the pictures",
+    "command": "Read of the 18 PNGs in .taad-scratch/screens",
+    "outcome": "failed",
+    "nature": "extra",
+    "evidence": "Covered openers: the 'unusable' entries are the band's '9 comments' and 'Private feedback' buttons, and at phone width 'Sign in to vote.' and 'Link to this report', lying under an open sheet. The design deliberately has the sheet cover its own opener (spike 214 constraint 1, planned case 5), and closing is by Escape, Close or a click on the title. Whether the vote link should stay uncovered while a sheet is open on a phone is a design question for the backlog, not a criterion."
+   },
+   {
+    "what": "CSP console errors in every screen photograph",
+    "command": "engine look record",
+    "outcome": "failed",
+    "nature": "pre-existing",
+    "evidence": "img-src refuses https://avatars.example/u/... These are the staging seed's deliberately broken avatar URLs, recorded as such before this slice in Q-051's answer. The slice did not change the CSP or the seed's avatar URLs."
+   },
+   {
+    "what": "'Hide replies' overlapping 'Hide replies' in the 1536x640 Comments picture",
+    "command": "not run",
+    "outcome": "not-run",
+    "evidence": "The engine lists it as a lesser ('poor') fault. It is not visible in the photograph's scrolled view, and my probe did not measure toggle overlap at 1536x640. Finish line 7 and TestNothingSpillsFromTheReadingScreen cover only 375x844 and 1280x900."
+   }
+  ],
+  "criteria": [
+   {
+    "criterion": "1. The report fills the first screen at 1536x640, signed out and signed in as a reader who has not voted, light and dark",
+    "met": "yes",
+    "how": "Probe: 65.8% signed out and 66.0% unvoted, light and dark, on /reports/x and /. The page does not scroll and there are 189.5 px of chrome against the 230 px budget. TestReaderScreenFillsTheViewport logs 65.9% with 1 band row; finish line 1 logs 65.9%."
+   },
+   {
+    "criterion": "2. The report fills the first screen and the votes are in view at 375x812, for a voted reader with a 39-character login (three band rows)",
+    "met": "yes",
+    "how": "Probe: 60.1% share, a one-row 56 px header, a 124 px band, Take back present, Thumbs up and down hit, light and dark. TestReaderScreenFillsTheViewport logs 59.5% (grid share) with 3 band rows, above the 50% bar the design set for voted readers."
+   },
+   {
+    "criterion": "3. The votes stay in reach while reading: 60-character title at 375x844 and 1280x900, as loaded and after iframe.scrollIntoView(block start)",
+    "met": "yes",
+    "how": "TestReaderScreenVotesStayInReach logs page scroll 0 and 0 problems in all 8 cases. Finish line 2 passes in the clone."
+   },
+   {
+    "criterion": "4. The votes stay in reach while reading the 61,744-byte report at 375x844 (wheel ticks over the frame) and after a signed-in Thumbs down that lands on #votes",
+    "met": "yes",
+    "how": "TestReaderScreenVotesStayInReach passes. After vote=down the landing is #votes, Scroll 0, 565.3 px of frame shown, vote controls in view, scrollHeight 844 = innerHeight."
+   },
+   {
+    "criterion": "5. Open and close the comments on a short phone page (375x844 signed out) where the pop-up covers its opener: keyDown and rawKeyDown Escape, top Close, end Close, h1 click",
+    "met": "yes",
+    "how": "TestCommentsPopUpOpensAndCloses and finish line 3 pass. My probe at 375x844 anon: one click opens it with no page scroll; rawKeyDown Escape closes it; an h1 click closes it; the frame stays at 139.7 px."
+   },
+   {
+    "criterion": "6. Land on a written comment: a fresh load of #comment-<depth-cap id> and of #comments",
+    "met": "yes",
+    "how": "Probe: #comment-5 opens comments with the target inside the pop-up (top ~129 px) at 375x844, 1280x900 and 1536x640. #comments opens at scrollTop 0 with the heading shown. TestFragmentLandingsOpenTheirPopUp passes, and fails when reveal() is removed."
+   },
+   {
+    "criterion": "7. Send private feedback: #feedback-sent after the comments pop-up was open; a signed-out landing on #feedback",
+    "met": "yes",
+    "how": "TestFeedbackPopUpOpensAndCloses and finish line 5 pass. Probe: #feedback-sent opens feedback with the note in view. Anonymous #feedback opens the pop-up with a sign-in link carrying next=/reports/x (seen in the photographs)."
+   },
+   {
+    "criterion": "8. Comments are not in the page flow, even with `#comments,#feedback{display:block}` appended",
+    "met": "yes",
+    "how": "TestClosedPopUpStaysUndrawn passes and fails when the guard rule is removed. Probe: #comments computed display none on every as-loaded page."
+   },
+   {
+    "criterion": "9. The pop-up floats over the page: CSS.getMatchedStylesForNode at 1280x900 and 375x844",
+    "met": "yes",
+    "how": "TestPopUpPositionComesFromTheBrowser passes: no regular-origin rule declares position, inset or overflow; the user-agent rule supplies them."
+   },
+   {
+    "criterion": "10. The look probe still forbids a fixed h2 and a sideways scroller inside the pop-up, a sticky header, and the band pulled over the frame",
+    "met": "yes",
+    "how": "TestLookProbeSeesWhatTheDesignForbids passes; the planted faults fire (overlap readings logged)."
+   },
+   {
+    "criterion": "11. Read a deep thread on a phone: depth-5 comment, 120-character unbroken body, 39-character login, inside the pop-up at 360 px",
+    "met": "yes",
+    "how": "TestThreadFitsPhoneWidth logs 247 px at level 5 inside the pop-up at 360 (with a 15 px scrollbar). TestNothingSpillsFromTheReadingScreen passes."
+   },
+   {
+    "criterion": "12. Post a comment and a reply from inside the pop-up, signed in at 375x844",
+    "met": "yes",
+    "how": "TestCommentsArePostedFromThePopUp and finish line 4 pass."
+   },
+   {
+    "criterion": "13. Nothing spills or overlaps: open comments and feedback pop-ups, dark, every details open, at 375x844 and 1280x900",
+    "met": "yes",
+    "how": "TestNothingSpillsFromTheReadingScreen and finish line 7 pass. 1536x640 is outside this criterion; see the not-run check on 'Hide replies'."
+   },
+   {
+    "criterion": "14. The home page draws the same reading screen as /reports/<newest>",
+    "met": "yes",
+    "how": "TestReaderPagesShareOneLayout passes. The probe measured identical geometry on / and /reports/x for every viewer at 1536x640, 1280x900, 375x844, 375x812 and 390x844."
+   },
+   {
+    "criterion": "Must not change: the report is shown only in the script-free sandboxed iframe from /raw/<slug>, no report bytes are inlined, and views are counted once per visitor per day",
+    "met": "yes",
+    "how": "Finish line 6 passes in the clone. e001_6_report_isolation and e002_3_opens_counted_once pass in the full suite."
+   },
+   {
+    "criterion": "The layout is redrawn (not just restyled), with a recorded keep/shrink/move decision and reason for the header, title and date, counts, and feedback box",
+    "met": "yes",
+    "how": "The band moved under the frame and comments and feedback became popovers (report.html, comments.html, feedback.html). .taad/views/report.json records each decision with its reason: the title stays as a compact line and is the click-to-close point; the count becomes the comments button; the feedback box moves behind a click; the header stays one 56 px row because 'Signed in as' is not drawn."
+   },
+   {
+    "criterion": "The repro command exits 0",
+    "met": "yes",
+    "how": "Already on the record (O-001, exit 0, run by the engine). Not re-run as a verdict here; it also passed inside the full internal/server run."
+   }
+  ],
+  "obligations": [
+   {
+    "key": "O-046",
+    "verified": "yes",
+    "evidence": "Probe: the frame width equals main's content width at every size measured (1536→1440/1440, 1280→1184/1184, 375→343/343, 390→358/358, 360→328/328, 1920→1824/1824), for all four viewers. The finish line 1 log shows the frame box x 48, width 1184 at 1280."
+   },
+   {
+    "key": "O-047",
+    "verified": "yes",
+    "evidence": "Probe: the iframe keeps height=\"800\" as an attribute but is drawn at the remainder (449.5 px at 1536x640, 709.5 at 1280x900, 608.3 at 375x844, 361.3 at 360x640 voted). Computed min-height is 320 or 384 px, and document scrollHeight equals innerHeight in all 56 loads."
+   },
+   {
+    "key": "O-048",
+    "verified": "yes",
+    "evidence": "Probe, chrome = innerHeight minus frame height. 1536x640: 189.5–190.5 px (budget 230). 375x844: 234.7–235.7 unvoted and 278.7 for the voted 39-character reader (budget 290). 1280x900: 189.5–190.5 (budget 316). The header is 56/57 px, one row, for every viewer."
+   },
+   {
+    "key": "O-049",
+    "verified": "yes",
+    "evidence": "Probe: a fresh load of #comments, #comment-<cap>, #feedback and #feedback-sent (reader) opens the pop-up holding the target, with the target in view inside it. #votes and an unknown fragment open nothing. TestFragmentLandingsOpenTheirPopUp passes, and fails with exit 1 when thread.js's reveal() call and hashchange listener are removed."
+   }
+  ],
+  "planned": [],
+  "screens": [
+   {
+    "screen": "s1-wide-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s1-phone-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "where": "byline under the title",
+      "what": "The byline wraps so 'Link to this report' sits alone on a second line, flush left under the avatar instead of aligned with the author text. It reads as an orphaned link."
+     }
+    ]
+   },
+   {
+    "screen": "s1-laptop-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s1-large-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s1-wide-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "where": "report frame",
+      "what": "In the dark scheme the frame is a bright white block across most of the screen. That is the report's own colours (the author's HTML), not the site layout, but it is the first thing a dark-mode reader sees."
+     }
+    ]
+   },
+   {
+    "screen": "s1-phone-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "where": "byline under the title",
+      "what": "Same orphaned 'Link to this report' second line as in light."
+     }
+    ]
+   },
+   {
+    "screen": "s2-wide-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "where": "comments sheet, top",
+      "what": "The sheet is photographed scrolled past its 'Comments' heading and top Close, so a viewer of the picture sees a thread with no title. My probe shows a real #comments landing opens at scrollTop 0 with the heading shown, so this comes from the photographing tool's own scrolling."
+     },
+     {
+      "where": "comments sheet border",
+      "what": "A double blue ring (focus outline) is drawn around the comments sheet but not around the feedback sheet, so the two pop-ups look different. My probe read :focus-visible as false on a plain landing."
+     }
+    ]
+   },
+   {
+    "screen": "s2-phone-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "where": "top edge of the sheet",
+      "what": "The sheet's top edge cuts through the byline: the avatar and 'report-author · Published 3 December 2026 ·' are half covered, leaving a clipped strip above the sheet."
+     },
+     {
+      "where": "comments sheet, top",
+      "what": "Photographed scrolled past the heading and level 1, so no 'Comments' title or top Close is visible (an artifact of the photographing tool's scrolling, per my probe)."
+     }
+    ]
+   },
+   {
+    "screen": "s2-laptop-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "where": "comments sheet",
+      "what": "Photographed scrolled to level 3, with no heading or top Close visible. The sheet's border also carries the double blue ring."
+     }
+    ]
+   },
+   {
+    "screen": "s2-large-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "where": "comments sheet border",
+      "what": "Double blue ring around the sheet, which the feedback sheet at the same size does not have."
+     }
+    ]
+   },
+   {
+    "screen": "s2-wide-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "where": "comments sheet, top",
+      "what": "Scrolled past the heading and top Close, as in light."
+     }
+    ]
+   },
+   {
+    "screen": "s2-phone-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "where": "top edge of the sheet",
+      "what": "The byline is half covered by the sheet's top edge, as in light."
+     }
+    ]
+   },
+   {
+    "screen": "s3-wide-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s3-phone-light.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "where": "band under the frame",
+      "what": "The full-width feedback sheet covers the whole band, including 'Sign in to vote.'. This is the accepted pop-up design; the sheet closes with Close or a click on the title."
+     }
+    ]
+   },
+   {
+    "screen": "s3-laptop-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s3-large-light.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s3-wide-dark.png",
+    "looked": "yes",
+    "problems": []
+   },
+   {
+    "screen": "s3-phone-dark.png",
+    "looked": "yes",
+    "problems": [
+     {
+      "where": "band under the frame",
+      "what": "The sheet covers the band and the vote link, as in light."
+     }
+    ]
+   }
+  ],
+  "not_reached": [
+   "A real phone browser (Chrome Android, iOS Safari): dynamic toolbar against the 100svh one-window layout, real touch scrolling inside the frame, and whether the bottom sheet and band stay reachable (N-505/N-507/N-509, Q-052). Only headless Chrome's mobile emulation was used.",
+   "Firefox and Safari: popover support, the :has() reading-screen hook and the svh units were not exercised (Edge must not be started; the others are not installed here).",
+   "Production behind the VPS reverse proxy over WireGuard: the CSP, the GitHub sign-in round trip back to /reports/<slug>, and real GitHub avatars were not reached.",
+   "Keyboard users after a click inside the cross-origin report frame on desktop: Escape no longer reaches the page. Measured, but whether that matters to real readers needs a person.",
+   "The 'Hide replies' overlap the engine reported at 1536x640 inside the comments pop-up was not measured by me.",
+   "The full suite in this worktree fails internal/fitnessrules only because of the code-review stage's untracked .taad-scratch/review files. It passes in a clean clone, but anyone running go test ./... in this worktree will see that failure until those scratch files are gone."
+  ]
+ }
+}

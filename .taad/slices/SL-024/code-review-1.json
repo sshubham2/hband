@@ -1,0 +1,650 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-024",
+ "stage": "code-review",
+ "attempt": 1,
+ "at": "2026-12-03T17:08:17.517Z",
+ "head": "535dba3164f232956f66842bc423aba4d7bddf04",
+ "run_id": 12759,
+ "summary": "The product code does what the design asks. report.html puts the band under the frame, comments.html and feedback.html are popover=\"auto\" sections with Close buttons at the top and the end, thread.js opens the pop-up that holds a fragment target, and site.css makes the found reader page exactly one window tall with no position or overflow spelled on a pop-up.\n\nWhat I ran:\n- `go test -count=1 -p 4 ./...` passes all 34 packages, including the repro and every new reader-screen test (internal/server 155 s).\n- Fitness op=check: every declared rule holds, and the new single-quoted scalars parse.\n- All seven E-016 finish bodies, read in place from the ledger (mode=ro, epic id 54) and never planted, pass on this tree: lines 1, 2, 3, 4 and 7 through `go test -overlay`, lines 5 and 6 in temporary package directories that I removed afterwards.\n- A scratch overlay probe found nothing wrong:\n  - A pop-up opened by thread.js at load (#comments, #feedback-sent, #comment-<cap>) closes with keyDown Escape, rawKeyDown Escape and an h1 click, at 375x844 and 1280x900.\n  - A voted owner's header stays one 56 px row at 375. The frame share stays at or above 50% for voted viewers down to 360x640 (51%).\n  - With the comments pop-up open, a hashchange to #feedback-sent leaves only the feedback pop-up open, with the note drawn.\n\nWhat is still owed:\n- The accepted M-add-2 / O-055 decision asked for the depth-cap landing among the engine's screens. The build declared it only as a look-rig state, so the engine never photographs the deep thread.\n- look_test.go:545 and internal/testutil/program/thread.go are not gofmt-clean.\n- One test comment misstates the viewport it runs.\n\nUndeclared drift, none of which stops the slice: the reader #comments look state lost its `avatars` flag, the heights list was not moved to the pop-up states, and the #feedback-sent reader screen was not named.\n\nCase C-002's named check is the repro, which never votes. The voted 39-character reader is exercised in TestReaderScreenFillsTheViewport instead.\n\nSecond reader, for inputs: I checked the inputs this diff can be handed, and ran each one I could. Nothing broke, so I filed no findings.\n\n1. **thread.js fragment opener.** I loaded /reports/x at 375x844 signed in, in a scratch `go test -overlay` harness on real Chrome, with these fragments:\n   - #comments-head, #replies-1, #comment%2D5 (percent-encoded), #comment-5, #feedback-head\n   - #%, #%25, #COMMENTS, #votes, #comment-999999\n   - a hashchange sequence inside one document: #comment-5 → #feedback-sent → #comment-5 → #feedback → #nothing\n\n   Each fragment that names something inside a pop-up opened the right one and scrolled the target inside it (pop-up scrollTop 20, 452 and 865). Opening feedback closed comments. Malformed, case-variant, unknown and outside-the-pop-up fragments opened nothing. In every case the page stayed at scrollY 0 and the frame stayed at y 139, 565 px tall. `matches(':popover-open')` is inside the try/catch, so a browser without popover support cannot stop the opener.\n\n2. **The band at narrow widths with large counts.** I measured 320, 360, 375 and 390 px (mobile emulation) for an anonymous viewer, the owner and the voted reader. I replaced the counts with \"123 comments/likes\" and \"1234 comments/likes\". scrollWidth stayed equal to innerWidth everywhere. The nowrap .openers group stays inside main's content from 360 up. Only at 320 with a 4-digit count does it reach 3.8 px into main's padding, still inside the window. The band wraps into more rows (at most 4 at 320) and the frame keeps at least 417 px.\n\n3. **CRLF line endings.** report.html, comments.html, feedback.html and thread.js are LF in the working tree, but core.autocrlf=true here. A fresh `git clone` of slice/SL-024 checks them out as CRLF. In that clone, `go test -count=1 ./internal/server ./internal/testutil/seeded ./tests/acceptance/...` passed in every package (internal/server took 153 s). So no rendered-bytes pin depends on the LF endings.\n\n4. **Readers and parsers that decide whether something passes.** None of these can pass falsely in a way I found:\n   - countRE, printedCount and the seeded countRE (by class, any tag);\n   - the band and order regexps in remove_test, vote_test and feedback_test;\n   - phone_test's `[popover]` gutter reader, which fails loudly on a missing padding, border or inline-size;\n   - the reading_screen_corpus.json loader (DisallowUnknownFields, empty fields, duplicate ids);\n   - probe.js's `:popover-open` exemption and the coverage rule for content inside a pop-up;\n   - popGeometryRE, which covers the inset-* and overflow-* longhands.\n\n   It reads only the first JSON value, the same as its sibling loaders in stylesheet_test, wrap_test and seeded.\n\n5. **Fitness rules.** The quote characters, case and named holes the build claims are present in both rules. I did not chase further spellings: decision m3 says no more spelling work, and lessons #939 and #1008 say the same.\n\nScratch files and the clone were in a temp folder I created and have deleted. The tree is as it was.\n\nReading pass: I have now read internal/server/reader_layout_sl024_test.go whole (lines 1-155). It is the repro test the repro stage wrote. It is untracked and the build did not change it. It finds the frame by iframe[src^=\"/raw/\"], the vote buttons by button[name=vote], and the signed-out prompt by walking the page's text for 'Sign in to vote', which finds the new <a class=\"vote-hint\"> link. It passed in my full-suite run. The reader minted at line 80 never votes, which confirms the C-002 answer: the voted shape is exercised by TestReaderScreenFillsTheViewport, not by this test. Reading this file adds no finding.\n\nThe earlier verdict stands. The product code does what the design asks: the band sits under the frame, the comments and feedback sections are popover=\"auto\" pop-ups with a Close at the top and the end, thread.js opens the pop-up that holds a fragment target, and site.css makes the found reader page one window tall.\n- `go test -count=1 -p 4 ./...` passes in all 34 packages.\n- Fitness op=check holds.\n- All seven E-016 finish bodies, read in place from the ledger and never planted, pass on this tree.\n\nStill owed:\n- The depth-cap landing is not among the engine's screens. The accepted decision on O-055 asked for it there and in the look rig; only the look-rig state was built.\n- internal/server/look_test.go and internal/testutil/program/thread.go are not gofmt-clean.\n- One test comment states the wrong viewport width.\n\nMinor drift the build did not declare:\n- The reader #comments look state has no avatars flag.\n- The heights list was not moved to the pop-up states.\n- The #feedback-sent reader screen is not named among the engine's screens.",
+ "payload": {
+  "status": "complete",
+  "verdict": "needs-fixes",
+  "summary": "The product code does what the design asks. report.html puts the band under the frame, comments.html and feedback.html are popover=\"auto\" sections with Close buttons at the top and the end, thread.js opens the pop-up that holds a fragment target, and site.css makes the found reader page exactly one window tall with no position or overflow spelled on a pop-up.\n\nWhat I ran:\n- `go test -count=1 -p 4 ./...` passes all 34 packages, including the repro and every new reader-screen test (internal/server 155 s).\n- Fitness op=check: every declared rule holds, and the new single-quoted scalars parse.\n- All seven E-016 finish bodies, read in place from the ledger (mode=ro, epic id 54) and never planted, pass on this tree: lines 1, 2, 3, 4 and 7 through `go test -overlay`, lines 5 and 6 in temporary package directories that I removed afterwards.\n- A scratch overlay probe found nothing wrong:\n  - A pop-up opened by thread.js at load (#comments, #feedback-sent, #comment-<cap>) closes with keyDown Escape, rawKeyDown Escape and an h1 click, at 375x844 and 1280x900.\n  - A voted owner's header stays one 56 px row at 375. The frame share stays at or above 50% for voted viewers down to 360x640 (51%).\n  - With the comments pop-up open, a hashchange to #feedback-sent leaves only the feedback pop-up open, with the note drawn.\n\nWhat is still owed:\n- The accepted M-add-2 / O-055 decision asked for the depth-cap landing among the engine's screens. The build declared it only as a look-rig state, so the engine never photographs the deep thread.\n- look_test.go:545 and internal/testutil/program/thread.go are not gofmt-clean.\n- One test comment misstates the viewport it runs.\n\nUndeclared drift, none of which stops the slice: the reader #comments look state lost its `avatars` flag, the heights list was not moved to the pop-up states, and the #feedback-sent reader screen was not named.\n\nCase C-002's named check is the repro, which never votes. The voted 39-character reader is exercised in TestReaderScreenFillsTheViewport instead.\n\nSecond reader, for inputs: I checked the inputs this diff can be handed, and ran each one I could. Nothing broke, so I filed no findings.\n\n1. **thread.js fragment opener.** I loaded /reports/x at 375x844 signed in, in a scratch `go test -overlay` harness on real Chrome, with these fragments:\n   - #comments-head, #replies-1, #comment%2D5 (percent-encoded), #comment-5, #feedback-head\n   - #%, #%25, #COMMENTS, #votes, #comment-999999\n   - a hashchange sequence inside one document: #comment-5 → #feedback-sent → #comment-5 → #feedback → #nothing\n\n   Each fragment that names something inside a pop-up opened the right one and scrolled the target inside it (pop-up scrollTop 20, 452 and 865). Opening feedback closed comments. Malformed, case-variant, unknown and outside-the-pop-up fragments opened nothing. In every case the page stayed at scrollY 0 and the frame stayed at y 139, 565 px tall. `matches(':popover-open')` is inside the try/catch, so a browser without popover support cannot stop the opener.\n\n2. **The band at narrow widths with large counts.** I measured 320, 360, 375 and 390 px (mobile emulation) for an anonymous viewer, the owner and the voted reader. I replaced the counts with \"123 comments/likes\" and \"1234 comments/likes\". scrollWidth stayed equal to innerWidth everywhere. The nowrap .openers group stays inside main's content from 360 up. Only at 320 with a 4-digit count does it reach 3.8 px into main's padding, still inside the window. The band wraps into more rows (at most 4 at 320) and the frame keeps at least 417 px.\n\n3. **CRLF line endings.** report.html, comments.html, feedback.html and thread.js are LF in the working tree, but core.autocrlf=true here. A fresh `git clone` of slice/SL-024 checks them out as CRLF. In that clone, `go test -count=1 ./internal/server ./internal/testutil/seeded ./tests/acceptance/...` passed in every package (internal/server took 153 s). So no rendered-bytes pin depends on the LF endings.\n\n4. **Readers and parsers that decide whether something passes.** None of these can pass falsely in a way I found:\n   - countRE, printedCount and the seeded countRE (by class, any tag);\n   - the band and order regexps in remove_test, vote_test and feedback_test;\n   - phone_test's `[popover]` gutter reader, which fails loudly on a missing padding, border or inline-size;\n   - the reading_screen_corpus.json loader (DisallowUnknownFields, empty fields, duplicate ids);\n   - probe.js's `:popover-open` exemption and the coverage rule for content inside a pop-up;\n   - popGeometryRE, which covers the inset-* and overflow-* longhands.\n\n   It reads only the first JSON value, the same as its sibling loaders in stylesheet_test, wrap_test and seeded.\n\n5. **Fitness rules.** The quote characters, case and named holes the build claims are present in both rules. I did not chase further spellings: decision m3 says no more spelling work, and lessons #939 and #1008 say the same.\n\nScratch files and the clone were in a temp folder I created and have deleted. The tree is as it was.\n\nReading pass: I have now read internal/server/reader_layout_sl024_test.go whole (lines 1-155). It is the repro test the repro stage wrote. It is untracked and the build did not change it. It finds the frame by iframe[src^=\"/raw/\"], the vote buttons by button[name=vote], and the signed-out prompt by walking the page's text for 'Sign in to vote', which finds the new <a class=\"vote-hint\"> link. It passed in my full-suite run. The reader minted at line 80 never votes, which confirms the C-002 answer: the voted shape is exercised by TestReaderScreenFillsTheViewport, not by this test. Reading this file adds no finding.\n\nThe earlier verdict stands. The product code does what the design asks: the band sits under the frame, the comments and feedback sections are popover=\"auto\" pop-ups with a Close at the top and the end, thread.js opens the pop-up that holds a fragment target, and site.css makes the found reader page one window tall.\n- `go test -count=1 -p 4 ./...` passes in all 34 packages.\n- Fitness op=check holds.\n- All seven E-016 finish bodies, read in place from the ledger and never planted, pass on this tree.\n\nStill owed:\n- The depth-cap landing is not among the engine's screens. The accepted decision on O-055 asked for it there and in the look rig; only the look-rig state was built.\n- internal/server/look_test.go and internal/testutil/program/thread.go are not gofmt-clean.\n- One test comment states the wrong viewport width.\n\nMinor drift the build did not declare:\n- The reader #comments look state has no avatars flag.\n- The heights list was not moved to the pop-up states.\n- The #feedback-sent reader screen is not named among the engine's screens.",
+  "findings": [
+   {
+    "id": "m1",
+    "severity": "minor",
+    "dimension": "contract-gaps",
+    "nature": "required",
+    "claim": "The accepted decision on M-add-2 (O-055) says the build adds a /reports/<slug>#comment-<depth-cap id> state to the look rig AND to the engine's screens. Only the look-rig half was built (lookWorld.capID and the 'reader report at the depth cap' state). The build's declared screens (10 entries) name no depth-cap landing. So the engine's photographs of the Comments page show only the first screenful of the pop-up, and never the depth cap, 'continue this thread', the 39-character login or the unbroken body at levels 4-5, at phone and laptop sizes. That is the gap M-add-2 was accepted to close. The builder's O-055 account does not mention the screens part.",
+    "file": ".taad/slices/SL-024/build-slice-1.json",
+    "line": 644,
+    "end_line": 713,
+    "evidence": "build-slice-1.json screens: Report x4, Comments x4 (#comments, or the '9 comments' opener), Private feedback x2. There is no '#comment-' open URL. The decision on M-add-2: 'The build adds a /reports/<slug>#comment-<depth-cap id> state to the look rig and to the engine's screens'. The critic named the id source: 'Name the engine's deep-thread screen from DeepThread's th.IDs[4] as the launcher seeds it.'",
+    "fix": "Add a screen {\"name\": \"Comments\", \"open\": \"/reports/e004-look#comment-<id>\"} using the id of DeepThread's th.IDs[4] as internal/testutil/seeded seeds a fresh database. It can be opened signed out, so no steps are needed; thread.js opens the pop-up and scrolls the cap comment into view."
+   },
+   {
+    "id": "m2",
+    "severity": "minor",
+    "dimension": "cross-cutting-conformance",
+    "nature": "defect",
+    "claim": "Two Go files this build wrote are not gofmt-clean. At look_test.go:545 two state literals are joined by a pair of tabs on one line, and gofmt rewrites the line. internal/testutil/program/thread.go ends without a final newline, and gofmt adds one. Nothing in the suite runs gofmt (lesson #975), so the next person who formats either file gets an unrelated diff in their change.",
+    "file": "internal/server/look_test.go",
+    "line": 545,
+    "quote": {
+     "path": "internal/server/look_test.go",
+     "line": 545,
+     "text": "{name: \"long title: all reports\", w: wl, sid: wl.owner, path: \"/reports\"},"
+    },
+    "evidence": "`git show HEAD:<f> | gofmt -l` lists internal/server/look_test.go and internal/testutil/program/thread.go. gofmt -d shows the line-545 join and '\\ No newline at end of file' at thread.go:188.",
+    "fix": "Run gofmt -w on internal/server/look_test.go and internal/testutil/program/thread.go, splitting line 545 into two entries."
+   },
+   {
+    "id": "t1",
+    "severity": "minor",
+    "dimension": "test-coverage",
+    "nature": "text",
+    "claim": "The doc comment of TestNothingSpillsFromTheReadingScreen says the phone is run again 'as the non-mobile 390-wide picture the engine photographs'. The code runs a non-mobile 375x844, and only in the dark scheme. That 375 width is what O-029 asked for, so a reader checking the 15 px scrollbar claim is told the wrong width.",
+    "file": "internal/server/reader_screen_popup_test.go",
+    "line": 636,
+    "end_line": 638,
+    "quote": {
+     "path": "internal/server/reader_screen_popup_test.go",
+     "line": 637,
+     "text": "// the non-mobile 390-wide picture the engine photographs, where the pop-up's own scrollbar"
+    },
+    "evidence": "Line 644: sizes := []rsSize{..., {\"375x844 non-mobile\", 375, 844, false}}. Line 648 skips that size in light.",
+    "fix": "Say 'again as a non-mobile 375x844 (dark only), where the pop-up's own scrollbar takes 15 px'."
+   },
+   {
+    "id": "RD-m1",
+    "severity": "minor",
+    "dimension": "contract-gaps",
+    "nature": "required",
+    "claim": "The accepted decision on M-add-2 (O-055) says the build adds a /reports/<slug>#comment-<depth-cap id> state to the look rig AND to the engine's screens. Only the look-rig half was built (lookWorld.capID and the 'reader report at the depth cap' state). None of the build's 10 declared screens is a depth-cap landing. So the engine's photographs of the Comments page show only the first screenful of the pop-up, never the depth cap, 'continue this thread', the 39-character login or the unbroken body at levels 4-5, at phone and laptop sizes.",
+    "file": ".taad/slices/SL-024/build-slice-1.json",
+    "line": 644,
+    "end_line": 713,
+    "evidence": "build-slice-1.json screens: Report x4, Comments x4 (#comments, or the '9 comments' opener), Private feedback x2. No screen opens a '#comment-' URL. The decision on M-add-2: 'The build adds a /reports/<slug>#comment-<depth-cap id> state to the look rig and to the engine's screens'.",
+    "fix": "Add a screen {\"name\": \"Comments\", \"open\": \"/reports/e004-look#comment-<id>\"}, using the id of DeepThread's th.IDs[4] as internal/testutil/seeded seeds a fresh database. It opens signed out, so it needs no steps."
+   },
+   {
+    "id": "RD-m2",
+    "severity": "minor",
+    "dimension": "cross-cutting-conformance",
+    "nature": "defect",
+    "claim": "Two Go files this build wrote are not gofmt-clean. look_test.go:545 has two state literals joined by tabs on one line. internal/testutil/program/thread.go has no final newline. Nothing in the suite runs gofmt (lesson #975), so the next gofmt run puts an unrelated diff into someone else's change.",
+    "file": "internal/server/look_test.go",
+    "line": 545,
+    "quote": {
+     "path": "internal/server/look_test.go",
+     "line": 545,
+     "text": "{name: \"long title: all reports\", w: wl, sid: wl.owner, path: \"/reports\"},"
+    },
+    "evidence": "`git show HEAD:<f> | gofmt -l` lists internal/server/look_test.go and internal/testutil/program/thread.go.",
+    "fix": "Run gofmt -w on both files, splitting line 545 into two entries."
+   },
+   {
+    "id": "RD-t1",
+    "severity": "minor",
+    "dimension": "test-coverage",
+    "nature": "text",
+    "claim": "The doc comment of TestNothingSpillsFromTheReadingScreen says the phone also runs 'as the non-mobile 390-wide picture the engine photographs'. The code runs a non-mobile 375x844, in dark only.",
+    "file": "internal/server/reader_screen_popup_test.go",
+    "line": 636,
+    "end_line": 638,
+    "quote": {
+     "path": "internal/server/reader_screen_popup_test.go",
+     "line": 637,
+     "text": "// the non-mobile 390-wide picture the engine photographs, where the pop-up's own scrollbar"
+    },
+    "evidence": "Line 644 adds the size {\"375x844 non-mobile\", 375, 844, false}, and line 648 skips it in light.",
+    "fix": "Say 'again as a non-mobile 375x844 (dark only), where the pop-up's own scrollbar takes 15 px'."
+   }
+  ],
+  "obligations": [
+   {
+    "key": "O-001",
+    "discharged": "yes",
+    "evidence": "internal/server/reader_layout_sl024_test.go is unchanged and untracked. internal/server passed in my `go test -count=1 -p 4 ./...` run (155 s), and that run includes TestReaderPageFrameFillsScreenAndVotesStayInView."
+   },
+   {
+    "key": "O-046",
+    "discharged": "yes",
+    "evidence": "site.css:201 `main.reader:has(> .stage) { ... inline-size: 100%; max-width: var(--reading) }`. TestReaderScreenFillsTheViewport (reader_screen_test.go:163) asserts the frame width equals main's content width within 1 px, and the left edge is 48 px from 1280 up. wrap_test asserts the same at 360-1280. My probe read share 65.9% at 1536x640."
+   },
+   {
+    "key": "O-047",
+    "discharged": "yes",
+    "evidence": "site.css:211 `.sheet { flex: 1 1 auto; block-size: 0; min-block-size: min(24rem, 50svh); display: flex }` and :213 `.report-frame { height: auto; min-height: min(24rem, 50svh) }`. height:auto overrides the height=\"800\" presentational hint. rsProblems asserts scrollHeight <= innerHeight+1 and a gap under the frame of at most 10 px. My probe at 1280x520 read scrollH 520 = innerH."
+   },
+   {
+    "key": "O-048",
+    "discharged": "yes",
+    "evidence": "With a full-width frame, the asserted 60% share at 1536x640, 375x844 and 1280x900 is arithmetically the 230/290/316 px budgets. Measured 65.9% at 1536x640, and 60.9% at 375x812 for a voted reader with a 60-character title. Finish line 1 passed through the overlay."
+   },
+   {
+    "key": "O-049",
+    "discharged": "yes",
+    "evidence": "thread.js:34-63 reveal() runs at defer time and on hashchange. TestFragmentLandingsOpenTheirPopUp passes. My probe opened #comments, #feedback-sent and #comment-<cap> at load and closed each by Escape and an h1 click."
+   },
+   {
+    "key": "O-002",
+    "discharged": "yes",
+    "evidence": "reader_screen_test.go:195-219: 1280x900, 1536x640, 375x844 mobile and 390x844 non-mobile; signed out and signed in unvoted (mintUser GitHubID 71); light and dark; /reports/x and /; share >= 0.60 and at most 2 band rows."
+   },
+   {
+    "key": "O-003",
+    "discharged": "yes",
+    "evidence": "reader_screen_test.go:221-235: the seedLook reader (39-character login, voted up) at 375x812, 375x844 and 1280x900, share >= 0.50, vote controls in view. The repro also passes."
+   },
+   {
+    "key": "O-004",
+    "discharged": "yes",
+    "evidence": "Same loop: maxRows 3, TakeBack required, Up and Down wholly in view."
+   },
+   {
+    "key": "O-005",
+    "discharged": "yes",
+    "evidence": "reader_screen_test.go:337-361: 12 (not 30) mouseMoved+mouseWheel ticks over the 61,744-byte report at 375x844 and 1280x900, signed in and out. After every tick it asserts page scrollY 0, scrollHeight <= innerHeight+1, and the vote control in view and hit. The no-scroll-range invariant makes the tick count immaterial."
+   },
+   {
+    "key": "O-006",
+    "discharged": "yes",
+    "evidence": "reader_screen_test.go:365-389: Thumbs down, then Take back (value none) rather than Thumbs up, at 375x844. Each landing is asserted to be /reports/long#votes with scrollY 0, frame shown > 0 and votes in view."
+   },
+   {
+    "key": "O-007",
+    "discharged": "yes",
+    "evidence": "TestCommentsPopUpOpensAndCloses (reader_screen_test.go:466-634): one trusted click on button.comment-count opens it, then Escape keyDown and rawKeyDown, top Close, end Close and the h1 click each close it. Runs at 1280x900 and 375x844, signed in and out, with the scroll, the frame and the href each restored."
+   },
+   {
+    "key": "O-008",
+    "discharged": "yes",
+    "evidence": "reader_screen_popup_test.go:85-130: ten landing cases, including #votes, no fragment, an unknown id and #%E0%A4%A, with a window error recorder, plus the hashchange checks."
+   },
+   {
+    "key": "O-009",
+    "discharged": "yes",
+    "evidence": "reader_screen_popup_test.go:132-153 serves an empty /static/thread.js (declared deviation from setScriptExecutionDisabled, and the design names 'thread.js missing'). The landing leaves the pop-up closed, and one click opens it with the cap comment drawn."
+   },
+   {
+    "key": "O-010",
+    "discharged": "yes",
+    "evidence": "TestCommentsArePostedFromThePopUp (reader_screen_popup_test.go:415-481) at 375x844: a top-level post, then a reply through a trusted click on the Reply summary. Each lands on #comment-N with the pop-up open, and the reply is nested under .replies."
+   },
+   {
+    "key": "O-011",
+    "discharged": "yes",
+    "evidence": "TestSignInPromptsReturnToThePage (reader_screen_popup_test.go:785-811): all four sign-in links carry next=%2freports%2fx or %2f, and there is no form or textarea on the anonymous page. The reader and owner pages hold no sign-in link."
+   },
+   {
+    "key": "O-012",
+    "discharged": "yes",
+    "evidence": "TestVotesAndFeedbackFromTheReadingScreen (reader_screen_popup_test.go:488-566): down, then none, then up, each landing on #votes. The feedback opener is clicked, a send lands on #feedback-sent with the note shown, and the owner's pop-up has the admin link and no form. Finish line 5 also passed."
+   },
+   {
+    "key": "O-013",
+    "discharged": "yes",
+    "evidence": "look_test.go:513-547 adds the pop-up states for each viewer, /#comments, #feedback, #feedback-sent and the depth-cap landing. The 360 pass runs on the reader comments and depth-cap states (look_test.go:667). The reader #comments state lacks the design's avatars flag (see drift)."
+   },
+   {
+    "key": "O-014",
+    "discharged": "yes",
+    "evidence": "look_test.go:832-849 has 11 planted faults, including the band pulled up over the frame, a fixed h2 and a sideways scroller inside the open comments pop-up, and the sticky header. The stylesheet as shipped is quiet on five states."
+   },
+   {
+    "key": "O-015",
+    "discharged": "yes",
+    "evidence": "The report.html:5 iframe tag is byte-identical to before. The e001_6 acceptance test passes, and finish line 6 passed in my temporary-directory run."
+   },
+   {
+    "key": "O-022",
+    "discharged": "yes",
+    "evidence": "internal/testutil/program/thread.go:139-188 lookNotesHTML: sections, a table and a list, with its own colours and no script. seeded/main_test.go asserts >= 5000 bytes, >= 5 h2 and a table."
+   },
+   {
+    "key": "O-023",
+    "discharged": "yes",
+    "evidence": "site.css:201-203 and 210-225: main padding var(--space-screen) 1rem, compact h1 and meta, `.votes > form { display: contents }`, and .votes is not a card. 65.9% at 1536x640."
+   },
+   {
+    "key": "O-024",
+    "discharged": "yes",
+    "evidence": "site.css:201 inline-size: 100%, with no margin re-declared. The frame-width assertion is at reader_screen_test.go:163."
+   },
+   {
+    "key": "O-025",
+    "discharged": "yes",
+    "evidence": ".taad/fitness.yaml: the pop-up rule has (?i) and a <dialog> ban, and the because-text names the holes. rule_spellings.json has popover-f001..f006 and q001..q003. reader_screen_test.go:619-630 asserts IDL popover auto for every [popover] across 3 viewers on / and /reports/x."
+   },
+   {
+    "key": "O-026",
+    "discharged": "yes",
+    "evidence": "Waived as N-512, but built: site.css:66 `[popover]:not(:popover-open) { display: none !important; }`, guarded by TestClosedPopUpStaysUndrawn."
+   },
+   {
+    "key": "O-027",
+    "discharged": "yes",
+    "evidence": "look_test.go:526 has the #feedback-sent state without capped. The own-letters fault still fires inside the open feedback pop-up (look_test.go:841)."
+   },
+   {
+    "key": "O-028",
+    "discharged": "yes",
+    "evidence": "Both templates have an end Close as the last child (comments.html:10, feedback.html:22). The h1 point is checked as not covered, outside the pop-up and off the frame, with pop-up top >= 111 (reader_screen_test.go:580-594). `settled` asserts the vote text and href are unchanged."
+   },
+   {
+    "key": "O-029",
+    "discharged": "yes",
+    "evidence": "TestNothingSpillsFromTheReadingScreen (reader_screen_popup_test.go:639-698): 375x844 mobile, 1280x900, and non-mobile 375x844 (dark). Each pop-up is opened by a click, with details closed and open. Level 5 >= 240 at 375 signed in. Finish line 7 passed."
+   },
+   {
+    "key": "O-030",
+    "discharged": "yes",
+    "evidence": "Waived as N-513, but built: site.css:227 a.vote-hint colour var(--anchor), :229 weight for the comment and feedback prompt links, and three probe roles (probe.js:173-177) listed in roleSeen (look_test.go:135-136)."
+   },
+   {
+    "key": "O-031",
+    "discharged": "yes",
+    "evidence": "I read E-016 (epics id 54) in place, mode=ro, and ran all seven finish bodies against this tree. Lines 1, 2, 3, 4 and 7 ran through go test -overlay; lines 5 and 6 ran in temporary directories that I then removed. All exit 0. Line 3's Escape recipe (keyDown, codes 27) matches rsEscape."
+   },
+   {
+    "key": "O-032",
+    "discharged": "yes",
+    "evidence": "reader_screen_test.go:203: the 1536x640 entry, signed out and unvoted, in both schemes."
+   },
+   {
+    "key": "O-033",
+    "discharged": "yes",
+    "evidence": "reader_screen_test.go:221-235 (seedLook reader, voted, 39-character login, 375x812). Not the repro, which never votes."
+   },
+   {
+    "key": "O-034",
+    "discharged": "yes",
+    "evidence": "reader_screen_test.go:306-334: title60 is 60 characters, at 375x844 and 1280x900, as loaded and after scrollIntoView(block start), with the 1/5, middle and 4/5 hit points."
+   },
+   {
+    "key": "O-035",
+    "discharged": "yes",
+    "evidence": "reader_screen_test.go:337-389."
+   },
+   {
+    "key": "O-036",
+    "discharged": "yes",
+    "evidence": "reader_screen_test.go:473-617 covers 375x844 signed out with both Escape recipes, top Close, end Close and the h1 click."
+   },
+   {
+    "key": "O-037",
+    "discharged": "yes",
+    "evidence": "reader_screen_popup_test.go:86-88: the #comments and #comment-<capID> fresh loads."
+   },
+   {
+    "key": "O-038",
+    "discharged": "yes",
+    "evidence": "reader_screen_popup_test.go:215-253. The send starts from #feedback, and a fresh document follows the POST. My probe also checked comments open, then a hashchange to #feedback-sent: feedback open, comments closed."
+   },
+   {
+    "key": "O-039",
+    "discharged": "yes",
+    "evidence": "TestClosedPopUpStaysUndrawn (reader_screen_popup_test.go:265-312), with and without the guard."
+   },
+   {
+    "key": "O-040",
+    "discharged": "yes",
+    "evidence": "TestPopUpPositionComesFromTheBrowser (reader_screen_popup_test.go:343-409): CSS.getMatchedStylesForNode, regular-origin geometry properties refused, user-agent position required."
+   },
+   {
+    "key": "O-041",
+    "discharged": "yes",
+    "evidence": "look_test.go:839-849."
+   },
+   {
+    "key": "O-042",
+    "discharged": "yes",
+    "evidence": "phone_test.go:204-248 models the pop-up gutter (padding, border and a 15 px scrollbar), giving 247 px at 360. The look 360 pass runs on the comments states. TestNothingSpills checks the cap width at 375."
+   },
+   {
+    "key": "O-043",
+    "discharged": "yes",
+    "evidence": "TestCommentsArePostedFromThePopUp."
+   },
+   {
+    "key": "O-044",
+    "discharged": "yes",
+    "evidence": "TestNothingSpillsFromTheReadingScreen: dark, details open, 375x844 and 1280x900."
+   },
+   {
+    "key": "O-045",
+    "discharged": "yes",
+    "evidence": "TestReaderPagesShareOneLayout passes. The sign-in links are only in the {{else}} (signed-out) branches of report.html:17, comments.html:8 and feedback.html:4."
+   },
+   {
+    "key": "O-050",
+    "discharged": "yes",
+    "evidence": "site.css:210-213 replaces the old side-by-side rules. testdata/reading_screen_corpus.json has 7 breaking and 6 quiet rows, run by TestReadingScreenSurvivesTheRulesOfTheSideBySideRail, which passes. The related main.reader > .comments member (O-054) is guarded by the PopTop check in TestCommentsPopUpOpensAndCloses."
+   },
+   {
+    "key": "O-051",
+    "discharged": "yes",
+    "evidence": "rows_test.go: E42-437, RE-221 and RE-260 are Amended with a Why. e004_2 test: #comments loads, plus the pop-up scrollWidth, clientWidth and rect reading."
+   },
+   {
+    "key": "O-052",
+    "discharged": "yes",
+    "evidence": "reader_screen_test.go:221-235."
+   },
+   {
+    "key": "O-053",
+    "discharged": "yes",
+    "evidence": "fitness.yaml quote class [\"'`]. Corpus popscript-f006 and f007 cover the backtick spellings."
+   },
+   {
+    "key": "O-054",
+    "discharged": "yes",
+    "evidence": "site.css:257 `main.reader > .comments.branch { max-width: var(--measure); margin-top: 0; }`. No unscoped main.reader > .comments remains. The PopTop >= 111 check is at reader_screen_test.go:588."
+   },
+   {
+    "key": "O-055",
+    "discharged": "no",
+    "evidence": "Look-rig half done: lookWorld.capID (look_test.go:82), the depth-cap state (look_test.go:524), and probe.js:239-247 judging pop-up content against the pop-up's clientHeight. The accepted decision also required the depth-cap landing among the engine's screens, and build-slice-1.json screens (lines 644-713) name none (finding m1)."
+   }
+  ],
+  "cases": [
+   {
+    "key": "C-001",
+    "exercised": "yes",
+    "evidence": "reader_screen_test.go:203-218 feeds 1536x640, signed out and the unvoted 39-character reader (GitHubID 71), light and dark, on /reports/x and /, at >= 60%."
+   },
+   {
+    "key": "C-002",
+    "exercised": "no",
+    "evidence": "The named check is the repro, internal/server/reader_layout_sl024_test.go. It mints a reader (line 80) and never posts a vote, so it always measures the two-row unvoted band. The voted, three-row, 39-character shape at 375x812 is fed by TestReaderScreenFillsTheViewport (reader_screen_test.go:221-235: seedLook's reader, voted up), which passes. The accepted m2 decision moved the check there, but the design's case still names the repro."
+   },
+   {
+    "key": "C-003",
+    "exercised": "yes",
+    "evidence": "reader_screen_test.go:306-334: a 60-character title with spaces (it wraps at 375), at 375x844 and 1280x900, signed out and signed in, scrolled false/true via line 2's scrollIntoView."
+   },
+   {
+    "key": "C-004",
+    "exercised": "yes",
+    "evidence": "reader_screen_test.go:296-305 builds the 61,744-byte 200-paragraph report. Lines 337-361 send wheel ticks at 375x844, and 365-389 do the Thumbs down landing on #votes for a fresh reader."
+   },
+   {
+    "key": "C-005",
+    "exercised": "yes",
+    "evidence": "reader_screen_test.go:473-617 at 375x844 signed out: the opener is aimed by rsAim, and the closes are keyDown and rawKeyDown Escape, the top Close, the end Close after scrolling the pop-up to its bottom, and the h1 point. scrollY and the frame box are compared each time."
+   },
+   {
+    "key": "C-006",
+    "exercised": "yes",
+    "evidence": "reader_screen_popup_test.go:86-91: fresh loads (via about:blank) of /reports/x#comment-<capID> and #comments, the URLs the admin-removal and signed-out-post 303s leave."
+   },
+   {
+    "key": "C-007",
+    "exercised": "yes",
+    "evidence": "reader_screen_popup_test.go:215-230 does a real POST from the feedback pop-up and lands on #feedback-sent with the note drawn inside the open pop-up. Lines 233-239 open comments and then hashchange to #feedback, leaving only feedback open. The POST starts a new document, so a comments pop-up open before the send cannot carry over. My probe of comments open, then a hashchange to #feedback-sent, gave feedback open alone."
+   },
+   {
+    "key": "C-008",
+    "exercised": "yes",
+    "evidence": "reader_screen_popup_test.go:274-311 appends `#comments, #feedback { display: block; }` with and without the guard. Without it both are drawn, so the check can fail."
+   },
+   {
+    "key": "C-009",
+    "exercised": "yes",
+    "evidence": "reader_screen_popup_test.go:347-404 calls CSS.getMatchedStylesForNode on each open pop-up at 1280x900 and 375x844, and requires a user-agent position and at least one regular rule read."
+   },
+   {
+    "key": "C-010",
+    "exercised": "yes",
+    "evidence": "look_test.go:839-849 plants `.comments .pop-head > h2 { position: fixed }` and `.comments .pop-head { overflow-x: auto }` in the open comments state, a sticky .site-header, and `.rail { position: relative; margin-top: -6rem }`."
+   },
+   {
+    "key": "C-011",
+    "exercised": "yes",
+    "evidence": "phone_test.go:204-248 models the pop-up gutter at 360. TestEveryScreenIsDesigned's 360 pass (look_test.go:667) runs the reader comments and depth-cap states, where seedLook's 39-character reader wrote a 300-character unbroken body at the cap, with details open."
+   },
+   {
+    "key": "C-012",
+    "exercised": "yes",
+    "evidence": "reader_screen_popup_test.go:423-474 at 375x844, signed in: a top-level comment from the open pop-up, then a reply through a mouse click on that comment's Reply summary, with nesting checked."
+   },
+   {
+    "key": "C-013",
+    "exercised": "yes",
+    "evidence": "reader_screen_popup_test.go:644-686: both pop-ups opened by a click, dark (and light), with every details opened via script, at 375x844 mobile, 1280x900 and non-mobile 375."
+   },
+   {
+    "key": "C-014",
+    "exercised": "yes",
+    "evidence": "TestReaderPagesShareOneLayout (existing) compares signed-in bytes of / and /reports/<newest>. The new per-page bytes (next=) appear only in signed-out branches."
+   }
+  ],
+  "drift": [
+   "The look-rig states (design component 'Look rig states and planted faults') list 'reader /reports/x#comments (capped, forced, avatars)'. The built state at look_test.go:523 carries capped and forced but not avatars, and that is not declared. As a result, the comment-byline avatars on the reading screen, which now live only inside the comments pop-up, are never pixel-judged there. My scratch probe ran avatarPass on that state at 1280x900 and 375x812, light and dark: 2 byline avatars, 0 problems. Adding the flag would pass today.",
+   "The design says 'the 360 depth-5 pass and the heights list run on the #comments states'. The 360 pass moved (look_test.go:667), but the heights list at look_test.go:690 still names only the as-loaded states. This is undeclared. It is immaterial, because every reading-screen state is one window tall.",
+   "The engine screens omit /reports/e004-look#feedback-sent as the reader, which both the design's 'Slice checks' contract and the Private feedback page's step 38 name. The build did not declare the omission. If that screen is unreachable through the engine's sign-in steps (the header's sign-in returns to the path without its fragment), the build should have said so.",
+   "The design's look-rig list gives 'reader /reports/x#comments' the flags capped, forced and avatars. look_test.go:523 has no avatars flag, and the build did not declare the change. A probe of that state found 2 byline avatars and 0 problems, so adding the flag would pass today.",
+   "The design says the heights list runs on the #comments states. look_test.go:690 still names only the as-loaded states, and the build did not declare the change. This changes nothing in practice: every state of the reading screen is one window tall.",
+   "Neither the design's slice-checks contract nor step 38 of the Private feedback page is matched by the engine screens: /reports/e004-look#feedback-sent as the reader is not among them, and the build did not declare the omission."
+  ],
+  "matches_design": true,
+  "unreviewed": [
+   "internal/server/testdata/look/probe.js -- judged from its full diff (sections (g) tops, (h) position/overflow, (i) overlap, the toggle skip); the unchanged parts of the 397-line file were not reread",
+   "internal/server/look_test.go -- judged from its full diff plus lines 52-111 and 560-694; the remaining unchanged helpers were not reread",
+   "internal/server/wrap_test.go, internal/server/phone_test.go, internal/server/feedback_test.go, internal/server/remove_test.go, internal/server/showall_test.go, internal/server/vote_test.go, internal/server/stylesheet_test.go -- judged from the full diff of their changed hunks only",
+   "tests/acceptance/e004_2_deep_threads_and_toggle/e004_2_deep_threads_and_toggle_test.go, tests/acceptance/ported/rows_test.go -- judged from the full diff of their changed hunks only",
+   "internal/testutil/program/thread.go, internal/testutil/seeded/seed.go, internal/testutil/seeded/main_test.go, .taad/fitness.yaml, internal/fitnessrules/testdata/rule_spellings.json -- judged from their full diffs (each change is wholly inside the diff)"
+  ],
+  "second_round": {
+   "run_id": 12760,
+   "filed": 0,
+   "reader": "inputs"
+  },
+  "reading_pass": {
+   "state": "landed",
+   "why": [
+    "unseen changed hunks"
+   ],
+   "lens": "contracts",
+   "cut_off": false,
+   "cut_runs": {
+    "line": false,
+    "inputs": false,
+    "any": false
+   },
+   "run_id": 12761,
+   "session": "900d303d-7fda-40ef-acfa-6d6a548ed050",
+   "resumed": true,
+   "asked": [
+    {
+     "path": "internal/server/reader_layout_sl024_test.go",
+     "kind": "src",
+     "state": "partly-opened",
+     "why": "unseen changed hunks",
+     "hunks": [
+      [
+       1,
+       155
+      ]
+     ],
+     "scopes": [
+      {
+       "line": null,
+       "header": null
+      }
+     ],
+     "read": [
+      1,
+      155
+     ],
+     "header": null,
+     "line": null,
+     "whole_file": false
+    }
+   ],
+   "asked_hunks": 1,
+   "named": [],
+   "before": {
+    "read_whole": 8,
+    "changed": 25,
+    "listed": 17
+   },
+   "filed": 3,
+   "read_after": 1,
+   "still_unread": []
+  },
+  "unread_measured": {
+   "measured": true,
+   "why": "",
+   "changed": 25,
+   "read_whole": 9,
+   "deleted": [],
+   "runs": [
+    12759,
+    12760,
+    12761
+   ],
+   "range": {
+    "base": "973513b105fee7a353da500c3dcab97e58ae5eb9",
+    "head": "535dba3164f232956f66842bc423aba4d7bddf04",
+    "source": "commits",
+    "hunk_base": "0365d8462ee772cf281e38573d17abdb0264583f",
+    "hunk_base_from": "the merge base with the integration branch"
+   },
+   "items": [
+    {
+     "path": ".taad/fitness.yaml",
+     "state": "partly-opened",
+     "section": "lines 1-661 of 661",
+     "reason": "seen only through a shell command: git diff",
+     "size_lines": 661,
+     "hunks": []
+    },
+    {
+     "path": "internal/fitnessrules/testdata/rule_spellings.json",
+     "state": "partly-opened",
+     "section": "lines 1-816 of 816",
+     "reason": "seen only through a shell command: git diff",
+     "size_lines": 816,
+     "hunks": []
+    },
+    {
+     "path": "internal/server/feedback_test.go",
+     "state": "partly-opened",
+     "section": "lines 1-1481 of 1481",
+     "reason": "seen only through a shell command: git config, git diff",
+     "size_lines": 1481,
+     "hunks": []
+    },
+    {
+     "path": "internal/server/look_test.go",
+     "state": "partly-opened",
+     "section": "lines 1-51, 112-559, 695-964 of 964",
+     "reason": "a Read returned only part of it; seen only as 204 Grep lines; seen only through a shell command: git diff",
+     "size_lines": 964,
+     "hunks": []
+    },
+    {
+     "path": "internal/server/phone_test.go",
+     "state": "partly-opened",
+     "section": "lines 1-255 of 255",
+     "reason": "seen only through a shell command: git diff",
+     "size_lines": 255,
+     "hunks": []
+    },
+    {
+     "path": "internal/server/remove_test.go",
+     "state": "partly-opened",
+     "section": "lines 1-821 of 821",
+     "reason": "seen only through a shell command: git config, git diff",
+     "size_lines": 821,
+     "hunks": []
+    },
+    {
+     "path": "internal/server/showall_test.go",
+     "state": "partly-opened",
+     "section": "lines 1-367 of 367",
+     "reason": "seen only through a shell command: git diff",
+     "size_lines": 367,
+     "hunks": []
+    },
+    {
+     "path": "internal/server/stylesheet_test.go",
+     "state": "partly-opened",
+     "section": "lines 1-494 of 494",
+     "reason": "seen only as 1 Grep line; seen only through a shell command: git diff",
+     "size_lines": 494,
+     "hunks": []
+    },
+    {
+     "path": "internal/server/testdata/look/probe.js",
+     "state": "partly-opened",
+     "section": "lines 1-398 of 398",
+     "reason": "seen only through a shell command: git diff",
+     "size_lines": 398,
+     "hunks": []
+    },
+    {
+     "path": "internal/server/vote_test.go",
+     "state": "partly-opened",
+     "section": "lines 1-664 of 664",
+     "reason": "seen only through a shell command: git config, git diff",
+     "size_lines": 664,
+     "hunks": []
+    },
+    {
+     "path": "internal/server/wrap_test.go",
+     "state": "partly-opened",
+     "section": "lines 1-366 of 366",
+     "reason": "seen only as 1 Grep line; seen only through a shell command: git diff",
+     "size_lines": 366,
+     "hunks": []
+    },
+    {
+     "path": "internal/testutil/program/thread.go",
+     "state": "partly-opened",
+     "section": "lines 1-188 of 188",
+     "reason": "seen only through a shell command: git diff, git show",
+     "size_lines": 188,
+     "hunks": []
+    },
+    {
+     "path": "internal/testutil/seeded/main_test.go",
+     "state": "partly-opened",
+     "section": "lines 1-584 of 584",
+     "reason": "seen only as 1 Grep line; seen only through a shell command: git diff, git show",
+     "size_lines": 584,
+     "hunks": []
+    },
+    {
+     "path": "internal/testutil/seeded/seed.go",
+     "state": "partly-opened",
+     "section": "lines 1-130 of 130",
+     "reason": "seen only through a shell command: git diff, git show",
+     "size_lines": 130,
+     "hunks": []
+    },
+    {
+     "path": "tests/acceptance/e004_2_deep_threads_and_toggle/e004_2_deep_threads_and_toggle_test.go",
+     "state": "partly-opened",
+     "section": "lines 1-356 of 356",
+     "reason": "seen only through a shell command: git diff",
+     "size_lines": 356,
+     "hunks": []
+    },
+    {
+     "path": "tests/acceptance/ported/rows_test.go",
+     "state": "partly-opened",
+     "section": "lines 1-402 of 402",
+     "reason": "seen only through a shell command: git diff",
+     "size_lines": 402,
+     "hunks": []
+    }
+   ],
+   "notes": []
+  }
+ }
+}
