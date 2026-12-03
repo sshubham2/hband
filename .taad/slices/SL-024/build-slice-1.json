@@ -1,0 +1,719 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-024",
+ "stage": "build-slice",
+ "attempt": 1,
+ "at": "2026-12-03T16:50:07.480Z",
+ "head": "535dba3164f232956f66842bc423aba4d7bddf04",
+ "run_id": 12755,
+ "summary": "The reader page is now a one-window reading screen: the frame takes every pixel the header, a compact title line and a one-row band leave. The band holds likes, the vote buttons (or a sign-in link back to the page), and openers for two popover pop-ups, comments and private feedback. thread.js opens the pop-up that holds a fragment target so the 303 landings still land. The repro command exits 0, all 34 packages of `go test ./...` pass, and the seven real E-016 finish tests (read from the ledger, run through a go -overlay, never planted) all pass. I also ran the real staging product through `go run ./internal/testutil/seeded` and photographed it in Chrome. The tree held fitness.yaml rules from attempt 1; I kept and corrected them (case-insensitive, `<dialog>` ban, backtick spelling, single-quoted scalars). The repro test was untracked and is unchanged.",
+ "payload": {
+  "status": "complete",
+  "summary": "The reader page is now a one-window reading screen: the frame takes every pixel the header, a compact title line and a one-row band leave. The band holds likes, the vote buttons (or a sign-in link back to the page), and openers for two popover pop-ups, comments and private feedback. thread.js opens the pop-up that holds a fragment target so the 303 landings still land. The repro command exits 0, all 34 packages of `go test ./...` pass, and the seven real E-016 finish tests (read from the ledger, run through a go -overlay, never planted) all pass. I also ran the real staging product through `go run ./internal/testutil/seeded` and photographed it in Chrome. The tree held fitness.yaml rules from attempt 1; I kept and corrected them (case-insensitive, `<dialog>` ban, backtick spelling, single-quoted scalars). The repro test was untracked and is unchanged.",
+  "files": [
+   {
+    "path": "internal/server/static/site.css",
+    "change": "modified",
+    "why": "tokens (--reading, --popup, --band-h, --space-screen, --text-title), the [popover]:not(:popover-open) guard, the reading-screen hooks, the band, the pop-up geometry by margin and size only, the old side-by-side stage/sheet/rail/frame rules replaced; main.reader > .comments rescoped to the branch page"
+   },
+   {
+    "path": "internal/server/templates/report.html",
+    "change": "modified",
+    "why": "found branch: band under the frame (likes, votes or sign-in link, comments opener, feedback opener), feedback and comments pop-ups after .stage"
+   },
+   {
+    "path": "internal/server/templates/comments.html",
+    "change": "modified",
+    "why": "section#comments popover=auto with pop-head, top and end Close, sign-in link; per-comment define unchanged"
+   },
+   {
+    "path": "internal/server/templates/feedback.html",
+    "change": "modified",
+    "why": "section#feedback popover=auto with pop-head, top and end Close, hint is a sign-in link"
+   },
+   {
+    "path": "internal/server/static/thread.js",
+    "change": "modified",
+    "why": "fragment opener: showPopover on the pop-up that holds the hash target, then scrollIntoView; on load and hashchange; never closes a pop-up"
+   },
+   {
+    "path": "internal/server/testdata/look/probe.js",
+    "change": "modified",
+    "why": "fixed and overflow-x auto exempt only on :popover-open, overlap probed inside the open pop-up, pop-up coverage rule, toggles in a closed pop-up skipped, three sign-in prompt roles"
+   },
+   {
+    "path": "internal/server/look_test.go",
+    "change": "modified",
+    "why": "pop-up states by fragment URL (comments for each viewer, home, feedback, depth cap via lookWorld.capID), loaded states drop capped, planted faults re-planted and two added, tokens.anchor, roleSeen"
+   },
+   {
+    "path": "internal/server/wrap_test.go",
+    "change": "modified",
+    "why": "stage stacks at every width including 1280 with the frame filling main's content; census moves to .ledger; the squeezed-frame plant is a row-direction stage"
+   },
+   {
+    "path": "internal/server/phone_test.go",
+    "change": "modified",
+    "why": "models the comments pop-up's literal padding and border plus a 15 px scrollbar as the report page's gutter; level 5 >= 240"
+   },
+   {
+    "path": "internal/server/stylesheet_test.go",
+    "change": "modified",
+    "why": "the five new tokens in nonColourTokens"
+   },
+   {
+    "path": "internal/server/vote_test.go",
+    "change": "modified",
+    "why": "the anonymous prompt is pinned as a sign-in link back to /reports/<slug>, not a <p>"
+   },
+   {
+    "path": "internal/server/remove_test.go",
+    "change": "modified",
+    "why": "count read from the element with class comment-count whatever its tag; band test replaces the likes-then-count adjacency"
+   },
+   {
+    "path": "internal/server/showall_test.go",
+    "change": "modified",
+    "why": "printedCount reads the count by class, whatever the tag"
+   },
+   {
+    "path": "internal/server/feedback_test.go",
+    "change": "modified",
+    "why": "feedback box pins moved to popover=auto markup and the new scroll-margin selector; the signed-out hint is a link"
+   },
+   {
+    "path": "internal/server/reader_screen_test.go",
+    "change": "added",
+    "why": "TestReaderScreenFillsTheViewport, TestReaderScreenVotesStayInReach, TestCommentsPopUpOpensAndCloses and the shared CDP helpers (finish lines 1, 2, 3 mirrored literally)"
+   },
+   {
+    "path": "internal/server/reader_screen_popup_test.go",
+    "change": "added",
+    "why": "fragment landings, feedback pop-up, closed-state guard, CSS cascade origin, posting from the pop-up, votes and feedback, line-7 spill mirror, sign-in prompts, and the class-corpus test"
+   },
+   {
+    "path": "internal/server/testdata/reading_screen_corpus.json",
+    "change": "added",
+    "why": "corpus of rules written for the side-by-side rail, planted at the end of the stylesheet: 7 rows that break the reading screen, 6 that do not"
+   },
+   {
+    "path": "internal/testutil/program/thread.go",
+    "change": "modified",
+    "why": "DeepThread's e004-look report gets a real body: h1, sections, table, list, own inline colours, no script"
+   },
+   {
+    "path": "internal/testutil/seeded/seed.go",
+    "change": "modified",
+    "why": "a second, unanswered private letter from the seeded reader, posted after the reply"
+   },
+   {
+    "path": "internal/testutil/seeded/main_test.go",
+    "change": "modified",
+    "why": "countRE by class; asserts /raw/e004-look is a real page (>= 5000 bytes, >= 5 sections, a table)"
+   },
+   {
+    "path": "tests/acceptance/e004_2_deep_threads_and_toggle/e004_2_deep_threads_and_toggle_test.go",
+    "change": "modified",
+    "why": "the fold and the phone-fit loop load /reports/<slug>#comments, and the loop reads the open pop-up (open, scrollWidth <= clientWidth, inside the width)"
+   },
+   {
+    "path": "tests/acceptance/ported/rows_test.go",
+    "change": "modified",
+    "why": "E42-437, RE-221 and RE-260 reclassified Amended with a Why citing SL-024"
+   },
+   {
+    "path": ".taad/fitness.yaml",
+    "change": "modified",
+    "why": "the two SL-024 rules: (?i), <dialog> ban, backtick quote class, known holes named, single-quoted scalars"
+   },
+   {
+    "path": "internal/fitnessrules/testdata/rule_spellings.json",
+    "change": "modified",
+    "why": "22 corpus rows (fire and quiet) for the two pop-up rules"
+   }
+  ],
+  "obligations": [
+   {
+    "key": "O-002",
+    "done": true,
+    "how": "TestReaderScreenFillsTheViewport feeds 1280x900, 1536x640, 375x844 mobile and 390x844 non-mobile, signed out and signed in unvoted, light and dark, on /reports/x and /. It asserts a 64x64 grid share >= 60%, scrollHeight <= innerHeight+1, a frame as wide as main's content, a one-row header and at most 2 band rows."
+   },
+   {
+    "key": "O-003",
+    "done": true,
+    "how": "The repro test (39-character login, 375x812 and 1280x900) passes, and TestReaderScreenFillsTheViewport also runs the voted 39-character reader at 375x812, 375x844 and 1280x900 (share >= 50%, vote controls in view)."
+   },
+   {
+    "key": "O-004",
+    "done": true,
+    "how": "TestReaderScreenFillsTheViewport runs the voted reader at 375x844 and asserts no page scroll, up and down wholly in view, Take back present, at most 3 band rows and share >= 50%. Logged share is about 58%."
+   },
+   {
+    "key": "O-005",
+    "done": true,
+    "how": "TestReaderScreenVotesStayInReach does 12 mouseMoved+wheel ticks over the frame of the 61,744-byte report at 375x844 and 1280x900, signed in and out: page scrollY stays 0, the page is no taller than the window, and the vote control stays in view and uncovered after every tick. It also mirrors line 2's scrollIntoView(block start) reading on a 60-character-title report."
+   },
+   {
+    "key": "O-006",
+    "done": true,
+    "how": "TestReaderScreenVotesStayInReach presses Thumbs down and then Take back at 375x844 and checks the landing is /reports/long#votes with scrollY 0, 565 px of frame in view and the vote controls in view."
+   },
+   {
+    "key": "O-007",
+    "done": true,
+    "how": "TestCommentsPopUpOpensAndCloses: one trusted click on button.comment-count opens it with scrollY, href and frame unchanged. It closes with Escape (keyDown and rawKeyDown, with the trusted-input control), the top Close, the end Close and an h1 click, each restoring scroll and frame. It runs at 1280x900 and 375x844, signed in and out. The opener is covered by the open pop-up on both, so nothing relies on it to close."
+   },
+   {
+    "key": "O-008",
+    "done": true,
+    "how": "TestFragmentLandingsOpenTheirPopUp: #comments, the first comment, the depth-cap comment, #feedback, #feedback-sent and home #comments open the right pop-up with the target scrolled into it. #votes, no fragment, an unknown id and #%E0%A4%A open nothing and raise no error (window error recorder). Hashchange is covered."
+   },
+   {
+    "key": "O-009",
+    "done": true,
+    "how": "The same test serves an empty /static/thread.js (the design's 'thread.js missing') instead of Emulation.setScriptExecutionDisabled. A #comment-<cap> landing leaves the pop-up closed with the frame present, and one click on the count opens it with the target drawn."
+   },
+   {
+    "key": "O-010",
+    "done": true,
+    "how": "TestCommentsArePostedFromThePopUp at 375x844: a top-level comment posted from the open pop-up lands on #comment-N with the pop-up open and the comment in view inside it. A reply through that comment's Reply summary lands on #comment-M, drawn under .replies of N."
+   },
+   {
+    "key": "O-011",
+    "done": true,
+    "how": "TestSignInPromptsReturnToThePage: on / and /reports/x the vote, comment and feedback prompts and the header link all carry next=SignInNext (%2f or %2freports%2fx). An anonymous page holds no form and no textarea, and reader and owner pages hold no sign-in link."
+   },
+   {
+    "key": "O-012",
+    "done": true,
+    "how": "TestVotesAndFeedbackFromTheReadingScreen at 1280x900: up to down to withdrawn to up land on #votes with the right state. A click on the feedback opener shows the form, the own letter and the author's reply; a send lands on #feedback-sent with the note drawn and the new letter listed. The owner's pop-up has the admin link and no form."
+   },
+   {
+    "key": "O-013",
+    "done": true,
+    "how": "TestEveryScreenIsDesigned now measures 35 states x 2 widths x 2 schemes, including the open pop-ups for each viewer, /#comments, #feedback, #feedback-sent, the depth-cap landing, the 360 pass on the pop-up states, and the long-title state as loaded. TestNothingSpillsFromTheReadingScreen measures level 5 >= 240 px inside the open pop-up."
+   },
+   {
+    "key": "O-014",
+    "done": true,
+    "how": "TestLookProbeSeesWhatTheDesignForbids: all 11 planted faults fire (sticky header, fixed admin-nav, the band pulled over the frame, a body over the Reply summary and own letters over the sent note inside open pop-ups, a fixed h2 and a sideways scroller inside the open comments pop-up, clip/scroll/overlay), and the shipped stylesheet is quiet on five states."
+   },
+   {
+    "key": "O-015",
+    "done": true,
+    "how": "TestReportScriptsNeverRun (sandbox attribute from the real page, found-state blank assay) and the e001_6 acceptance test pass. The real E-016 line 6 finish test passes through the overlay, and the iframe tag is byte-identical."
+   },
+   {
+    "key": "O-022",
+    "done": true,
+    "how": "DeepThread publishes a real 9.9 KB report for e004-look (h1, 14 sections' worth of paragraphs, a table, a list, own colours). The slug and title are unchanged, so the home-frame and Look Notes pins pass. The seeded test asserts >= 5000 bytes, >= 5 sections and a table.",
+    "mutation": {
+     "file": "internal/testutil/program/thread.go",
+     "find": "th.Owner.Publish(t, th.Slug, \"Look Notes\", lookNotesHTML())",
+     "replace": "th.Owner.Publish(t, th.Slug, \"Look Notes\", \"<!doctype html><html><head><title>Look Notes</title></head><body><h1>Look Notes</h1></body></html>\")",
+     "test_command": "go test -count=1 -run ^TestPortOpensOnlyOnceTheThreadIsSeeded$ ./internal/testutil/seeded"
+    }
+   },
+   {
+    "key": "O-023",
+    "done": true,
+    "how": "Compacted under the reading-screen hook: main's padding is var(--space-screen) 1rem (no 4rem bottom), h1 and byline margins are small literals, the vote form is display: contents with no flex-basis 100%, and the band is not a card. The frame covers 65.9% at 1536x640 (budget needs 60%), so the named fallback was not needed and is not built. TestReaderScreenFillsTheViewport also asserts the band height, the gap under the frame and the gap below the band.",
+    "mutation": {
+     "file": "internal/server/static/site.css",
+     "find": "max-width: var(--reading); padding: var(--space-screen) 1rem; }",
+     "replace": "max-width: var(--reading); padding: var(--space-screen) 1rem 4rem; }",
+     "test_command": "go test -count=1 -run ^TestReaderScreenFillsTheViewport$ ./internal/server"
+    }
+   },
+   {
+    "key": "O-024",
+    "done": true,
+    "how": "The reading-screen hook gives main inline-size: 100% with max-width: var(--reading) and the inherited centring margins. The frame is 1184 px at 1280 (left edge 48), 1440 at 1536 and 343 at 375. The frame width equals main's content width, asserted in TestReaderScreenFillsTheViewport and wrap_test.",
+    "mutation": {
+     "file": "internal/server/static/site.css",
+     "find": "inline-size: 100%; max-width: var(--reading);",
+     "replace": "max-width: var(--reading);",
+     "test_command": "go test -count=1 -run ^TestReaderScreenFillsTheViewport$ ./internal/server"
+    }
+   },
+   {
+    "key": "O-025",
+    "done": true,
+    "how": "The fitness rule has (?i) and a <dialog> ban, and its because-text names the holes; 9 corpus rows pin it. TestCommentsPopUpOpensAndCloses asserts el.popover === 'auto' for every [popover] on / and /reports/x for anonymous, reader and owner.",
+    "mutation": {
+     "file": "internal/server/templates/comments.html",
+     "find": "popover=\"auto\" aria-labelledby=\"comments-head\"",
+     "replace": "popover=\"true\" aria-labelledby=\"comments-head\"",
+     "test_command": "go test -count=1 -run ^TestCommentsPopUpOpensAndCloses$ ./internal/server"
+    }
+   },
+   {
+    "key": "O-027",
+    "done": true,
+    "how": "The #feedback-sent state (and the as-loaded report, home and owner states) dropped capped. The comments states and the depth-cap landing carry it, and the planted own-letters-over-the-note fault still fires inside the open feedback pop-up.",
+    "mutation": {
+     "file": "internal/server/look_test.go",
+     "find": "path: \"/reports/x#feedback-sent\", scripts: 1},",
+     "replace": "path: \"/reports/x#feedback-sent\", scripts: 1, capped: true},",
+     "test_command": "go test -count=1 -run ^TestEveryScreenIsDesigned$ ./internal/server"
+    }
+   },
+   {
+    "key": "O-028",
+    "done": true,
+    "how": "Both pop-ups have a second Close as their last child and the strip alternative is dropped. The pinned outside-click point is the centre of the h1's first text line (uncovered, outside the pop-up and the frame, pop-up top >= 112 px). The test asserts the click changed no vote and navigated nowhere, and records that a click on the frame does not close the pop-up.",
+    "mutation": {
+     "file": "internal/server/templates/comments.html",
+     "find": "<button type=\"button\" class=\"pop-close\" popovertarget=\"comments\" popovertargetaction=\"hide\">Close</button>",
+     "replace": "",
+     "test_command": "go test -count=1 -run ^TestCommentsPopUpOpensAndCloses$ ./internal/server"
+    }
+   },
+   {
+    "key": "O-029",
+    "done": true,
+    "how": "TestNothingSpillsFromTheReadingScreen mirrors line 7 read from the ledger: 375x844 mobile (the finish test's mode), 1280x900, and the non-mobile 375x844 with its 15 px scrollbar. It runs each pop-up opened by one click, details closed and open, signed in and out. It asserts the pop-up inside the viewport, no sideways scroll, nothing cut off or covered, and level 5 >= 240 px.",
+    "mutation": {
+     "file": "internal/server/static/site.css",
+     "find": "padding: 1rem .75rem; border: 1px solid; border-color: var(--edge); border-bottom-width: 0;",
+     "replace": "padding: 1rem 3rem; border: 1px solid; border-color: var(--edge); border-bottom-width: 0;",
+     "test_command": "go test -count=1 -run ^TestNothingSpillsFromTheReadingScreen$ ./internal/server"
+    }
+   },
+   {
+    "key": "O-031",
+    "done": true,
+    "how": "E-016's finish bodies were read from the ledger (SELECT, mode=ro). Lines 1, 2, 3, 4 and 7 pass against the build through go test -overlay, and 5 and 6 pass with temporary package dirs that were removed. Line 2 only reads the frame scroll and checks the controls, line 1's signed-in viewer has not voted, and line 3's outside point excludes iframes. TestReaderScreenFillsTheViewport, TestReaderScreenVotesStayInReach and TestCommentsPopUpOpensAndCloses repeat those steps literally.",
+    "mutation": {
+     "file": "internal/server/static/site.css",
+     "find": "max-block-size: calc(100% - 7rem);",
+     "replace": "max-block-size: 100%;",
+     "test_command": "go test -count=1 -run ^TestCommentsPopUpOpensAndCloses$ ./internal/server"
+    }
+   },
+   {
+    "key": "O-032",
+    "done": true,
+    "how": "TestReaderScreenFillsTheViewport at 1536x640 (frame 1440x450, 65.9%), signed out and signed in unvoted, light and dark, / and /reports/x."
+   },
+   {
+    "key": "O-033",
+    "done": true,
+    "how": "The repro test and TestReaderScreenFillsTheViewport's voted-reader runs (39-character login, 375x812, three band rows, vote controls in view)."
+   },
+   {
+    "key": "O-034",
+    "done": true,
+    "how": "TestReaderScreenVotesStayInReach on a 60-character-title report at 375x844 and 1280x900, as loaded and after iframe.scrollIntoView(block start): the controls are wholly in view and hit at left+w/5, the middle and right-w/5."
+   },
+   {
+    "key": "O-035",
+    "done": true,
+    "how": "TestReaderScreenVotesStayInReach: wheel ticks over the 61,744-byte report at 375x844, then a signed-in Thumbs down landing on #votes with the page unscrolled and the frame in view."
+   },
+   {
+    "key": "O-036",
+    "done": true,
+    "how": "TestCommentsPopUpOpensAndCloses at 375x844 signed out: Escape as keyDown and as rawKeyDown, the top Close, the end Close and an h1 click, each restoring scrollY and the frame box."
+   },
+   {
+    "key": "O-037",
+    "done": true,
+    "how": "TestFragmentLandingsOpenTheirPopUp: the depth-cap comment and #comments, as the landings of admin removal and a signed-out post leave them, land with the pop-up open and the target scrolled into it."
+   },
+   {
+    "key": "O-038",
+    "done": true,
+    "how": "TestFeedbackPopUpOpensAndCloses: a send lands on #feedback-sent with the pop-up open and the note drawn and in view. A hashchange to #feedback with the comments open leaves only the feedback open. The signed-out #feedback landing shows a link with next=/reports/x (and / on the home page)."
+   },
+   {
+    "key": "O-039",
+    "done": true,
+    "how": "TestClosedPopUpStaysUndrawn: with `#comments,#feedback{display:block}` appended, both stay undrawn. Without the guard the same stylesheet draws both."
+   },
+   {
+    "key": "O-040",
+    "done": true,
+    "how": "TestPopUpPositionComesFromTheBrowser reads CSS.getMatchedStylesForNode at 1280x900 and 375x844 for both open pop-ups. No regular-origin rule, inline style or attribute style declares position, inset, top/right/bottom/left or overflow*, and the user-agent rule supplies position."
+   },
+   {
+    "key": "O-041",
+    "done": true,
+    "how": "TestLookProbeSeesWhatTheDesignForbids: a fixed h2 and a sideways scroller inside the open comments pop-up, a sticky header, a fixed admin-nav and the band pulled over the frame each fire."
+   },
+   {
+    "key": "O-042",
+    "done": true,
+    "how": "TestThreadFitsPhoneWidth models the pop-up gutter (247 px at level 5, 360 px). TestEveryScreenIsDesigned runs the depth-5 pass at 360 on the comments states. TestNothingSpillsFromTheReadingScreen reads level 5 in the browser (>= 240 px, both phone modes)."
+   },
+   {
+    "key": "O-043",
+    "done": true,
+    "how": "TestCommentsArePostedFromThePopUp at 375x844: a top-level comment, then a reply, both written inside the pop-up, each landing on #comment-<id> with the pop-up open and the reply nested."
+   },
+   {
+    "key": "O-044",
+    "done": true,
+    "how": "TestNothingSpillsFromTheReadingScreen opens the comments and feedback pop-ups in light and dark, with every details open, at 375x844 and 1280x900."
+   },
+   {
+    "key": "O-045",
+    "done": true,
+    "how": "TestReaderPagesShareOneLayout passes: for signed-in viewers / and /reports/<newest> are the same bytes, since the page-dependent sign-in links appear only for signed-out viewers."
+   },
+   {
+    "key": "O-050",
+    "done": true,
+    "corpus": "internal/server/testdata/reading_screen_corpus.json",
+    "how": "The old stage, sheet, rail, frame-height, vote-form and card rules are replaced in site.css, not overridden, and a growing column item uses `flex: 1 1 auto; block-size: 0` so lintWrapTriggers is unchanged. The corpus plants each old declaration at the end of the stylesheet. Seven rows (stage wrap, rail basis, fixed frame height, form on its own row, band as a panel, 4rem bottom padding, the whole block) report the reading screen broken; six look-alikes, including `.sheet{flex:999 1 0;min-inline-size:62%}`, which is harmless in a column, stay quiet. The shipped stylesheet is measured clean first.",
+    "mutation": {
+     "file": "internal/server/static/site.css",
+     "find": ".rail { flex: none; margin: 0; min-width: 0; }",
+     "replace": ".rail { flex: 1 1 var(--rail); min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }",
+     "test_command": "go test -count=1 -run ^TestReadingScreenSurvivesTheRulesOfTheSideBySideRail$ ./internal/server"
+    }
+   },
+   {
+    "key": "O-051",
+    "done": true,
+    "how": "E42-437, RE-221 and RE-260 are now Amended with a Why citing SL-024. The fold and the phone-fit loop load /reports/<slug>#comments, and the loop also reads the open pop-up (open, scrollWidth <= clientWidth, rect inside 0..width).",
+    "mutation": {
+     "file": "tests/acceptance/e004_2_deep_threads_and_toggle/e004_2_deep_threads_and_toggle_test.go",
+     "find": "tab.Navigate(p.Base + \"/reports/\" + b.a + \"#comments\")",
+     "replace": "tab.Navigate(p.Base + \"/reports/\" + b.a)",
+     "test_command": "go test -count=1 -run ^TestE004FoldAndFitInBrowser$ ./tests/acceptance/e004_2_deep_threads_and_toggle"
+    }
+   },
+   {
+    "key": "O-052",
+    "done": true,
+    "how": "TestReaderScreenFillsTheViewport runs the voted 39-character-login reader at 375x812 and 375x844 (and 1280x900) in both schemes: share >= 50%, no page scroll, up and down in view, at most 3 band rows.",
+    "mutation": {
+     "file": "internal/server/static/site.css",
+     "find": ".your-vote { order: 1; white-space: nowrap; }",
+     "replace": ".your-vote { order: 1; white-space: nowrap; flex-basis: 100%; }",
+     "test_command": "go test -count=1 -run ^TestReaderScreenFillsTheViewport$ ./internal/server"
+    }
+   },
+   {
+    "key": "O-053",
+    "done": true,
+    "how": "The quote class is [\"'`] and the because-text names bracket access, computed names and whitespace before the parenthesis as holes. Corpus rows popscript-f006 and f007 pin the backtick spellings.",
+    "mutation": {
+     "file": ".taad/fitness.yaml",
+     "find": "(setAttribute|removeAttribute|toggleAttribute)\\(\\s*[\"''`]popover",
+     "replace": "(setAttribute|removeAttribute|toggleAttribute)\\(\\s*[\"'']popover",
+     "test_command": "go test -count=1 -run ^TestRuleSpellingsCorpus$ ./internal/fitnessrules"
+    }
+   },
+   {
+    "key": "O-054",
+    "done": true,
+    "how": "`main.reader > .comments` is rescoped to `main.reader > .comments.branch` (max-width and margin-top 0), so the pop-up's auto top margin and width stand. TestCommentsPopUpOpensAndCloses' uncovered-h1 check at 375x844 and 1280x900 guards it.",
+    "mutation": {
+     "file": "internal/server/static/site.css",
+     "find": "main.reader > .comments.branch { max-width: var(--measure); margin-top: 0; }",
+     "replace": "main.reader > .comments { max-width: var(--measure); margin-top: var(--space-section); }",
+     "test_command": "go test -count=1 -run ^TestCommentsPopUpOpensAndCloses$ ./internal/server"
+    }
+   },
+   {
+    "key": "O-055",
+    "done": true,
+    "how": "lookWorld gets capID (chain[threadDepthCap-1]), and the look rig adds the state /reports/x#comment-<capID> (reader). probe.js judges a kind first drawn inside an open pop-up by its top minus the pop-up's top against the pop-up's clientHeight, so content scrolled above counts as reached. captureTop stays for everything outside it. I did not build the proposed probe stepping: the existing scrollIntoView({block:'center'}) in the overlap loop already scrolls the pop-up's own box.",
+    "mutation": {
+     "file": "internal/server/testdata/look/probe.js",
+     "find": "const rel = el.getBoundingClientRect().top - pop.getBoundingClientRect().top;",
+     "replace": "const rel = 5000;",
+     "test_command": "go test -count=1 -run ^TestEveryScreenIsDesigned$ ./internal/server"
+    }
+   }
+  ],
+  "cases": [
+   {
+    "key": "C-001",
+    "test_name": "TestReaderScreenFillsTheViewport",
+    "test_command": "go test -count=1 -run ^TestReaderScreenFillsTheViewport$ ./internal/server"
+   },
+   {
+    "key": "C-002",
+    "test_name": "TestReaderPageFrameFillsScreenAndVotesStayInView",
+    "test_command": "go test -count=1 -run ^TestReaderPageFrameFillsScreenAndVotesStayInView$ ./internal/server"
+   },
+   {
+    "key": "C-003",
+    "test_name": "TestReaderScreenFillsTheViewport",
+    "test_command": "go test -count=1 -run ^TestReaderScreenFillsTheViewport$ ./internal/server"
+   },
+   {
+    "key": "C-004",
+    "test_name": "TestReaderScreenVotesStayInReach",
+    "test_command": "go test -count=1 -run ^TestReaderScreenVotesStayInReach$ ./internal/server"
+   },
+   {
+    "key": "C-005",
+    "test_name": "TestReaderScreenVotesStayInReach",
+    "test_command": "go test -count=1 -run ^TestReaderScreenVotesStayInReach$ ./internal/server"
+   },
+   {
+    "key": "C-006",
+    "test_name": "TestCommentsPopUpOpensAndCloses",
+    "test_command": "go test -count=1 -run ^TestCommentsPopUpOpensAndCloses$ ./internal/server"
+   },
+   {
+    "key": "C-007",
+    "test_name": "TestFragmentLandingsOpenTheirPopUp",
+    "test_command": "go test -count=1 -run ^TestFragmentLandingsOpenTheirPopUp$ ./internal/server"
+   },
+   {
+    "key": "C-008",
+    "test_name": "TestFragmentLandingsOpenTheirPopUp",
+    "test_command": "go test -count=1 -run ^TestFragmentLandingsOpenTheirPopUp$ ./internal/server"
+   },
+   {
+    "key": "C-009",
+    "test_name": "TestCommentsArePostedFromThePopUp",
+    "test_command": "go test -count=1 -run ^TestCommentsArePostedFromThePopUp$ ./internal/server"
+   },
+   {
+    "key": "C-010",
+    "test_name": "TestSignInPromptsReturnToThePage",
+    "test_command": "go test -count=1 -run ^TestSignInPromptsReturnToThePage$ ./internal/server"
+   },
+   {
+    "key": "C-011",
+    "test_name": "TestVotesAndFeedbackFromTheReadingScreen",
+    "test_command": "go test -count=1 -run ^TestVotesAndFeedbackFromTheReadingScreen$ ./internal/server"
+   },
+   {
+    "key": "C-012",
+    "test_name": "TestEveryScreenIsDesigned",
+    "test_command": "go test -count=1 -run ^TestEveryScreenIsDesigned$ ./internal/server"
+   },
+   {
+    "key": "C-013",
+    "test_name": "TestLookProbeSeesWhatTheDesignForbids",
+    "test_command": "go test -count=1 -run ^TestLookProbeSeesWhatTheDesignForbids$ ./internal/server"
+   },
+   {
+    "key": "C-014",
+    "test_name": "TestReportScriptsNeverRun",
+    "test_command": "go test -count=1 -run ^TestReportScriptsNeverRun$ ./internal/server"
+   },
+   {
+    "key": "C-015",
+    "test_name": "TestReaderScreenFillsTheViewport",
+    "test_command": "go test -count=1 -run ^TestReaderScreenFillsTheViewport$ ./internal/server"
+   },
+   {
+    "key": "C-016",
+    "test_name": "TestReaderPageFrameFillsScreenAndVotesStayInView",
+    "test_command": "go test -count=1 -run ^TestReaderPageFrameFillsScreenAndVotesStayInView$ ./internal/server"
+   },
+   {
+    "key": "C-017",
+    "test_name": "TestReaderScreenVotesStayInReach",
+    "test_command": "go test -count=1 -run ^TestReaderScreenVotesStayInReach$ ./internal/server"
+   },
+   {
+    "key": "C-018",
+    "test_name": "TestReaderScreenVotesStayInReach",
+    "test_command": "go test -count=1 -run ^TestReaderScreenVotesStayInReach$ ./internal/server"
+   },
+   {
+    "key": "C-019",
+    "test_name": "TestCommentsPopUpOpensAndCloses",
+    "test_command": "go test -count=1 -run ^TestCommentsPopUpOpensAndCloses$ ./internal/server"
+   },
+   {
+    "key": "C-020",
+    "test_name": "TestFragmentLandingsOpenTheirPopUp",
+    "test_command": "go test -count=1 -run ^TestFragmentLandingsOpenTheirPopUp$ ./internal/server"
+   },
+   {
+    "key": "C-021",
+    "test_name": "TestFeedbackPopUpOpensAndCloses",
+    "test_command": "go test -count=1 -run ^TestFeedbackPopUpOpensAndCloses$ ./internal/server"
+   },
+   {
+    "key": "C-022",
+    "test_name": "TestClosedPopUpStaysUndrawn",
+    "test_command": "go test -count=1 -run ^TestClosedPopUpStaysUndrawn$ ./internal/server"
+   },
+   {
+    "key": "C-023",
+    "test_name": "TestPopUpPositionComesFromTheBrowser",
+    "test_command": "go test -count=1 -run ^TestPopUpPositionComesFromTheBrowser$ ./internal/server"
+   },
+   {
+    "key": "C-024",
+    "test_name": "TestLookProbeSeesWhatTheDesignForbids",
+    "test_command": "go test -count=1 -run ^TestLookProbeSeesWhatTheDesignForbids$ ./internal/server"
+   },
+   {
+    "key": "C-025",
+    "test_name": "TestThreadFitsPhoneWidth",
+    "test_command": "go test -count=1 -run ^(TestThreadFitsPhoneWidth|TestEveryScreenIsDesigned|TestNothingSpillsFromTheReadingScreen)$ ./internal/server"
+   },
+   {
+    "key": "C-026",
+    "test_name": "TestCommentsArePostedFromThePopUp",
+    "test_command": "go test -count=1 -run ^TestCommentsArePostedFromThePopUp$ ./internal/server"
+   },
+   {
+    "key": "C-027",
+    "test_name": "TestNothingSpillsFromTheReadingScreen",
+    "test_command": "go test -count=1 -run ^TestNothingSpillsFromTheReadingScreen$ ./internal/server"
+   },
+   {
+    "key": "C-028",
+    "test_name": "TestReaderPagesShareOneLayout",
+    "test_command": "go test -count=1 -run ^TestReaderPagesShareOneLayout$ ./internal/server"
+   }
+  ],
+  "tests": [
+   {
+    "command": "go test -count=1 -run ^TestReaderPageFrameFillsScreenAndVotesStayInView$ ./internal/server",
+    "outcome": "passed",
+    "note": "the repro: frame 1184x710 (73%) at 1280x900, 343x577 at 375x812, vote controls fully in view in all 8 subtests"
+   },
+   {
+    "command": "go vet ./... ; go test -count=1 ./...",
+    "outcome": "passed",
+    "note": "34 packages ok, including internal/server (about 150 s), the acceptance packages, the ported table, fitnessrules and seeded"
+   },
+   {
+    "command": "go test -count=1 -tags e016lineN -overlay <scratch overlay of the ledger's E-016 finish bodies> ./internal/testutil/headless, and ./tests/acceptance/e016_5_... and e016_6_... (temporary package dirs, removed)",
+    "outcome": "passed",
+    "note": "the real finish lines 1, 2, 3, 4, 5, 6 and 7 read from the ledger in place (read-only) and run against this build without being planted: frame share 65.9-74.7%, votes in view, pop-up opens and closes, posting, votes and feedback, sandbox, nothing spills"
+   },
+   {
+    "command": "go run ./internal/testutil/seeded -port 18724, then Chrome --headless=new --screenshot of /reports/e004-look at 1920x960 and of #comments at 1536x640 and #feedback at 1280x900, and a Read of the look rig's dumped PNGs for reader, anonymous and owner states",
+    "outcome": "passed",
+    "note": "the real binary through its real entry point serves the 9.9 KB Look Notes report: frame 1824 px wide filling the screen, band under it, the comments sheet standing on the bottom edge with its right edge on the frame's. The process was stopped by its Id (taskkill /T)."
+   },
+   {
+    "command": "mutations of every fix obligation, one at a time with the file restored after each (helper .taad-scratch/mut/mutate.ps1)",
+    "outcome": "passed",
+    "note": "every one of O-022, O-023, O-024, O-025, O-027, O-028, O-029, O-031, O-050, O-051, O-052, O-053, O-054 and O-055 makes its named test exit 1"
+   }
+  ],
+  "deviations": [
+   "The planted fault '.comments > h2 { position: fixed; }' is '.comments .pop-head > h2 { position: fixed; }': in the redrawn markup the h2 is inside .pop-head, so the design's selector matches nothing.",
+   "The growing column items spell their zero basis `flex: 1 1 auto; block-size: 0` instead of `flex: 1 1 0`, so lintWrapTriggers and its corpus stay unchanged. The critique offered this as the alternative to rewriting the lint.",
+   "The frame rule carries no `flex`, `inline-size` or `block-size`: .sheet is a row flex container and the iframe is stretched to its height with `height: auto; min-height: min(24rem, 50svh)`. That stays inside the frame-prop lint, so frameAllowed is untouched.",
+   "The byline (.meta) is a wrapping flex row with a small column gap, so it breaks only between its author, date and link text runs and never inside the date, without changing the pinned markup.",
+   "O-009 is exercised by serving an empty /static/thread.js ('thread.js missing') and not by Emulation.setScriptExecutionDisabled, which would also stop the evaluations of the harness.",
+   "Finish line 7's mobile flag was read from the ledger (375x844 is mobile); TestNothingSpillsFromTheReadingScreen also runs the non-mobile 375x844, as O-029's text asked, to count the 15 px scrollbar against the 240 px minimum.",
+   "The chosen-vote style ([aria-pressed=true]) is not written: nothing sets aria-pressed (the design says not to), so it would be dead CSS.",
+   "No outside defect is worked around, so no settings checkbox or notice was added. The thread.js opener fills a platform gap (no declarative popover-on-:target), not a defect."
+  ],
+  "not_built": [
+   "Real-phone behaviour (dynamic toolbar, real touch scrolling, Firefox and Safari) is not measured here; it stays with N-505, N-507, N-509 and Q-052.",
+   "No Fitness op=check was run (no tool for it here). The two rules are single-quoted scalars, the lenient Go loader and the YAML scalar scan tests pass, and the rule_spellings corpus passes."
+  ],
+  "follow_ups": [
+   "After a click inside the sandboxed report frame focus is in the cross-origin frame, so Escape no longer reaches the page and cannot close an open pop-up (measured; the Close buttons and a click on the title still work). Worth a note for the designer.",
+   "Chrome draws a :focus-visible ring on the pop-up container when thread.js opens it at load (visible in the 1536x640 comments photograph). Decide whether a pop-up should show one.",
+   "The three templates I wrote (report, comments, feedback) and thread.js have LF endings while the rest of the working tree is CRLF; git normalises them, but a person may want them aligned.",
+   "A checks script under .taad/slices/SL-024/checks that reads E-016's finish bodies in place and runs them through -overlay (as I did by hand) would make the epic check repeatable before validate."
+  ],
+  "architecture": [
+   {
+    "block": "C-008",
+    "kind": "line",
+    "find": "with the like and comment counts, vote controls and the feedback box in a rail beside it on wide screens (below it on narrow ones) and the comments below",
+    "replace": "on a one-window-tall reading screen: the frame takes every pixel the header, the title line and the band leave, the like and comment counts and the vote controls sit in a band under it at every width, and the comments and the private feedback box are popover pop-ups that two buttons of that band open over the page",
+    "why": "report.html draws .stage > .sheet then .rail > section.votes with button.comment-count and button.feedback-opener (popovertarget), then the feedback and comments sections with popover=auto after .stage; site.css gives the one-viewport layout; TestReaderScreenFillsTheViewport measures it"
+   },
+   {
+    "block": "C-008",
+    "kind": "line",
+    "find": "A small amount of site-only JavaScript collapses and expands threads.",
+    "replace": "A small amount of site-only JavaScript collapses and expands threads and opens the pop-up that holds the target of a page address's fragment (thread.js reveal, on load and hashchange).",
+    "why": "internal/server/static/thread.js function reveal calls showPopover on the closest [popover] of the hash target; TestFragmentLandingsOpenTheirPopUp covers it"
+   },
+   {
+    "block": "C-007",
+    "kind": "line",
+    "find": "the sender is also told by a hidden 'Sent to the author.' note that the #feedback-sent fragment of the post-send 303 reveals",
+    "replace": "the sender is also told by a hidden 'Sent to the author.' note that the #feedback-sent fragment of the post-send 303 reveals inside the feedback pop-up that fragment opens (the box is a popover that the band's Private feedback button opens)",
+    "why": "feedback.html: section#feedback popover=auto holds p#feedback-sent; TestFeedbackPopUpOpensAndCloses checks the landing"
+   }
+  ],
+  "screens": [
+   {
+    "name": "Report",
+    "open": "/reports/e004-look"
+   },
+   {
+    "name": "Report",
+    "open": "/reports/e004-look",
+    "steps": [
+     "Sign in with GitHub",
+     "Continue as a reader"
+    ]
+   },
+   {
+    "name": "Report",
+    "open": "/reports/e004-look",
+    "steps": [
+     "Sign in with GitHub",
+     "Continue as the owner"
+    ]
+   },
+   {
+    "name": "Report",
+    "open": "/"
+   },
+   {
+    "name": "Comments",
+    "open": "/reports/e004-look#comments"
+   },
+   {
+    "name": "Comments",
+    "open": "/reports/e004-look",
+    "steps": [
+     "Sign in with GitHub",
+     "Continue as a reader",
+     "9 comments"
+    ]
+   },
+   {
+    "name": "Comments",
+    "open": "/reports/e004-look",
+    "steps": [
+     "Sign in with GitHub",
+     "Continue as the owner",
+     "9 comments"
+    ]
+   },
+   {
+    "name": "Comments",
+    "open": "/",
+    "steps": [
+     "Sign in with GitHub",
+     "Continue as a reader",
+     "9 comments"
+    ]
+   },
+   {
+    "name": "Private feedback",
+    "open": "/reports/e004-look#feedback"
+   },
+   {
+    "name": "Private feedback",
+    "open": "/reports/e004-look",
+    "steps": [
+     "Sign in with GitHub",
+     "Continue as a reader",
+     "Private feedback"
+    ]
+   }
+  ],
+  "app": {
+   "command": "go run ./internal/testutil/seeded -port {port}",
+   "url": "http://127.0.0.1:{port}/"
+  }
+ }
+}

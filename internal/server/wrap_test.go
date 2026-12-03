@@ -202,6 +202,8 @@ func TestSiteCSSHasAWrapTriggerOnEveryGrowingBox(t *testing.T) {
 	}
 	// The census: the rows of boxes the design wraps, each with the box that grows.
 	// A lint that read none of them would pass an empty file.
+	// The report sheet is no longer one of them: the reading screen stacks its stage at
+	// every width, so .ledger is the one wrapped row that is left (SL-024).
 	grew := 0
 	for _, r := range parseCSS(css) {
 		for _, d := range r.decls {
@@ -213,16 +215,16 @@ func TestSiteCSSHasAWrapTriggerOnEveryGrowingBox(t *testing.T) {
 			}
 		}
 	}
-	if grew < 2 {
-		t.Errorf("site.css has %d growing boxes of a wrapped row, want .sheet and .ledger", grew)
+	if grew < 1 {
+		t.Errorf("site.css has %d growing boxes of a wrapped row, want .ledger", grew)
 	}
-	// Taking the trigger out of the report sheet puts the finding back.
-	without := strings.Replace(css, "min-inline-size: 62%;", "", 1)
+	// Taking the trigger out of the reports ledger puts the finding back.
+	without := strings.Replace(css, "min-inline-size: 60%;", "", 1)
 	if without == css {
-		t.Fatal("site.css has no `min-inline-size: 62%;` to take out of .sheet")
+		t.Fatal("site.css has no `min-inline-size: 60%;` to take out of .ledger")
 	}
 	if len(lintWrapTriggers(without)) == 0 {
-		t.Error("the stylesheet without .sheet's min-inline-size is not flagged: the lint cannot fail")
+		t.Error("the stylesheet without .ledger's min-inline-size is not flagged: the lint cannot fail")
 	}
 }
 
@@ -303,16 +305,15 @@ func wrapProblems(t *testing.T, b *lookBrowser, w *lookWorld) []string {
 	admin := lookState{name: "owner admin", w: w, sid: w.owner, path: "/admin", adminNav: true}
 	adminReport := lookState{name: "owner admin report", w: w, sid: w.owner, path: "/admin/reports/x", adminNav: true}
 
-	for _, v := range append(append([]wrapView{}, phone...), narrow) {
+	// The reading screen stacks its report sheet above the reaction band at every width
+	// (the band is .rail), and the frame is the whole width of main's content in each.
+	for _, v := range append(append(append([]wrapView{}, phone...), narrow), wide) {
 		look(v, report)
 		out = append(out, b.stackProblems("reader report | "+v.name, ".stage > .sheet, .stage > .rail", 2, true)...)
-		// The frame itself is the whole width of the column once the stage has stacked.
-		if fr := b.boxes("iframe.report-frame"); len(fr) != 1 || fr[0].R-fr[0].L < b.content()-2 {
+		if fr := b.boxes("iframe.report-frame"); len(fr) != 1 || fr[0].R-fr[0].L < b.content()-2 || fr[0].R-fr[0].L > b.content()+2 {
 			out = append(out, fmt.Sprintf("reader report | %s: the report frame is %v, want the %.0f px of main's content", v.name, fr, b.content()))
 		}
 	}
-	look(wide, report)
-	out = append(out, b.stackProblems("reader report | "+wide.name, ".stage > .sheet, .stage > .rail", 2, false)...)
 
 	for _, v := range append(append([]wrapView{}, phone...), small) {
 		look(v, admin)
@@ -342,29 +343,24 @@ func TestWrappersStackWhereTheyShould(t *testing.T) {
 	}
 }
 
-// The measurement has to be able to fail: the stylesheet with the report sheet's
-// minimum taken out keeps the frame beside the rail at 960 px, where the design says it
-// stacks, and the measurement says so. (Chrome gives an iframe a minimum of its 300 px
-// default width, so at a phone width the stage stacks by accident; the stack point is
-// what the trigger decides, and 960 is just under it.)
+// The measurement has to be able to fail: the stylesheet with one rule put on the end
+// that sets the stage's boxes side by side (the layout the stage had before the reading
+// screen, when the rail stood beside the frame) is reported at 1280 px as a stage that
+// did not stack, and the frame as narrower than main's content.
 func TestWrapMeasurementSeesASqueezedFrame(t *testing.T) {
 	css, err := staticFS.ReadFile("static/site.css")
 	if err != nil {
 		t.Fatal(err)
 	}
-	without := bytes.Replace(css, []byte("min-inline-size: 62%;"), nil, 1)
-	if bytes.Equal(without, css) {
-		t.Fatal("site.css has no `min-inline-size: 62%;` to take out")
-	}
 	w := seedLook(t)
-	serveStylesheet(w.h, without)
+	serveStylesheet(w.h, append(append([]byte(nil), css...), []byte("\n.stage { flex-direction: row; }\n")...))
 	problems := wrapProblems(t, newLookBrowser(t), w)
 	squeezed := false
 	for _, p := range problems {
-		squeezed = squeezed || strings.Contains(p, "reader report | desktop 960") && strings.Contains(p, "did not stack")
+		squeezed = squeezed || strings.Contains(p, "reader report | desktop 1280") && strings.Contains(p, "did not stack")
 	}
-	t.Logf("%d problems without the sheet's minimum, among them %v", len(problems), problems[:min(len(problems), 3)])
+	t.Logf("%d problems with the stage's boxes side by side, among them %v", len(problems), problems[:min(len(problems), 3)])
 	if !squeezed {
-		t.Errorf("without min-inline-size on .sheet the stage is not reported beside the rail at 960 px (%d other problems): the measurement cannot fail", len(problems))
+		t.Errorf("with the stage's boxes side by side the stage is not reported unstacked at 1280 px (%d other problems): the measurement cannot fail", len(problems))
 	}
 }

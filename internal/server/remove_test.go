@@ -50,7 +50,9 @@ func (h *harness) chainOf(slug string, n int, sids ...string) []int64 {
 	return ids
 }
 
-var countRE = regexp.MustCompile(`<p class="comment-count">(\d+) (comments?)</p>`)
+// countRE reads the count from the element with class comment-count, whatever its
+// tag: the reader page draws it as the button that opens the comments.
+var countRE = regexp.MustCompile(`class="comment-count"[^>]*>(\d+) (comments?)<`)
 
 // countOn is the comment count a reader page prints, and its label.
 func countOn(t *testing.T, page string) (int, string) {
@@ -541,8 +543,11 @@ func TestCommentCount(t *testing.T) {
 			if m := regexp.MustCompile(`(?i)\b(\d+)\s*comments?\b`).FindAllStringSubmatch(page, -1); len(m) != 1 {
 				t.Errorf("%s: %d numbers beside a comments label: %q, want exactly one", name, len(m), m)
 			}
-			if !regexp.MustCompile(`class="likes">[^<]*</p>\s*<p class="comment-count">`).MatchString(page) {
-				t.Errorf("%s: the count does not follow the likes line in its own paragraph", name)
+			// The count sits in the band with the likes (section#votes), as the one
+			// control that opens the comments, and not in the thread it counts.
+			band := regexp.MustCompile(`(?s)<section class="votes" id="votes">.*?</section>`).FindString(page)
+			if !strings.Contains(band, `class="likes"`) || !regexp.MustCompile(`<button type="button" class="comment-count" popovertarget="comments">\d+ comments?</button>`).MatchString(band) {
+				t.Errorf("%s: the count is not the comments opener in the band beside the likes:\n%s", name, band)
 			}
 		}
 	}

@@ -254,7 +254,9 @@ func TestE004FoldAndFitInBrowser(t *testing.T) {
 	b := seedBody(t, p)
 
 	// ported:E42-437
-	tab.Navigate(p.Base + "/reports/" + b.a)
+	// The thread is the content of the comments pop-up (SL-024), so the fold is read inside it: the
+	// address names it and thread.js opens it, and the toggles of a closed pop-up are not drawn.
+	tab.Navigate(p.Base + "/reports/" + b.a + "#comments")
 	for _, cid := range []string{b.ids[0], b.side, b.under} {
 		var said string
 		// ported:E42-439
@@ -288,11 +290,23 @@ func TestE004FoldAndFitInBrowser(t *testing.T) {
 		mobile        bool
 	}{{360, 780, true}, {400, 860, true}, {1000, 900, false}} {
 		tab.Viewport(v.width, v.height, v.mobile)
-		for _, where := range []string{th.Branch, "/reports/" + th.Slug} {
+		for _, where := range []string{th.Branch, "/reports/" + th.Slug + "#comments"} {
 			tab.Navigate(p.Base + where)
 			tab.Eval(`document.querySelectorAll('details.reply').forEach(d => { d.open = true; })`, nil)
 			var wide [2]float64
 			tab.Eval(`[document.documentElement.scrollWidth, window.innerWidth]`, &wide)
+			// The report page's thread sits in the open comments pop-up, whose own overflow the document
+			// cannot see (a fixed box that scrolls inside itself adds nothing to scrollWidth), so the
+			// pop-up is read as well: it is open, it does not scroll sideways, and it lies inside the width.
+			if strings.HasSuffix(where, "#comments") {
+				var pop []float64
+				tab.Eval(`(() => { const p = document.querySelector('#comments:popover-open'); if (!p) return []; const r = p.getBoundingClientRect(); return [p.scrollWidth, p.clientWidth, r.left, r.right]; })()`, &pop)
+				if len(pop) != 4 {
+					t.Errorf("at %d px, %s did not open the comments pop-up: the thread was not measured", v.width, where)
+				} else if pop[0] > pop[1] || pop[2] < 0 || pop[3] > float64(v.width) {
+					t.Errorf("at %d px, the comments pop-up of %s scrolls sideways or sticks out: scrollWidth %v, clientWidth %v, from %v to %v", v.width, where, pop[0], pop[1], pop[2], pop[3])
+				}
+			}
 			t.Logf("%dpx %s: scrollWidth %v, innerWidth %v", v.width, where, wide[0], wide[1])
 			// against the width asked for, not innerWidth: a mobile page that overflows widens its own layout viewport
 			// ported:RE-221,RE-260

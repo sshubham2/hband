@@ -1,0 +1,433 @@
+{
+ "name": "Report",
+ "slug": "report",
+ "job": "Read one report, with its votes and the way into its comments and private feedback at hand",
+ "in_shell": true,
+ "where": "internal/server/templates/report.html (with the 'feedback' and 'comments' defines it calls, internal/server/templates/feedback.html and comments.html, whose pop-up looks belong to the Private feedback and Comments pages), drawn by internal/server/reader.go renderReader for GET /reports/{slug} (reportPage) and GET / (homePage, the newest report), inside the shell's page-start/page-end from internal/layout/templates/base.html, styled only by internal/server/static/site.css",
+ "purpose": "To read one report, in a frame that fills the window, with the votes in reach the whole time.",
+ "elements": [
+  {
+   "name": "The report",
+   "tier": "essential",
+   "when": "throughout",
+   "why": "Reading the report is why anyone opens the page. It is the author's own HTML in the script-free sandboxed frame from /raw/<slug>, and it gets every pixel the chrome leaves, across the column's whole width, for as long as the reader stays."
+  },
+  {
+   "name": "Thumbs up and Thumbs down",
+   "tier": "supporting",
+   "when": "throughout",
+   "why": "The author decided the votes stay in view while someone reads. A reader votes at any moment without leaving the report, so the thumbs sit in the band under the frame on every screen. They are quiet 36px neutral buttons that take one line, not space from the report."
+  },
+  {
+   "name": "Sign in to vote link",
+   "tier": "supporting",
+   "when": "throughout",
+   "why": "For a signed-out reader this link takes the place of the thumbs, in the same spot. It signs them in with GitHub and brings them back to this report (to / on the home page), so a reader who wants to vote gets there in one step."
+  },
+  {
+   "name": "Your vote and Take back my vote",
+   "tier": "supporting",
+   "when": "after",
+   "why": "Drawn only once the reader has voted. It says which thumb they chose and lets them withdraw it. It is said once, in words: the chosen button is not tinted as well."
+  },
+  {
+   "name": "Like count",
+   "tier": "optional",
+   "when": "after",
+   "why": "Decision: stays on screen, in the band. It is one short number beside the thumbs that a reader glances at around voting, and it costs no extra line."
+  },
+  {
+   "name": "Comments opener",
+   "tier": "supporting",
+   "when": "after",
+   "why": "Decision: the comment count stays on screen and becomes the button that opens the comments ('9 comments'). The conversation is usually read after the report, so it waits behind one click next to the votes, as SC-072 asks, instead of taking the page below the report."
+  },
+  {
+   "name": "Private feedback opener",
+   "tier": "optional",
+   "when": "rarely",
+   "why": "Decision: the feedback box (form, sent messages, author replies) moves behind a click. Few readers write privately to the author, and their list of letters grows without limit, so the box lives in its own pop-up, one click away from the band ('Private feedback')."
+  },
+  {
+   "name": "Report title",
+   "tier": "supporting",
+   "when": "throughout",
+   "why": "Decision: stays, shrunk to one compact 18–22px line. It names the report the reader is in, but the report carries its own big heading inside the frame, so the site title is wayfinding only. Its first line also stays uncovered while a pop-up is open, as the place a click closes it."
+  },
+  {
+   "name": "Byline",
+   "tier": "optional",
+   "when": "rarely",
+   "why": "Decision: the author, the publish date and 'Link to this report' stay as one muted line under the title. They answer who wrote it, when, and where to link to it, and are looked at once."
+  },
+  {
+   "name": "Site header",
+   "tier": "supporting",
+   "when": "rarely",
+   "why": "Decision: stays and shrinks to one 56px row on this screen. The brand leads home, 'All reports' leads to the archive, and the account controls sign in or out. 'Signed in as @login' is not drawn here: on a phone a long login wrapped the header to 133px, which the report needs more."
+  }
+ ],
+ "layout": "One window tall, nothing below. (1) The shell's header: one 56px --panel row with a hairline under it, the brand on the column's left edge and the nav ending on its right edge (48px in from 1280 up, 16px on phones). (2) The title line, 8–12px under the header: the h1 at --text-title (18px on phones, 22px from 1200), balanced over at most two lines, then the muted byline 2px under it. (3) The report frame, 8–12px under the byline: the iframe as a sheet with a hairline edge and 6px corners on the slate paper, the full width of the column (358px at 390, 1184 at 1280, 1440 at 1536, 1824 at 1920) and all the height left over (about 610, 716, 456 and 776px). It holds the eye: it is the only large shape, white (or the report's own page) against slate. (4) 8px under the frame, the reaction band, one 36px row on the paper with no card. At the left: '12 likes', then Thumbs up and Thumbs down (or 'Sign in to vote.'), then after a vote 'Your vote: thumbs up.' and 'Take back my vote'. At the right end: the two openers, '9 comments ⌃' and 'Private feedback ⌃'. Then main's 8–12px bottom padding and the window's edge. The comments and feedback sections come after the band in the markup but are closed pop-ups that take no room. When opened they rise from the window's bottom edge, which is the Comments and Private feedback pages' design.",
+ "uses": [
+  "Site header band",
+  "Brand",
+  "Link",
+  "Avatar",
+  "Primary button",
+  "Quiet button",
+  "Reading-screen title line",
+  "Report sheet and frame",
+  "Reaction band",
+  "Band button",
+  "Opener",
+  "Sign-in prompt link",
+  "Hint",
+  "Headings",
+  "Empty state"
+ ],
+ "states": [
+  {
+   "state": "signed out",
+   "shows": "The header has 'All reports' and the cobalt 'Sign in with GitHub'. The band reads '12 likes  Sign in to vote.' at the left, where 'Sign in to vote.' is a cobalt underlined link back to this report (to / on the home page), and '9 comments ⌃  Private feedback ⌃' at the right. One row on desktop, two on a phone."
+  },
+  {
+   "state": "signed in, not voted",
+   "shows": "The header has All reports, the 24px avatar and a quiet Sign out ('Signed in as' is not drawn). The band reads '12 likes', Thumbs up, Thumbs down, then the openers at the right. One row on desktop, two on a phone."
+  },
+  {
+   "state": "signed in, voted",
+   "shows": "The band adds 'Your vote: thumbs up.' and a quiet 'Take back my vote' after the thumbs. One row on desktop, three on a phone (reactions; your vote and Take back; openers). The frame keeps about 565px at 390x844 and 534 at 375x812."
+  },
+  {
+   "state": "owner",
+   "shows": "Like a signed-in reader, with 'Admin' before Sign out in the header. The header stays one row at 375. The feedback opener opens the pop-up that points to the report's admin page."
+  },
+  {
+   "state": "just voted (303 to #votes)",
+   "shows": "The same screen with the new vote line. Nothing moves, because the page has no scroll range and #votes is the band."
+  },
+  {
+   "state": "report longer than the frame",
+   "shows": "The report scrolls inside the frame by wheel, touch or keyboard once focused. The page itself never scrolls, so the title above and the band below stay put."
+  },
+  {
+   "state": "keyboard",
+   "shows": "Tab goes brand, All reports, the account controls, 'Link to this report', the frame, Thumbs up, Thumbs down, Take back my vote, '9 comments', 'Private feedback', in the order they are seen. Each focus shows the 2px cobalt ring at a 2px offset."
+  },
+  {
+   "state": "a pop-up open",
+   "shows": "The Comments or Private feedback page rises over this one from the bottom edge. The header and the title's first line stay uncovered above it. On desktop the left of the report and the votes stay visible and usable. Closing it leaves the frame and the scroll exactly as they were."
+  },
+  {
+   "state": "landing on #comments, #comment-<id>, #feedback or #feedback-sent",
+   "shows": "This screen, with thread.js opening the pop-up that holds the target. Without thread.js the pop-up stays closed and one click on the opener opens it."
+  },
+  {
+   "state": "long title (60 characters, or one unbroken string)",
+   "shows": "One line from 1280 up, two balanced lines at 375–390. An unbroken title breaks anywhere. The frame gives up the extra 22px and the band stays in view."
+  },
+  {
+   "state": "no comments, no likes",
+   "shows": "'0 likes' and '0 comments ⌃', drawn exactly like any count, as an invitation. Singular forms read '1 like' and '1 comment'."
+  },
+  {
+   "state": "byline gaps",
+   "shows": "With no author login, the byline starts at 'Published …'. With no publish date, it shows the author and 'Link to this report'."
+  },
+  {
+   "state": "dark",
+   "shows": "Navy paper and a --panel header. An unstyled report shows the browser's dark canvas inside the hairline; a report that sets its own colours shows them exactly as it would alone. Nothing in the chrome is pure red or green."
+  },
+  {
+   "state": "window shorter than the chrome plus the frame's floor",
+   "shows": "The frame stops at min(24rem, 50svh) and the page scrolls by the difference. The band is then the page's last thing, so it is still at the bottom whenever the report's top is in view."
+  },
+  {
+   "state": "empty (no reports yet, on /)",
+   "shows": "Not the reading screen. The display-size 'hband' h1 and the page-level empty card 'No reports yet.' on the page column, as today."
+  },
+  {
+   "state": "unavailable (503)",
+   "shows": "The 'hband' h1 and the empty card 'Reports cannot be shown right now. Try again in a moment.', as today."
+  },
+  {
+   "state": "home page / with a newest report",
+   "shows": "The same screen as /reports/<newest>. Signed out, its sign-in links return to /. For a signed-in viewer its bytes are identical to /reports/<newest>."
+  }
+ ],
+ "phone": "No breakpoints (site.css has no at-rules), so everything changes by wrapping and clamp(). The page is still exactly one window tall. The header stays one 56px row for every viewer, because 'Signed in as' is not drawn here. The title drops to 18px on one or two balanced lines, and the byline wraps at its separators onto two lines, never inside the date or the link. The frame is the full 358px column (343 at 375) and about 610px tall at 390x844. The band wraps by whole groups into two 36px rows (the reactions at the left; the two openers right-aligned under them), or three after a vote, so the thumbs sit at the bottom of the screen where a thumb rests. The pop-ups it opens become full-width bottom sheets (the Comments and Private feedback pages).",
+ "content": "Real size: one self-contained academic HTML report, typically 20–60 KB (the 61,744-byte 'long' report) and many screens tall, with sections, paragraphs, lists, tables and embedded figures. It scrolls inside the frame, which has the same size whatever the report's length. A title up to about 60 characters, or one unbroken string. The author's login and avatar, a publish date, and 'Link to this report'. Likes from 0 to hundreds and comment counts from 0 to hundreds, in tabular numerals. A signed-in reader with up to a 39-character login (not drawn on this screen), with or without a vote. The empty home has no report at all. What the pictures show: the staging seed's 'Look Notes' (e004-look), given a real report body by this slice (several h2 sections, paragraphs, a list and a table, taller than any frame), with its nine-level thread's comment count, viewed signed out, as the reader octocat, and as the owner report-author.",
+ "plan": [
+  {
+   "size": "phone",
+   "regions": [
+    {
+     "name": "the header",
+     "holds": "The brand, 'All reports' and 'Sign in with GitHub' (signed out), or the avatar, Admin for the owner and Sign out, in one 56px row.",
+     "serves": [
+      "Site header"
+     ],
+     "find": "header.site-header",
+     "share": 7
+    },
+    {
+     "name": "the title",
+     "holds": "The report title at 18px, one or two balanced lines.",
+     "serves": [
+      "Report title"
+     ],
+     "find": "main.reader > h1",
+     "share": 2
+    },
+    {
+     "name": "the byline",
+     "holds": "The author with a 24px avatar, the publish date and 'Link to this report', muted, wrapped at separators onto two lines.",
+     "serves": [
+      "Byline"
+     ],
+     "find": "main.reader > .meta",
+     "share": 5
+    },
+    {
+     "name": "the report frame",
+     "holds": "The sandboxed report, 358px wide and about 610px tall, scrolling inside itself.",
+     "serves": [
+      "The report"
+     ],
+     "find": "iframe.report-frame",
+     "share": 66
+    },
+    {
+     "name": "the reaction band",
+     "holds": "Two 36px rows: '12 likes' with Thumbs up and Thumbs down (or 'Sign in to vote.'), then '9 comments ⌃' and 'Private feedback ⌃' right-aligned. After a vote, a third row in the middle with 'Your vote' and 'Take back my vote'.",
+     "serves": [
+      "Thumbs up and Thumbs down",
+      "Sign in to vote link",
+      "Your vote and Take back my vote",
+      "Like count",
+      "Comments opener",
+      "Private feedback opener"
+     ],
+     "find": ".stage > .rail",
+     "share": 9
+    }
+   ],
+   "primary": "the report frame",
+   "focus": "The frame is the one large shape: the full column width and two thirds of the height. It is a white sheet in light, or the report's own page in dark, with a hairline on the slate paper, directly under an 18px title. The eye lands on the report's own first heading at the frame's top-left. The band below holds only quiet neutral buttons and a muted count, so nothing with a fill competes. It sits at the bottom of the screen, where the thumb rests.",
+   "primary_share": 66,
+   "blank_share": 2,
+   "blank_why": "Only the slivers beside the band's groups where they wrap: right of the reactions on the first row and left of the right-aligned openers on the second. Everything else is the frame or within 16px of it."
+  },
+  {
+   "size": "wide",
+   "regions": [
+    {
+     "name": "the header",
+     "holds": "One 56px row with the brand 48px in and the nav ending 48px from the right, over the frame's edges.",
+     "serves": [
+      "Site header"
+     ],
+     "find": "header.site-header",
+     "share": 6
+    },
+    {
+     "name": "the title",
+     "holds": "The report title at 22px on one line.",
+     "serves": [
+      "Report title"
+     ],
+     "find": "main.reader > h1",
+     "share": 3
+    },
+    {
+     "name": "the byline",
+     "holds": "Author, date and 'Link to this report' on one muted line.",
+     "serves": [
+      "Byline"
+     ],
+     "find": "main.reader > .meta",
+     "share": 2
+    },
+    {
+     "name": "the report frame",
+     "holds": "The sandboxed report, about 1184 by 716px.",
+     "serves": [
+      "The report"
+     ],
+     "find": "iframe.report-frame",
+     "share": 73
+    },
+    {
+     "name": "the reaction band",
+     "holds": "One 36px row: likes, the thumbs (or 'Sign in to vote.'), and after a vote 'Your vote' and Take back at the left; the two openers at the right end.",
+     "serves": [
+      "Thumbs up and Thumbs down",
+      "Sign in to vote link",
+      "Your vote and Take back my vote",
+      "Like count",
+      "Comments opener",
+      "Private feedback opener"
+     ],
+     "find": ".stage > .rail",
+     "share": 4
+    }
+   ],
+   "primary": "the report frame",
+   "focus": "The frame spans the whole column from the brand's edge to the last nav control's edge and nearly three quarters of the height. Its sheet and hairline are the strongest contrast on the page. The eye lands on the report's heading at its top-left, right under a 22px title line that reads as a caption, not a headline.",
+   "primary_share": 73,
+   "blank_share": 9,
+   "blank_why": "The 48px side margins that put the frame on the header's edges, the space to the right of a short title line, and the gap in the band between the reactions and the openers. All of it is left so the frame lines up with the header and the band reads as two ends of one instrument row."
+  },
+  {
+   "size": "laptop",
+   "regions": [
+    {
+     "name": "the header",
+     "holds": "One 56px row, inset 48px on --reading, over the 1440px frame.",
+     "serves": [
+      "Site header"
+     ],
+     "find": "header.site-header",
+     "share": 9
+    },
+    {
+     "name": "the title",
+     "holds": "The report title at 22px on one line.",
+     "serves": [
+      "Report title"
+     ],
+     "find": "main.reader > h1",
+     "share": 4
+    },
+    {
+     "name": "the byline",
+     "holds": "Author, date and 'Link to this report' on one muted line.",
+     "serves": [
+      "Byline"
+     ],
+     "find": "main.reader > .meta",
+     "share": 3
+    },
+    {
+     "name": "the report frame",
+     "holds": "The sandboxed report, about 1440 by 456px, scrolling inside itself.",
+     "serves": [
+      "The report"
+     ],
+     "find": "iframe.report-frame",
+     "share": 66
+    },
+    {
+     "name": "the reaction band",
+     "holds": "One 36px row: reactions at the left, the two openers at the right end.",
+     "serves": [
+      "Thumbs up and Thumbs down",
+      "Sign in to vote link",
+      "Your vote and Take back my vote",
+      "Like count",
+      "Comments opener",
+      "Private feedback opener"
+     ],
+     "find": ".stage > .rail",
+     "share": 5
+    }
+   ],
+   "primary": "the report frame",
+   "focus": "On this short, wide window every chrome line is held to its minimum (about 184px in all), so the frame takes two thirds of the screen across 1440px. The eye lands on the report's heading at its top-left. The band is a single thin line at the bottom edge.",
+   "primary_share": 66,
+   "blank_share": 10,
+   "blank_why": "The right of the one-line title and byline, the middle of the band between its two groups, and the 32px outer margins. Nothing is added to fill them: on a short window, height goes to the report, not to more chrome."
+  },
+  {
+   "size": "large",
+   "regions": [
+    {
+     "name": "the header",
+     "holds": "One 56px row, inset 48px on --reading.",
+     "serves": [
+      "Site header"
+     ],
+     "find": "header.site-header",
+     "share": 6
+    },
+    {
+     "name": "the title",
+     "holds": "The report title at 22px on one line.",
+     "serves": [
+      "Report title"
+     ],
+     "find": "main.reader > h1",
+     "share": 3
+    },
+    {
+     "name": "the byline",
+     "holds": "Author, date and 'Link to this report' on one muted line.",
+     "serves": [
+      "Byline"
+     ],
+     "find": "main.reader > .meta",
+     "share": 2
+    },
+    {
+     "name": "the report frame",
+     "holds": "The sandboxed report, about 1824 by 776px; the report's own measure decides its line length inside.",
+     "serves": [
+      "The report"
+     ],
+     "find": "iframe.report-frame",
+     "share": 76
+    },
+    {
+     "name": "the reaction band",
+     "holds": "One 36px row: reactions at the left, the two openers at the right end.",
+     "serves": [
+      "Thumbs up and Thumbs down",
+      "Sign in to vote link",
+      "Your vote and Take back my vote",
+      "Like count",
+      "Comments opener",
+      "Private feedback opener"
+     ],
+     "find": ".stage > .rail",
+     "share": 4
+    }
+   ],
+   "primary": "the report frame",
+   "focus": "A big window adds only to the report: the frame grows to three quarters of the screen while the chrome stays the same 184px. No pane is added beside it. The eye lands on the report's heading inside the sheet.",
+   "primary_share": 76,
+   "blank_share": 7,
+   "blank_why": "The right of the title line and the middle of the band, which grow with the width. The 48px edges keep the frame on the header's lines."
+  }
+ ],
+ "for_the_builder": [
+  "1. Start from the foundation and shell as the look's steps build them: the tokens --reading, --band-h, --space-screen, --text-title and --popup (each also in nonColourTokens); the two guards '[hidden]:not(:target)' and '[popover]:not(:popover-open)', both display none !important; the components Reaction band, Band button, Quiet button, Opener, Sign-in prompt link, Reading-screen title line and Report sheet and frame; and the header's reading-screen rules (.who display none under body:has(> main.reader > .stage), and padding-inline max(1rem, (100% - var(--reading)) / 2 + 1rem)). If any of these is missing when you reach this page, write it exactly as the look gives it first.",
+  "2. internal/server/templates/report.html, found branch only. The empty and unavailable branches keep their bytes. Keep `<h1>{{.Report.Title}}</h1>` and the p.meta line byte for byte, adjacent, with no wrapper. Keep div.stage > div.sheet > the iframe exactly as it is (class report-frame, sandbox 'allow-popups allow-popups-to-escape-sandbox', referrerpolicy, src /raw/{{.Report.Slug}}, title, width=\"100%\", height=\"800\"). Then div.rail > section.votes#votes holding, in this DOM order: `<p class=\"likes\">N like(s)</p>`. Signed in: today's p.your-vote lines, then today's vote form with its three buttons unchanged (type=submit name=vote value=up|down|none). Signed out: `<a class=\"vote-hint\" href=\"/auth/github/login?next={{.SignInNext}}\">Sign in to vote.</a>` as a direct child of the section. Then `<div class=\"openers\"><button type=\"button\" class=\"comment-count\" popovertarget=\"comments\">{{.CommentCount}} comment(s)</button><button type=\"button\" class=\"feedback-opener\" popovertarget=\"feedback\">Private feedback</button></div>` as the section's last child. Close the section, .rail and .stage. Only then call {{template \"feedback\" .}} and {{template \"comments\" .}}, so the DOM order is #votes < #feedback < #comments and neither pop-up sits inside .rail. Do not add aria-pressed to the chosen vote: the 'Your vote' line says it once. Add no inline style, no style attribute and no <script>. Every per-page byte (the sign-in links' next) appears only for signed-out viewers.",
+  "3. site.css, the reading screen. Hook it only on a found report, so All reports, the branch page and the empty or unavailable home keep their layouts. Rules: body:has(> main.reader > .stage) { display: flex; flex-direction: column; min-block-size: 100svh } with the header flex none. main.reader:has(> .stage) { flex: 1 1 auto; display: flex; flex-direction: column; inline-size: 100%; max-width: var(--reading); padding: var(--space-screen) 1rem } (do not re-declare the base margin 0 auto). Its h1 and .meta are flex none: h1 --text-title, weight 700, line-height 1.25, letter-spacing -0.01em, margin 0, max-width none, text-wrap balance, overflow-wrap anywhere; .meta margin .125rem 0 0, --text-sm, --leading-tight, --ink-muted. .stage { flex: 1 1 0; min-block-size: 0; display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: .5rem; margin-top: var(--space-screen) }. .sheet { flex: 1 1 0; min-block-size: min(24rem, 50svh); min-inline-size: 0; display: flex; flex-direction: column }. .report-frame { flex: 1 1 0; inline-size: 100%; block-size: auto; min-block-size: min(24rem, 50svh); margin: 0 }. .rail { flex: none; margin: 0; min-width: 0 }. Replace, rather than add beside, the side-by-side rules at site.css:196-199: .stage's wrap, align-items flex-start and 1.5rem 2rem gap; .sheet's flex 999 and min-inline-size 62%; .rail's flex 1 1 var(--rail) column; .report-frame's height max(24rem, 100vh - 15rem). Left in place, any of them squeezes or shortens the frame. Spell no fixed, sticky or overflow value anywhere.",
+  "4. site.css, the band (the look's Reaction band). Take .votes out of the Card binding (site.css:146-148). Rules: .votes { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0; padding: 0; font-variant-numeric: tabular-nums }; .votes .likes { margin: 0; font-size: var(--text-md); font-weight: 600; color: var(--ink); white-space: nowrap }; .votes > form { display: contents }. The vote buttons are Band buttons (min-height var(--band-h), padding 0 .75rem, nowrap, flex none, neutral fill and --edge border). .your-vote { order: 1; margin: 0; --text-sm; --ink-muted; nowrap }. .votes button[value='none'] { order: 1 } as a Quiet button at min-height --band-h. .openers { order: 2; display: flex; flex-wrap: nowrap; gap: .5rem; margin-inline-start: auto }, holding two Openers: Band buttons with the ::after up chevron (.4em square, 2px right and bottom borders in currentColor, rotate(-135deg), margin-left .5rem, translateY(.15em)). a.vote-hint is the Sign-in prompt link in the band: --anchor, --text-sm, weight 600, 1px underline at .2em, inline-flex, align-items center, min-height --band-h, nowrap. It must not take the Hint's muted colour. Delete the old '.comment-count::before' middle dot and the .votes > form flex-basis 100% row (site.css:206-209). Only text and the Take back button carry order, so focus follows what is seen.",
+  "5. Keep the old in-flow comments rules from reaching the pop-up: 'main.reader > .comments' (site.css:231, max-width --measure and margin-top --space-section) must match only the branch page's thread. On this screen #comments is the Comments page's pop-up, and that margin-top would unhook it from the window's bottom edge. The pop-ups' own look, popover attributes, Close buttons and the thread.js fragment opener are the Comments and Private feedback pages' steps. This page needs only that ThreadScript keeps loading thread.js and that the openers' popovertarget ids (comments, feedback) match those sections.",
+  "6. Give the photographed report real content. internal/testutil/program/thread.go DeepThread publishes e004-look 'Look Notes' (slug and title unchanged) with a real academic body: an h1, several h2 sections of paragraphs, a bulleted list and a table of figures. Make it at least three frame-heights tall at 1920x960, so it visibly scrolls inside the frame. Style it inline in a <style> block: a body measure of about 46rem centred, the system font, and its own explicit page and text colours (e.g. white page, near-black ink), so it reads the same in the dark pictures. No script, no external font, image or link (the look's browser is offline).",
+  "7. Name these screens for the pictures, each at phone, wide, laptop and large: /reports/e004-look and / signed out, signed in through the stand-in's 'Continue as a reader' (octocat, who has not voted), and through 'Continue as the owner'. The seed already supplies the likes, the nine-level thread's count and octocat's letters. The planned frame shares (66% phone, 73% wide, 66% laptop, 76% large) are for these unvoted viewers. The voted reader's three-row band is held by the tests, not the pictures.",
+  "8. Rewrite the pins that stood for the old markup into the behaviour they guarded, as the code design lists. vote_test.go:122 (an anonymous viewer gets 'Sign in to vote.' inside a link to /auth/github/login with next=/reports/<slug>, and no vote form). remove_test.go countRE (:53) and the likes-then-count regexp (:544). showall_test.go printedCount (:271). The seeded countRE: read the count from the element with class comment-count, whatever its tag. wrap_test's stack check now requires .stage > .sheet, .stage > .rail stacked at every width with the frame filling main's content width. Leave vote_test.go:66's `value=\"up\">Thumbs up</button>` true by keeping the buttons' bytes.",
+  "9. Check before handing over. go test -count=1 -run ^TestReaderPageFrameFillsScreenAndVotesStayInView$ ./internal/server must exit 0. The design's reading-screen tests (TestReaderScreenFillsTheViewport, TestReaderScreenVotesStayInReach, TestReaderPagesShareOneLayout) must pass, and so must go test -count=1 ./... In a browser at 390x844, 1280x900, 1536x640 and 1920x960, light and dark, signed out and as a reader, confirm: document.documentElement.scrollHeight <= innerHeight + 1 (no scrollbar, so the 390 picture keeps its full width); the frame's width equals main's content width with its left edge at 48px from 1280 up; the band is one row on desktop and two on a phone; the header is one row."
+ ],
+ "limits": [
+  {
+   "limit": "The look keeps the header as its own 56px band on every page and puts the reading screen's title and byline on their own line under it. Together that is about 104px, 16% of a 1536x640 window.",
+   "costs": "On the short, wide laptop the report gets 456 of 640px of height (67%), so a reader there scrolls the report inside its frame more often than they would need to.",
+   "would": "From about 1100px of window width, set the title and byline into the header row between the brand and the nav, as one 56px band. The frame would get about 500px at 1536x640 (about 75%). Phones keep the separate title line.",
+   "fixed_by": "look",
+   "element": ""
+  },
+  {
+   "limit": "TestReaderPagesShareOneLayout (lesson #950) requires a signed-in viewer's / and /reports/<newest> to be byte-identical. So the byline's 'Link to this report' is drawn on /reports/<slug> too, where it links to the page already open.",
+   "costs": "On a phone it pushes the byline onto a second line, about 20px of height the report frame does not get, for an address the browser's address bar already shows.",
+   "would": "Draw 'Link to this report' only on /, where it is the way to the report's own address, and drop it from /reports/<slug>.",
+   "fixed_by": "design",
+   "element": ""
+  }
+ ],
+ "worked_out_by": {
+  "slice": "SL-024",
+  "at": "2026-12-03T14:27:33.962Z"
+ }
+}

@@ -201,6 +201,51 @@ func TestThreadFitsPhoneWidth(t *testing.T) {
 		t.Errorf("a comment at level %d (the cap) has %.0f px at %.0f px, want at least %.0f: %d levels of %.0f px indent and a gutter of %.0f px",
 			threadDepthCap, body, viewport, minBody, threadDepthCap-1, indent, gutter)
 	}
+	// The report page's thread is the content of the comments pop-up, not of main: its
+	// gutter is the pop-up's own padding and border (the rule replaces the browser's
+	// medium border and .25em padding with literals), plus the 15 px scrollbar that a
+	// non-mobile browser draws on the pop-up's own scroll, and its width is
+	// inline-size: min(100%, var(--popup)), with --popup a length of at least the
+	// viewport, so the pop-up is as wide as the viewport at 360.
+	const scrollbar = 15.0
+	pm := regexp.MustCompile(`(?m)^\[popover\] \{([^}]*)\}`).FindStringSubmatch(css)
+	if pm == nil {
+		t.Fatal("site.css has no `[popover] { ... }` rule: the comments pop-up's gutter is not being read")
+	}
+	var kept, inline []string
+	for _, d := range strings.Split(pm[1], ";") {
+		name, value, ok := strings.Cut(d, ":")
+		if !ok {
+			continue
+		}
+		name, value = strings.ToLower(strings.TrimSpace(name)), strings.TrimSpace(value)
+		switch name {
+		case "padding", "border":
+			kept = append(kept, name+": "+value)
+		case "inline-size":
+			inline = append(inline, value)
+		}
+	}
+	if len(inline) != 1 || inline[0] != "min(100%, var(--popup))" {
+		t.Errorf("[popover] has inline-size %q, want one `min(100%%, var(--popup))`: the model reads that the pop-up is as wide as the viewport at %.0f px", inline, viewport)
+	}
+	popup := regexp.MustCompile(`--popup:\s*([0-9.]+)rem;`).FindStringSubmatch(css)
+	if popup == nil {
+		t.Fatal(":root has no --popup in rem")
+	}
+	if px, _ := strconv.ParseFloat(popup[1], 64); px*16 < viewport {
+		t.Errorf("--popup is %.0f px, narrower than the %.0f px viewport: the pop-up would be narrower than the model assumes", px*16, viewport)
+	}
+	pbox := boxOf(t, "[popover]", strings.Join(kept, ";"))
+	popGutter := pbox["padding-left"] + pbox["padding-right"] + pbox["border-left"] + pbox["border-right"] + scrollbar
+	if pbox["padding-left"] == 0 || pbox["border-left"] == 0 {
+		t.Fatalf("read a pop-up padding of %vpx and border of %vpx: the browser's own medium border and padding would be counted, not the literals", pbox["padding-left"], pbox["border-left"])
+	}
+	popBody := viewport - popGutter - float64(threadDepthCap-1)*indent
+	t.Logf("a comment at level %d has %.0f px inside the comments pop-up at %.0f px (gutter %.0f px with a %.0f px scrollbar)", threadDepthCap, popBody, viewport, popGutter, scrollbar)
+	if popBody < minBody {
+		t.Errorf("a comment at level %d (the cap) has %.0f px inside the comments pop-up at %.0f px, want at least %.0f", threadDepthCap, popBody, viewport, minBody)
+	}
 	// What has to fit in that width: a login is one unbreakable word, and a flex
 	// item's minimum width is its longest word unless it may break anywhere.
 	login := regexp.MustCompile(`(?m)^\.login \{([^}]*)\}`).FindStringSubmatch(css)

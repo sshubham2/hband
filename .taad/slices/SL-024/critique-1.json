@@ -1,0 +1,223 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-024",
+ "stage": "critique",
+ "attempt": 1,
+ "at": "2026-12-03T12:40:14.179Z",
+ "head": "0365d8462ee772cf281e38573d17abdb0264583f",
+ "run_id": 12731,
+ "summary": "The core holds up against the tree and the web. A one-screen remainder layout fixes readings A–D by construction. popover=\"auto\" on the existing sections keeps every landing id. reveal() passes the static/** fitness rule. Every existing pin the design names is where it says. On the web, the recalled UA [popover] rules check out: position fixed, inset 0, fit-content, border solid, padding 0.25em, overflow auto, Canvas/CanvasText (csswg-drafts#10258 quotes them verbatim). It is also confirmed that an author display rule defeats the closed state.\n\nThree things will cost a lap:\n- **Blank frame in the photographs (M1).** The photographed reading screen will be about 60% blank frame. The staging report is only `<h1>Look Notes</h1>`, and lesson #1027 says the engine marks such a region 'shows nothing'. A note in the design contract does not stop that measurement.\n- **1536x640 budget has no fallback (M2).** It is the tightest budget, 183 px. Today's header, title and byline alone measure 191.5 px there, before the dock is added. The design's only fallback, edge to edge, applies only below 560 px.\n- **`main` shrinks at desktop (M3).** The body column flex specified keeps main's `margin: 0 auto`. In a column flexbox that shrinks main to its content width at desktop, so the frame narrows and finish line 1 fails at 1280 and 1536. The fallback the design names for this risk (height:100dvh) does not touch width.\n\nSmaller items:\n- The new architecture rule has no (?i). It also misses invalid values: per the spec, `popover=\"true\"` and any other invalid value are the Manual state.\n- 'Closed popover stays undisplayed' depends on nobody writing a display rule on the section.\n- The #feedback-sent look state keeps capped:true with the comments closed, so its width check finds no comment at the depth cap and fails.\n- The Escape check (would_force_resynthesis) has no harness helper. A synthetic, untrusted Escape never closes a popover.\n- Light dismiss lets the closing tap through to whatever is under it. The 'strip of page' close option puts that tap over the Sign out button, vote buttons or brand link.\n- Finish line 7 has no in-slice mirror at 375x844.\n\nThe finish-test bodies are only in the ledger, and these tools cannot read them in place. So whether line 2's 'scrolled to the frame's top' step tolerates a page that cannot scroll is not verified here.",
+ "payload": {
+  "status": "complete",
+  "verdict": "needs-fixes",
+  "summary": "The core holds up against the tree and the web. A one-screen remainder layout fixes readings A–D by construction. popover=\"auto\" on the existing sections keeps every landing id. reveal() passes the static/** fitness rule. Every existing pin the design names is where it says. On the web, the recalled UA [popover] rules check out: position fixed, inset 0, fit-content, border solid, padding 0.25em, overflow auto, Canvas/CanvasText (csswg-drafts#10258 quotes them verbatim). It is also confirmed that an author display rule defeats the closed state.\n\nThree things will cost a lap:\n- **Blank frame in the photographs (M1).** The photographed reading screen will be about 60% blank frame. The staging report is only `<h1>Look Notes</h1>`, and lesson #1027 says the engine marks such a region 'shows nothing'. A note in the design contract does not stop that measurement.\n- **1536x640 budget has no fallback (M2).** It is the tightest budget, 183 px. Today's header, title and byline alone measure 191.5 px there, before the dock is added. The design's only fallback, edge to edge, applies only below 560 px.\n- **`main` shrinks at desktop (M3).** The body column flex specified keeps main's `margin: 0 auto`. In a column flexbox that shrinks main to its content width at desktop, so the frame narrows and finish line 1 fails at 1280 and 1536. The fallback the design names for this risk (height:100dvh) does not touch width.\n\nSmaller items:\n- The new architecture rule has no (?i). It also misses invalid values: per the spec, `popover=\"true\"` and any other invalid value are the Manual state.\n- 'Closed popover stays undisplayed' depends on nobody writing a display rule on the section.\n- The #feedback-sent look state keeps capped:true with the comments closed, so its width check finds no comment at the depth cap and fails.\n- The Escape check (would_force_resynthesis) has no harness helper. A synthetic, untrusted Escape never closes a popover.\n- Light dismiss lets the closing tap through to whatever is under it. The 'strip of page' close option puts that tap over the Sign out button, vote buttons or brand link.\n- Finish line 7 has no in-slice mirror at 375x844.\n\nThe finish-test bodies are only in the ledger, and these tools cannot read them in place. So whether line 2's 'scrolled to the frame's top' step tolerates a page that cannot scroll is not verified here.",
+  "findings": [
+   {
+    "id": "M1",
+    "severity": "major",
+    "dimension": "unfounded-assumptions",
+    "nature": "defect",
+    "claim": "The design makes the report frame at least 60% of every photographed reading screen, but the report the engine photographs (the staging seed's e004-look) is a page holding only a one-word heading. The design's answer is a note in the ui contract ('a mostly blank frame there is the report's content, not the layout (#1027)'). That misreads lesson #1027. The lesson says the engine's frontend designer mechanically marks a region 'shows nothing' when under 10% of its 16 px cells hold content, and that such a screen 'can never pass. Expect validate halt otherwise.' A contract sentence does not change that measurement. The frame region at 375 or 1280 with a single 'Look Notes' h1 is well under 10% filled. So the as-loaded reading screen, the home page and every pop-up state photographed over the frame are at risk of a validate halt.",
+    "evidence": "internal/testutil/program/thread.go:34-35 publishes e004-look with body <h1>Look Notes</h1> only; lesson #1027 (SL-022); design contract 'Reading screen' notes and screen 'Report page ... as it loads'",
+    "file": "internal/testutil/program/thread.go",
+    "line": 35,
+    "quote": {
+     "path": "internal/testutil/program/thread.go",
+     "line": 35,
+     "text": "\"<!doctype html><html><head><title>Look Notes</title></head><body><h1>Look Notes</h1></body></html>\")"
+    },
+    "fix": "Plan the photographed reading screens by content. Give the frame a report that fills it: either DeepThread's Publish body gains real paragraphs and a table, or the seed publishes an older long report and the build names that slug for the as-loaded photographs. Check the pins first: internal/testutil/seeded/main_test.go:144 expects / to frame e004-look, so a newer report there would break it, and any ported or E-016 test that reads e004-look's raw body must still pass. Or name the screen's regions by content so the frame is not judged as an empty layout region."
+   },
+   {
+    "id": "M2",
+    "severity": "major",
+    "dimension": "unfounded-assumptions",
+    "nature": "defect",
+    "claim": "The 1536x640 chrome budget (183 px) is the tightest the design sets, and it has no fallback. The only lever the design pre-authorises, edge to edge, applies only below about 560 px. Today, with the dock still in the rail beside the frame, the investigation measured the frame top at y 191.5 at 1536x640. So the header, padding, h1 and byline already exceed the budget before the dock joins the vertical stack. The header is kept whole (min-height 3.5rem plus a 1 px border, 57 px). That leaves at most 126 px for padding, title, byline, the dock and the gaps. The existing rules the design does not mention overshoot that: main.reader padding-top 2rem at 1536, .meta margin var(--space-head) of 1.5rem, the .votes panel box (padding var(--panel-pad) of 20 px plus a border, site.css:146), and '.votes > form { flex-basis: 100% }', which forces the vote buttons onto a second row. Together they give roughly 230–275 px. The design leaves 'element order and look' to the frontend designer and states only a target of 160.",
+    "evidence": "Investigation reading A: '1536x640: frame 944.1x400 at y 191.5, share 38.4%'. Design key_decisions: 'Only if the in-slice measurement still finds a signed-in 375x844 share under 60% ... may the frame run edge to edge below about 560 px'. site.css:146, 186, 189, 193, 208.",
+    "file": "internal/server/static/site.css",
+    "line": 208,
+    "quote": {
+     "path": "internal/server/static/site.css",
+     "line": 208,
+     "text": ".votes > form { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: var(--space-2); margin: var(--space-2) 0 0; }"
+    },
+    "fix": "Name in the design what the 183 px budget forces on wide, short screens: on the reading screen the dock is one row of controls with no panel padding or border, the vote form loses flex-basis 100%, main.reader's top padding and the .meta margin shrink, or the identity line and the dock share one wrapping row. Also name a measured fallback that applies at 1536x640 (for example the dock beside the identity line), not only below 560 px."
+   },
+   {
+    "id": "M3",
+    "severity": "major",
+    "dimension": "unfounded-assumptions",
+    "nature": "defect",
+    "claim": "The design makes the body a column flex container on the reading screen. It also keeps main in 'the --page column', which is max-width var(--page) with margin 0 auto. In a column flexbox, a flex item with auto inline margins is not stretched: align-self: stretch is skipped when cross-axis margins are auto, so main is sized to fit its content. main's max-content width there is set by the dock row or the byline, roughly 600–800 px. The iframe's percentage width contributes only its 300 px default object size. So at 1280 and 1536 the frame would be far narrower than the 1184 and 1312 px the budgets were solved for, and finish line 1's 60% fails for every viewer. The design's must-verify list and decidable disagreement 2 frame the risk as height only, and the fallback named there (height:100dvh on body) does not touch width.",
+    "evidence": "design key_decisions[0] 'a body column of min-height 100dvh ... through a hook'; component 'Reading screen': 'main keeps its literal 1rem inline padding and the --page column'; outside_claims[4] (flex remainder) checks only height. CSS Flexbox §9.4 step 11 (stretch applies only when neither cross-axis margin is auto).",
+    "file": "internal/server/static/site.css",
+    "line": 186,
+    "quote": {
+     "path": "internal/server/static/site.css",
+     "line": 186,
+     "text": "main { max-width: var(--page); margin: 0 auto; padding: 1.5rem 1rem 4rem; }"
+    },
+    "fix": "In the reading-screen hook, give main inline-size: 100% (max-width and the auto margins still centre it), or centre it with align-self rather than auto margins. Add 'frame width equals main's content width at 1280 and 1536' to TestReaderScreenFrameCoversTheScreen, so a width collapse is reported as one and not mistaken for a chrome-budget miss."
+   },
+   {
+    "id": "m1",
+    "severity": "minor",
+    "dimension": "cross-cutting-conformance",
+    "nature": "defect",
+    "claim": "The architecture rule the design added (already written into .taad/fitness.yaml) misses members of the class it names. (1) It has no (?i), and popover is an HTML enumerated attribute whose keywords match case-insensitively, so popover=\"Manual\" is manual. Every sibling HTML-template rule carries (?i) (fitness.yaml:153, 611), and lesson #1028 records this exact miss. (2) The spec's invalid-value default for popover is the Manual state, so popover=\"true\" or popover=\"automatic\" is a manual popover the pattern never sees. (3) Its files glob covers templates only, so a static script setting el.popover = 'manual' is outside it.",
+    "evidence": "https://html.spec.whatwg.org/dev/popover.html: 'its invalid value default is the Manual state'; whatpr.org/html/9029: 'The popover attribute's invalid value default is the manual state'. .taad/fitness.yaml:647-650.",
+    "file": ".taad/fitness.yaml",
+    "line": 650,
+    "quote": {
+     "path": ".taad/fitness.yaml",
+     "line": 650,
+     "text": "\\bpopover\\s*=\\s*[\"']?(manual|hint)\\b"
+    },
+    "fix": "Close the class structurally rather than by spelling. In TestCommentsPopUpOpensAndCloses (or the look probe), assert that every [popover] element on the rendered reading pages has IDL el.popover === 'auto'. That property reflects the state the browser actually computed, including invalid values and casing. Add (?i) to the regex to match its siblings, name the remaining hole (script writes) in the rule's because text, and stop there (#939, #1008)."
+   },
+   {
+    "id": "m2",
+    "severity": "minor",
+    "dimension": "under-engineering",
+    "nature": "extra",
+    "claim": "'Only a :popover-open selector may set its display' is an invariant every later site.css edit has to remember. Any author display declaration on section.comments or section.feedback beats the UA rule [popover]:not(:popover-open) { display:none }. The closed pop-up would then be drawn permanently as a fixed, centred box over the frame. A frontend designer laying out the pop-up's heading and Close in a row would naturally write '.feedback { display: flex }'. The in-slice tests would catch it, but the stylesheet already has the one-line pattern that makes this mistake impossible to write.",
+    "evidence": "cssisawesome.com/blog/the-popover-attributes-invisible-ua-stylesheet: 'any author declaration beats any UA declaration ... a permanently open menu'; design component 'Comments pop-up': 'only a :popover-open selector may set its display'.",
+    "file": "internal/server/static/site.css",
+    "line": 60,
+    "quote": {
+     "path": "internal/server/static/site.css",
+     "line": 60,
+     "text": "[hidden]:not(:target) { display: none !important; }"
+    },
+    "fix": "Add '[popover]:not(:popover-open) { display: none !important; }' to site.css beside the existing [hidden] guard. Then a display rule on the section can only take effect while it is open."
+   },
+   {
+    "id": "m3",
+    "severity": "minor",
+    "dimension": "contract-gaps",
+    "nature": "defect",
+    "claim": "The look-rig plan moves 'capped' from the as-loaded report and home states to the new #comments states. It says nothing about the existing #feedback-sent state, which is also capped. Under the design that URL opens the feedback pop-up and leaves the comments pop-up closed (display:none). The probe then finds no visible comment body at the depth cap (atCap 0), and record() files 'thread-width: no comment body at depth 5 on the page' for that state at phone 375 in both schemes.",
+    "evidence": "look_test.go:513 (capped: true on #feedback-sent); look_test.go:591-594 (capped && mobile requires atCap >= 1); probe.js:214-215 counts only visible .comment .body",
+    "file": "internal/server/look_test.go",
+    "line": 513,
+    "quote": {
+     "path": "internal/server/look_test.go",
+     "line": 513,
+     "text": "{name: \"reader report after sending feedback\", w: w, sid: w.reader, path: \"/reports/x#feedback-sent\", scripts: 1, capped: true},"
+    },
+    "fix": "Include the #feedback-sent state in the plan: drop capped from it, as for the as-loaded report states, and keep its planted fault ('the list of own letters over the note that was sent') firing inside the open feedback pop-up."
+   },
+   {
+    "id": "m4",
+    "severity": "minor",
+    "dimension": "test-coverage",
+    "nature": "required",
+    "claim": "Decidable disagreement 1 (does popover=auto close on Escape and on a pointer under CDP in Chrome 158) is marked would_force_resynthesis=true and is settled only by the builder's TestCommentsPopUpOpensAndCloses. The headless Tab has no key or mouse helper (Call, Viewport, Submit, Navigate, Eval only), so the builder writes the input by hand. Chromium's close watcher acts only on a trusted Escape. An Escape dispatched from page script through Eval (dispatchEvent of a KeyboardEvent) is untrusted and never closes the pop-up. That would read as 'popover fails Escape' and trigger a resynthesis for a harness reason. Likewise, light dismiss needs real pointer events, so an el.click() on body proves nothing.",
+    "evidence": "https://github.com/webdriverio/desktop-mobile/issues/612: 'Chromium's CloseWatcher only initiates a close request for a trusted Es[cape]'; internal/testutil/headless/devtools.go exposes only Call/Viewport/Submit/Navigate/Eval",
+    "file": "internal/testutil/headless/devtools.go",
+    "line": 313,
+    "quote": {
+     "path": "internal/testutil/headless/devtools.go",
+     "line": 313,
+     "text": "func (tab *Tab) Eval(expr string, out any) {"
+    },
+    "fix": "Specify the input in the design: Escape as Input.dispatchKeyEvent rawKeyDown then keyUp with key 'Escape', code 'Escape', windowsVirtualKeyCode 27; clicks as Input.dispatchMouseEvent mousePressed and mouseReleased (button left, clickCount 1). Add a positive control: a document keydown listener records isTrusted and keyCode 27. Only a failure with that control passing counts as evidence against popover."
+   },
+   {
+    "id": "m5",
+    "severity": "minor",
+    "dimension": "missing-edge-cases",
+    "nature": "defect",
+    "claim": "The design accepts that light dismiss lets the click through to what is under the pointer. It also offers 'a strip of page stays visible outside it to tap' as a phone reader's keyboard-free close, and requires that strip never to be over the frame. On the one-screen layout that leaves only the header and dock above the frame. A tap meant to close the pop-up would land on 'Sign out' (a POST form), the brand or 'All reports' links, or a Thumbs up/down button, casting a vote the reader never meant. Separately, the design admits a click over the report frame does not close the pop-up, but never pins where the mirror's 'click on page outside it' lands. At 1280, with a side-sheet geometry, the obvious outside point is the frame.",
+    "evidence": "design contract 'Comments pop-up' error_cases: 'Light dismiss may also activate what lies under the pointer, which is standard and accepted'; component 'Comments pop-up': 'Either a second Close sits at its end, or a strip of page stays visible outside it to tap'",
+    "file": "internal/server/templates/layout.html",
+    "line": 7,
+    "quote": {
+     "path": "internal/server/templates/layout.html",
+     "line": 7,
+     "text": "<form method=\"post\" action=\"/auth/logout\"><button type=\"submit\">Sign out</button></form>"
+    },
+    "fix": "Require the second Close at the end of the thread and drop the strip alternative. In TestCommentsPopUpOpensAndCloses, pin the outside-click point to a non-interactive spot that is not over the frame (for example the identity line's text), and assert that the click changed no vote and did not navigate."
+   },
+   {
+    "id": "m6",
+    "severity": "minor",
+    "dimension": "test-coverage",
+    "nature": "required",
+    "claim": "The in-slice cases mirror finish lines 1–5; line 6 rests on existing sandbox tests. Line 7 ('at 375x844 and 1280x900, in light and dark, nothing on the page or in the open pop-up overflows sideways, overlaps, or is cut off') has no mirror. It falls to TestEveryScreenIsDesigned, which measures phone at 375x812, never 375x844, and has no check that content of the fixed pop-up is cut off by the viewport rather than scrollable inside the pop-up. Since the finish tests are planted only when the epic is checked, nothing in this slice would show a line-7 failure before the epic check.",
+    "evidence": "design key_decisions 'This slice's cases run in-package Chrome mirrors of finish lines 1-5'; look_test.go:540 viewports",
+    "file": "internal/server/look_test.go",
+    "line": 540,
+    "quote": {
+     "path": "internal/server/look_test.go",
+     "line": 540,
+     "text": "viewports := []vp{{\"desktop 1280\", 1280, 900, false}, {\"phone 375\", 375, 812, true}}"
+    },
+    "fix": "Add a TestNothingSpillsInThePopUp mirror. At 375x844 and 1280x900, light and dark, with each pop-up open, it asserts: the pop-up's box lies inside the viewport, scrollWidth <= clientWidth for it and the page, and no element inside it is covered at its centre after scrollIntoView. Alternatively add 375x844 to the look rig's viewports for the pop-up states."
+   },
+   {
+    "id": "m7",
+    "severity": "minor",
+    "dimension": "cross-cutting-conformance",
+    "nature": "extra",
+    "claim": "The three signed-out prompts become anchors but keep their classes. site.css:127 gives .vote-hint, .comment-hint and .feedback-hint the muted hint colour and small size. At specificity (0,1,0) that beats any element-level link colour, so the new sign-in links would render as grey hint text. No probe role binds them: the only sign-in role is '.signin'. Lesson #1030 records this shape (a contextual rule silently restyling a link that no probe role covered) and asks for link kinds to be added to probe.js role bindings and roleSeen.",
+    "evidence": "site.css:127; probe.js:167 role 'accent sign in' binds only .signin; lesson #1030",
+    "file": "internal/server/static/site.css",
+    "line": 127,
+    "quote": {
+     "path": "internal/server/static/site.css",
+     "line": 127,
+     "text": ".hint, .meta, .legend, .vote-hint, .comment-hint, .feedback-hint, .feedback-note, .your-vote, .reply-to { color: var(--ink-muted); font-size: var(--text-sm); }"
+    },
+    "fix": "Add a probe role for a.vote-hint, a.comment-hint and a.feedback-hint, with the link colour the frontend designer chooses, and count it in roleSeen, so the prompts are checked as links in the signed-out states."
+   }
+  ],
+  "dimensions_checked": [
+   {
+    "dimension": "unfounded-assumptions",
+    "result": "Three majors. M1: a blank staging frame contradicts lesson #1027. M2: the 1536x640 budget has no fallback; today's chrome is already 191.5 px against 183. M3: main's auto margins in a column flexbox shrink the frame's width. Recalled claims checked on the web and found to hold: the UA [popover] rules (csswg-drafts#10258 quotes position fixed, inset 0, fit-content, border solid, padding .25em, overflow auto); an author display rule overriding the closed state (cssisawesome); Escape and light dismiss for auto popovers (MDN). Finish line 2's scroll step could not be checked: its body lives only in the ledger, which these tools cannot read in place."
+   },
+   {
+    "dimension": "missing-edge-cases",
+    "result": "m5: light dismiss passes the tap through to Sign out, vote buttons or the brand link under a 'strip' close, and the outside-click point over the frame is not pinned. Long title and long login are covered by the frame floor. Voted and unvoted reader, scripts off, malformed escape and unknown id are covered by cases."
+   },
+   {
+    "dimension": "under-engineering",
+    "result": "m2: 'only :popover-open may set display' holds only by remembering. A one-line !important guard, following site.css:60, makes it hold by construction."
+   },
+   {
+    "dimension": "over-engineering",
+    "result": "none: the look-rig changes, the seven mirrors and one light architecture rule match a high-risk slice that the brief opens (probe.js:252, look_test.go:149). No wrapper boxes, no Go handler changes, no new lint code."
+   },
+   {
+    "dimension": "contract-gaps",
+    "result": "m3: the #feedback-sent look state (look_test.go:513) stays capped with the comments pop-up closed. Its atCap is 0, so the thread-width check fails at phone 375. Everything else in the contracts matches the tree: the template branches, ThreadScript, the 303 Locations, the comment-count readers (seeded countRE matches class-last), and comment_test's anonymous no-<form pin."
+   },
+   {
+    "dimension": "error-paths",
+    "result": "none: every failure branch of reveal() (no hash, unknown id, malformed escape, no popover support, already open) is named in the contract and in TestFragmentLandingOpensItsPopUp. The scripts-off landing is its own case. No handler status mapping changes, and the 503 and empty states keep today's layout."
+   },
+   {
+    "dimension": "drift-from-design",
+    "result": "none: nothing is built yet. The tree matches main for templates and static. The only additions are the repro test and the engine-written rule in fitness.yaml."
+   },
+   {
+    "dimension": "cross-cutting-conformance",
+    "result": "m1: the popover rule lacks (?i), misses invalid values (spec: the invalid-value default is Manual) and covers no script writes. m7: the sign-in prompt links are restyled by site.css:127 with no probe role (lesson #1030). C-004's iframe tag stays byte-identical. reveal() passes the static/** HTML-sink and network rule (fitness.yaml:333-343)."
+   },
+   {
+    "dimension": "test-coverage",
+    "result": "m4: the Escape and pointer check behind a would_force_resynthesis question has no harness helper, and an untrusted Escape never closes a popover. m6: no mirror of finish line 7 at 375x844 or for content cut off inside the open pop-up. The repro command is unchanged and runs. Case checks each name one top-level test (#972). TestReportScriptsNeverRun exists (browser_test.go:150)."
+   },
+   {
+    "dimension": "security",
+    "result": "none: the iframe tag and sandbox are unchanged. reveal() uses getElementById on the decoded hash, with no HTML sink, request or location write. The sign-in links go through html/template's URL escaping of SignInNext, like the header's a.signin, and render only for signed-out viewers. The no-form sign-in rule (fitness.yaml:150) still holds."
+   },
+   {
+    "dimension": "narrows-scope",
+    "result": "none: the design redraws the layout, rewrites the old-form pins the brief opens (wrap_test, phone_test, vote_test, remove_test, showall_test), changes probe.js:252 and look_test.go:149's coverage through new states, and records a decision with a reason for the header, the title and date, the likes, the comment count and the feedback box. Keeping the 303 Locations byte-identical while reveal() makes them land does not narrow what the brief asked for."
+   }
+  ]
+ }
+}

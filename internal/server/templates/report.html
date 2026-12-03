@@ -7,7 +7,6 @@
 <div class="rail">
 <section class="votes" id="votes">
 <p class="likes">{{.Votes.Likes}} {{if eq .Votes.Likes 1}}like{{else}}likes{{end}}</p>
-<p class="comment-count">{{.CommentCount}} {{if eq .CommentCount 1}}comment{{else}}comments{{end}}</p>
 {{if .SignedIn}}{{if eq .Votes.Mine "up"}}<p class="your-vote">Your vote: thumbs up.</p>
 {{else if eq .Votes.Mine "down"}}<p class="your-vote">Your vote: thumbs down.</p>
 {{end}}<form method="post" action="/reports/{{.Report.Slug}}/vote">
@@ -15,10 +14,11 @@
 <button type="submit" name="vote" value="down">Thumbs down</button>
 {{if .Votes.Mine}}<button type="submit" name="vote" value="none">Take back my vote</button>
 {{end}}</form>
-{{else}}<p class="vote-hint">Sign in to vote.</p>
-{{end}}</section>
-{{template "feedback" .}}
+{{else}}<a class="vote-hint" href="/auth/github/login?next={{.SignInNext}}">Sign in to vote.</a>
+{{end}}<div class="openers"><button type="button" class="comment-count" popovertarget="comments">{{.CommentCount}} {{if eq .CommentCount 1}}comment{{else}}comments{{end}}</button><button type="button" class="feedback-opener" popovertarget="feedback">Private feedback</button></div>
+</section>
 </div></div>
+{{template "feedback" .}}
 {{template "comments" .}}
 {{else if .Unavailable}}<h1>hband</h1>
 <p>Reports cannot be shown right now. Try again in a moment.</p>

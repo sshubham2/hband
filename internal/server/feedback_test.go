@@ -895,8 +895,10 @@ func TestFeedbackBox(t *testing.T) {
 	)
 	for _, p := range []string{"/", "/reports/newest"} {
 		anon := h.serve("GET", p)
-		if !strings.Contains(anon.Body, `<section class="feedback" id="feedback">`) || !strings.Contains(anon.Body, "<h2>Feedback for the author</h2>") ||
-			!strings.Contains(anon.Body, hint) {
+		// The box is a pop-up (popover=auto); its signed-out hint is a link that signs in
+		// and comes back to this page.
+		if !strings.Contains(anon.Body, `<section class="feedback" id="feedback" popover="auto"`) || !strings.Contains(anon.Body, ">Feedback for the author</h2>") ||
+			!regexp.MustCompile(`<a href="/auth/github/login\?next=[^"]+">`+regexp.QuoteMeta(hint)+`</a>`).MatchString(anon.Body) {
 			t.Errorf("anonymous GET %s: no box or no hint:\n%s", p, anon.Body)
 		}
 		if strings.Contains(anon.Body, "<textarea") || strings.Contains(anon.Body, "/feedback\"") || strings.Contains(anon.Body, "feedback-sent") {
@@ -949,7 +951,7 @@ func TestFeedbackBox(t *testing.T) {
 	if loud := regexp.MustCompile(`(?i)#(f00|ff0000|0f0|00ff00)\b|\b(red|lime|green)\b|rgba?\(`).FindString(css.Body); loud != "" {
 		t.Errorf("site.css uses %q, a colour the render assay reads as a script run", loud)
 	}
-	for _, sel := range []string{".comments, .feedback, .feedback-inbox {", ".comments textarea, .feedback textarea, .feedback-inbox textarea {", ".feedback-message {"} {
+	for _, sel := range []string{".comments, #feedback-sent, .feedback-inbox {", ".comments textarea, .feedback textarea, .feedback-inbox textarea {", ".feedback-message {"} {
 		if !strings.Contains(css.Body, sel) {
 			t.Errorf("site.css has no rule %q", sel)
 		}
@@ -1453,7 +1455,7 @@ func TestFeedbackReplyMarkup(t *testing.T) {
 	// The reader's thread comes after the box's form and the sent note, outside
 	// every comment, with the viewer's own message and no count beside any label.
 	page := h.page(reader, "/reports/x")
-	inOrder(t, "the reader's page", page, `id="votes"`, `<section class="feedback" id="feedback">`, `</form>`,
+	inOrder(t, "the reader's page", page, `id="votes"`, `<section class="feedback" id="feedback" popover="auto"`, `</form>`,
 		`<p id="feedback-sent" class="feedback-sent" hidden>Sent to the author.</p>`, `<ol class="own-feedback">`, `<li class="feedback-message">`,
 		`<div class="feedback-reply">`, `</li>`, `</ol>`, `</section>`, `id="comments"`)
 	for _, art := range parseThread(t, page) {

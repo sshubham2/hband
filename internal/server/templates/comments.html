@@ -1,12 +1,14 @@
-{{define "comments"}}<section class="comments" id="comments">
-<h2>Comments</h2>
+{{define "comments"}}<section class="comments" id="comments" popover="auto" aria-labelledby="comments-head">
+<div class="pop-head"><h2 id="comments-head">Comments</h2>
+<button type="button" popovertarget="comments" popovertargetaction="hide">Close</button></div>
 {{if .SignedIn}}<form method="post" action="/reports/{{.Report.Slug}}/comments">
 <label>Add a comment <textarea name="body" required maxlength="5000" rows="4"></textarea></label>
 <button type="submit">Post comment</button>
 </form>
-{{else}}<p class="comment-hint">Sign in to comment.</p>
+{{else}}<p class="comment-hint"><a href="/auth/github/login?next={{.SignInNext}}">Sign in to comment.</a></p>
 {{end}}{{range .Thread}}{{template "comment" .}}{{else}}<p class="no-comments">No comments yet.</p>
-{{end}}</section>{{end}}
+{{end}}<button type="button" class="pop-close" popovertarget="comments" popovertargetaction="hide">Close</button>
+</section>{{end}}
 
 {{define "comment"}}<article class="comment" id="comment-{{.ID}}">
 {{if .Placeholder}}<p class="removed">comment removed</p>

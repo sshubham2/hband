@@ -1,0 +1,95 @@
+{
+ "where": "internal/layout/templates/base.html ('head', 'page-start', which draws the 'header' template right after body opens, and 'page-end'); internal/server/templates/layout.html (the 'header' and 'admin-nav' defines); internal/auth/templates/forbidden.html (the brand-only 'header' of the Not allowed page). All of it is drawn by internal/server/static/site.css. No markup changes; on the reading screen CSS hides .who and puts the header's inset on --reading.",
+ "regions": [
+  {
+   "name": "the header",
+   "holds": "The brand 'hband' with its cobalt index mark, at the left. At the right, the nav: 'All reports'; signed in, the 24px avatar, 'Signed in as @login' (not drawn on the reading screen), 'Admin' for the owner, and a quiet 'Sign out'; signed out, the cobalt 'Sign in with GitHub', which returns to the page it was pressed on. On the Not allowed page, the brand alone.",
+   "find": "header.site-header",
+   "uses": [
+    "Site header band",
+    "Brand",
+    "Link",
+    "Primary button",
+    "Quiet button",
+    "Avatar"
+   ],
+   "at": [
+    {
+     "size": "phone",
+     "share": 7,
+     "shows": "One 56px row signed out, and one row on the reading screen for every viewer: brand, All reports, avatar, Admin for the owner, Sign out. On other pages a signed-in viewer's nav wraps under the brand (about 92px for a reader, 124px for the owner). Nothing folds into a menu."
+    },
+    {
+     "size": "wide",
+     "share": 6,
+     "shows": "One 56px row: the brand 48px in, the nav ending 48px from the right edge, over the frame's edges on the reading screen. 'Signed in as @login' is shown except on the reading screen."
+    },
+    {
+     "size": "laptop",
+     "share": 9,
+     "shows": "One 56px row. On the reading screen it is inset 48px, on --reading, so it sits over the 1440px frame. On other pages it is inset 112px, on --page. It never grows taller."
+    },
+    {
+     "size": "large",
+     "share": 6,
+     "shows": "One 56px row; inset 48px on the reading screen and 112px elsewhere. A big window adds width, never height."
+    }
+   ]
+  },
+  {
+   "name": "the admin tab strip",
+   "holds": "'Reports' and 'Blocked users' as tabs, the current one marked, and 'View site' at the far right, on a --panel strip continuing the header band.",
+   "find": "nav.admin-nav",
+   "uses": [
+    "Admin tab strip"
+   ],
+   "pages": [
+    "admin-reports",
+    "admin-report",
+    "admin-blocked"
+   ],
+   "at": [
+    {
+     "size": "phone",
+     "share": 5,
+     "shows": "One 45px row of three, never wrapping."
+    },
+    {
+     "size": "wide",
+     "share": 5,
+     "shows": "One 45px row on the page column; 'View site' at the right end."
+    },
+    {
+     "size": "laptop",
+     "share": 7,
+     "shows": "One 45px row."
+    },
+    {
+     "size": "large",
+     "share": 5,
+     "shows": "One 45px row on the 1728px page column."
+    }
+   ]
+  }
+ ],
+ "navigation": {
+  "items": [
+   {
+    "label": "hband",
+    "page": "report"
+   },
+   {
+    "label": "All reports",
+    "page": "all-reports"
+   },
+   {
+    "label": "Admin",
+    "page": "admin-reports"
+   }
+  ],
+  "current": "The header marks no current link: the brand always leads home and 'All reports' is a plain link, because the header define takes no current page and this slice adds none. On admin pages the tab strip marks the current tab with aria-current=page: a --sunken fill, --ink at weight 600 and a 2px --action base sitting on the strip's hairline.",
+  "phone": "Nothing folds into a menu. The header stays one 56px row signed out, and on the reading screen for every viewer, because the 'Signed in as' words are not drawn there. On other pages a signed-in viewer's nav wraps onto its own lines under the brand, left-aligned. The admin tab strip stays one row of three."
+ },
+ "frame": "Every page's content sits in main. Off the reading screen: max-width var(--page) (1216px at 1280, 1344 at 1536, 1728 at 1920, the whole width below 1248), margin 0 auto, a literal 1rem gutter a side, padding 1.5rem at the top (2rem on All reports and the branch page, from clamp(1.25rem, .75rem + 1.5vw, 2rem)) and 4rem at the bottom. The reading screen (a found report at /reports/<slug> or /) widens main to var(--reading) (1216 at 1280, 1472 at 1536, 1856 at 1920, the whole width on phones) and makes the page exactly one window tall: body a flex column of at least 100svh, main growing into it with padding var(--space-screen) 1rem (8px on phones, 12px from 800px). A page's heading sits on the column's left edge. All reports, the branch page and the empty or unavailable home use a --text-display h1 (28 to 40px), at most 48rem wide. The reading screen uses a compact --text-title h1 (18 to 22px) over its one-line byline, 8 to 12px under the header. Admin pages use the page-head row (crumb, --text-3xl title, the page's one action) 24px above the content. The Not allowed page uses a display h1 64px under the brand-only header.",
+ "slot": "main"
+}

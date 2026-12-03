@@ -76,7 +76,7 @@ func testPort(t *testing.T) int {
 
 var (
 	branchRE  = regexp.MustCompile(`href="(/reports/e004-look/comments/[0-9]+)"`)
-	countRE   = regexp.MustCompile(`class="comment-count">([0-9]+ comments?)<`)
+	countRE   = regexp.MustCompile(`class="comment-count"[^>]*>([0-9]+ comments?)<`)
 	commentRE = regexp.MustCompile(`id="comment-([0-9]+)"`)
 )
 
@@ -113,6 +113,8 @@ type served struct {
 	BranchStatus int
 	RawStatus    int
 	RawBytes     int
+	RawSections  int // <h2> headings of the report's own page
+	RawTable     bool
 	RawSum       [32]byte
 	HomeFrame    bool
 	Listed       bool
@@ -141,6 +143,7 @@ func gather(t *testing.T, addr string) served {
 	}
 	raw := fetch(t, addr, "/raw/e004-look")
 	s.RawStatus, s.RawBytes, s.RawSum = raw.status, len(raw.body), sha256.Sum256([]byte(raw.body))
+	s.RawSections, s.RawTable = strings.Count(raw.body, "<h2"), strings.Contains(raw.body, "<table")
 	s.HomeFrame = strings.Contains(fetch(t, addr, "/").body, `src="/raw/e004-look"`)
 	s.Listed = strings.Contains(fetch(t, addr, "/reports").body, `href="/reports/e004-look"`)
 	set := map[string]bool{}
@@ -167,6 +170,11 @@ func wantSeeded(t *testing.T, s served) {
 	}
 	if s.RawStatus != 200 || s.RawBytes == 0 {
 		t.Errorf("/raw/e004-look answered %d with %d bytes", s.RawStatus, s.RawBytes)
+	}
+	// The report the look photographs is a real page, not a one-word heading: sections, a table and enough text
+	// to fill the frame at every size, or the engine's picture of the frame is a region that shows nothing.
+	if s.RawBytes < 5000 || s.RawSections < 5 || !s.RawTable {
+		t.Errorf("/raw/e004-look is %d bytes with %d sections and a table %v: the staging report is not a real page that fills the frame", s.RawBytes, s.RawSections, s.RawTable)
 	}
 	if !s.HomeFrame {
 		t.Errorf("GET / does not show the report in its frame")

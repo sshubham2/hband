@@ -1,0 +1,414 @@
+{
+ "name": "Comments",
+ "slug": "report-comments",
+ "job": "Read what other readers said about a report and add to the conversation without leaving the report",
+ "in_shell": false,
+ "where": "internal/server/templates/comments.html (the \"comments\" define: section.comments#comments, now popover=\"auto\"; the per-comment \"comment\" define is unchanged). report.html draws it after .stage, after the feedback pop-up. It is opened by the band's button.comment-count (popovertarget=comments) and, on #comments or #comment-<id>, by the fragment opener in internal/server/static/thread.js. It is styled in internal/server/static/site.css. The branch page (branch.html, section.comments.branch) and the admin report's moderation section keep their own in-flow sections and are not this page.",
+ "purpose": "Read what other readers said about the report, and add a comment or reply, while the report stays where it was.",
+ "elements": [
+  {
+   "name": "The thread: comments and their nested replies, with bylines, the Author badge and 'comment removed' placeholders",
+   "tier": "essential",
+   "when": "throughout",
+   "why": "The conversation is what a person opens the sheet to read. Every other element serves reading it or adding to it."
+  },
+  {
+   "name": "The 'Comments' heading",
+   "tier": "supporting",
+   "when": "throughout",
+   "why": "It names the sheet the moment it rises, so the reader knows they are looking at the conversation and not the report. It scrolls away with the thread, and nothing is pinned."
+  },
+  {
+   "name": "Close, at the head and at the end (plus Escape, and a click on the title or the header)",
+   "tier": "supporting",
+   "when": "after",
+   "why": "It returns the reader to the report exactly where they left it. The top Close serves someone who only glanced. The end Close serves someone who read to the bottom. A click inside the report frame never closes the sheet, so the visible Close buttons and the title line are the pointer's ways out."
+  },
+  {
+   "name": "Comment composer ('Add a comment', 'Post comment'), signed in",
+   "tier": "supporting",
+   "when": "on-demand",
+   "why": "Readers use it when they decide to speak. It sits at the top so writing a new top-level comment never means scrolling past a long thread. A post lands back on the new comment, which is scrolled into view inside the reopened sheet."
+  },
+  {
+   "name": "'Sign in to comment.' link, signed out",
+   "tier": "supporting",
+   "when": "on-demand",
+   "why": "Most readers are signed out. One line tells them how to join in, and signing in brings them back to this report. It is a single line, so it costs the thread almost nothing."
+  },
+  {
+   "name": "Reply on each comment",
+   "tier": "supporting",
+   "when": "on-demand",
+   "why": "It answers one comment in place. It is a quiet word until pressed, then the field opens right under that comment."
+  },
+  {
+   "name": "Hide / Show replies toggle",
+   "tier": "supporting",
+   "when": "on-demand",
+   "why": "It folds a branch the reader has finished with, so a long thread stays readable inside the sheet."
+  },
+  {
+   "name": "'continue this thread' link at the depth cap",
+   "tier": "supporting",
+   "when": "on-demand",
+   "why": "Past the fifth level the conversation goes on in the Thread page. It is one tap away, at a 32 px tap height, and is never squeezed into the sheet."
+  },
+  {
+   "name": "'No comments yet.'",
+   "tier": "supporting",
+   "when": "throughout",
+   "why": "When the thread is empty, one italic line says so plainly and leaves the composer or the sign-in link as the invitation."
+  },
+  {
+   "name": "Remove on each comment (owner only)",
+   "tier": "optional",
+   "when": "rarely",
+   "why": "It lets the author take something down while reading. It is a two-step danger control. Moderation's real home is the admin report page."
+  },
+  {
+   "name": "The report, left showing beside the sheet (from 33rem of width up)",
+   "tier": "supporting",
+   "when": "throughout",
+   "why": "A comment usually argues with a passage. Keeping the report's left side in view, and scrollable under the wheel, lets the reader check the passage while reading the comment. That is the 'without leaving the report' of the job."
+  },
+  {
+   "name": "The report's title line above the sheet",
+   "tier": "supporting",
+   "when": "throughout",
+   "why": "It says which report is being discussed. It is also the measured place where a pointer click outside the sheet closes it, on a phone too."
+  },
+  {
+   "name": "The votes left showing at the band's left (from 33rem of width up)",
+   "tier": "optional",
+   "when": "on-demand",
+   "why": "Someone persuaded by a comment can vote without closing the sheet. On a phone the sheet covers the band, and closing the sheet brings it back."
+  }
+ ],
+ "layout": "The sheet stands on the window's bottom edge, raised over the reading screen, and is not part of the page's flow. While it is closed it is not drawn and takes no room. On a phone it runs the full width and reaches up to 112 px (7rem) from the top. From 33rem of width up it is 512 px wide, with its right edge on the report frame's right edge (48 px in from 1280 up) and its top at 112 px when its content fills it. Its outline is a 1px --edge with 8px top corners and no bottom edge, on --panel. It has no shadow and no scrim. Inside, top to bottom: (1) the Pop-up head, with 'Comments' at --text-lg weight 700 on the left, the quiet top Close on the right, then .75rem of space and a --rule hairline, then 1rem to the content; (2) signed in, the Composer: the 'Add a comment' label, the textarea at full content width, and the cobalt 'Post comment' at the start under it, with 2rem below; signed out, the cobalt underlined 'Sign in to comment.' on its own line with 1.5rem below; (3) the thread, unboxed, in DOM order. Top-level comments are separated by 1.25rem and a hairline. Replies are indented 18 px a level with the 2px --reply-line. Under each body the Comment action row holds Reply, Remove (owner) and the replies toggle on one line. At the cap comes 'continue this thread'. (4) The end Close, a Neutral button on the start edge, 1.5rem below the thread. Content taller than the sheet scrolls inside it, vertically only (the browser's own overflow). The head scrolls away with it. What leads the eye is the sheet itself: it is the one raised panel on the screen, and its 'Comments' head sits at its top edge, just under the report's title. Next comes the first cobalt mark, 'Post comment' or the sign-in link, then the bylines running down the thread.",
+ "uses": [
+  "Pop-up",
+  "Pop-up head",
+  "Close",
+  "Comment thread",
+  "Composer",
+  "Textarea",
+  "Primary button",
+  "Neutral button",
+  "Quiet button",
+  "Sign-in prompt link",
+  "Disclosure",
+  "Comment action row",
+  "Two-step destructive control",
+  "Danger button",
+  "Byline",
+  "Avatar",
+  "Badge",
+  "Link"
+ ],
+ "states": [
+  {
+   "state": "closed",
+   "shows": "Not drawn, and takes no room. The reading screen is as the Report page draws it, and the band's opener reads '9 comments' (or '1 comment', or '0 comments')."
+  },
+  {
+   "state": "opened from the band's opener",
+   "shows": "The sheet appears at once, with no motion. The page does not scroll and the frame does not move. Tab goes from the opener into the sheet, top Close first."
+  },
+  {
+   "state": "landed on #comments (fresh load, a removal or a signed-out post)",
+   "shows": "thread.js opens the sheet at its head, scrolled to the top: 'Comments', then Close, then the composer or the link, then the thread."
+  },
+  {
+   "state": "landed on #comment-<id> (after posting a comment or a reply)",
+   "shows": "thread.js opens the sheet and scrolls the new comment to 1rem under the sheet's top edge. A reply lands nested under its parent."
+  },
+  {
+   "state": "signed out",
+   "shows": "The head, then 'Sign in to comment.' as a cobalt link returning to this report (or to / on the home page), then the thread with only the replies toggles, then the end Close. No form and no textarea."
+  },
+  {
+   "state": "signed in reader",
+   "shows": "The head, then the composer, then the thread with Reply on each comment, then the end Close."
+  },
+  {
+   "state": "owner",
+   "shows": "As for a reader, with a red Remove beside Reply. When opened, the critical-soft confirm tray holds 'Remove for everyone'."
+  },
+  {
+   "state": "empty thread",
+   "shows": "The head, then the composer or the link, then the italic muted 'No comments yet.', then the end Close. A short sheet as tall as its words, standing on the bottom edge."
+  },
+  {
+   "state": "long thread (forty top-level comments, branches five deep)",
+   "shows": "The sheet at its full height (window height minus 112 px), scrolling inside itself vertically only. The end Close waits at the bottom of the scroll."
+  },
+  {
+   "state": "depth cap",
+   "shows": "The level-5 comment ends with 'continue this thread →', which opens the Thread page."
+  },
+  {
+   "state": "folded branch",
+   "shows": "'Show replies' with a right chevron and the replies hidden. Expanded: 'Hide replies' with a down chevron."
+  },
+  {
+   "state": "reply open",
+   "shows": "Reply turns cobalt, and the reply field and the cobalt 'Post reply' open under that comment at its own width."
+  },
+  {
+   "state": "removed comment with replies",
+   "shows": "Italic muted 'comment removed' in place of the byline and body, with its replies still below it."
+  },
+  {
+   "state": "before thread.js runs (or without it)",
+   "shows": "No toggles, and every reply shown. A fragment landing leaves the sheet closed until the count is clicked once."
+  },
+  {
+   "state": "empty or refused post",
+   "shows": "The browser refuses an empty or over-long comment at the field (required, maxlength 5000) and draws the danger edge after the attempt. A post whose thread could not be read lands on #comments with the sheet opened at its head. A page that cannot be read at all is the report page's 503, unchanged."
+  },
+  {
+   "state": "dark",
+   "shows": "A --panel #172131 sheet with the #6f7f98 edge over the navy paper or the report's own canvas, --ink text, cobalt #93acff actions."
+  }
+ ],
+ "phone": "At 390 (and 375 and 360) the sheet takes the window's full width, flush with its sides, and reaches up to 112 px from the top. It covers the frame and the band completely. The header and the title's first line stay above it, and a tap on the title closes it. The opener lies under the sheet, so nothing relies on it to close. With the 15 px scrollbar the engine's non-mobile picture draws, a level-5 body keeps 277 px at 390, 262 at 375 and 247 at 360 (the contract asks for at least 240). The 39-character login and the 120-character unbroken body break anywhere, and nothing scrolls sideways. The composer, reply fields and the Remove tray fill the sheet's content width, and 'Remove for everyone' wraps inside its button if it must. The 16 px field text keeps phones from zooming. These sizes were measured only under emulation. How a real phone's dynamic toolbar treats the bottom edge is Q-052, still open.",
+ "content": "A report's conversation at its real size runs from none to forty top-level comments. Some branches go five levels deep and continue on the Thread page. Bodies run up to 5000 characters, logins up to 39 characters, and some words are 120 characters unbroken. The staging seed the engine photographs (program.DeepThread on e004-look) is one nine-comment chain, of which five levels are drawn here: plain-reader at levels 1-3 and 6-8, the 39-character 'w' login with a 120-character unbroken body at level 4, and the owner with the Author badge at level 5 ending in 'continue this thread'. Its count, '9 comments', is pinned at internal/testutil/seeded/main_test.go:177, so the seed stays as it is. Its content already overfills the sheet at every size: about 1100 px signed in and about 920 px signed out at 512 px wide, against a sheet of 528-848 px. So every picture shows the sheet at full height with the thread scrolling under it.",
+ "plan": [
+  {
+   "size": "phone",
+   "regions": [
+    {
+     "name": "the comments sheet",
+     "holds": "The 'Comments' head with the top Close, then the composer (signed in) or 'Sign in to comment.' (signed out), then the thread from its first comment down. The rest of the thread and the end Close are further down the sheet's own scroll.",
+     "serves": [
+      "The thread: comments and their nested replies, with bylines, the Author badge and 'comment removed' placeholders",
+      "The 'Comments' heading",
+      "Close, at the head and at the end (plus Escape, and a click on the title or the header)",
+      "Comment composer ('Add a comment', 'Post comment'), signed in",
+      "'Sign in to comment.' link, signed out",
+      "Reply on each comment",
+      "Hide / Show replies toggle",
+      "'continue this thread' link at the depth cap",
+      "'No comments yet.'",
+      "Remove on each comment (owner only)"
+     ],
+     "find": "section#comments",
+     "share": 87
+    },
+    {
+     "name": "the report's title line above the sheet",
+     "holds": "The report's title and the first line of its byline, the only part of the reading screen left showing under the header",
+     "serves": [
+      "The report's title line above the sheet"
+     ],
+     "find": "main.reader > h1",
+     "share": 5
+    }
+   ],
+   "primary": "the comments sheet",
+   "focus": "The sheet takes 390 by 732 px, nearly the whole screen. It is the one --panel surface with an --edge outline and rounded top corners, standing on the bottom edge. The eye lands on its 'Comments' head at 112 px, right under the report's title. Next comes the cobalt 'Post comment' or the cobalt 'Sign in to comment.', then the first byline.",
+   "primary_share": 87,
+   "blank_share": 1,
+   "blank_why": "Almost none: the sheet runs edge to edge, and the header and title fill the 112 px above it."
+  },
+  {
+   "size": "wide",
+   "regions": [
+    {
+     "name": "the comments sheet",
+     "holds": "A 512 by 788 px sheet from y 112 to the bottom edge, with its right edge on the frame's right edge at 1232. It holds the head, the composer or the sign-in link, and the thread, scrolling inside.",
+     "serves": [
+      "The thread: comments and their nested replies, with bylines, the Author badge and 'comment removed' placeholders",
+      "The 'Comments' heading",
+      "Close, at the head and at the end (plus Escape, and a click on the title or the header)",
+      "Comment composer ('Add a comment', 'Post comment'), signed in",
+      "'Sign in to comment.' link, signed out",
+      "Reply on each comment",
+      "Hide / Show replies toggle",
+      "'continue this thread' link at the depth cap",
+      "'No comments yet.'",
+      "Remove on each comment (owner only)"
+     ],
+     "find": "section#comments",
+     "share": 35
+    },
+    {
+     "name": "the report, left showing",
+     "holds": "The report frame's left 672 px, about 716 px tall. Its box runs on under the sheet, and the share counts what shows. The wheel still scrolls the report while the sheet is open.",
+     "serves": [
+      "The report, left showing beside the sheet (from 33rem of width up)"
+     ],
+     "find": "iframe.report-frame",
+     "share": 42
+    },
+    {
+     "name": "the title line",
+     "holds": "The report's title on one line and its byline",
+     "serves": [
+      "The report's title line above the sheet"
+     ],
+     "find": "main.reader > h1",
+     "share": 3
+    },
+    {
+     "name": "the votes, left showing",
+     "holds": "Likes with Thumbs up and Thumbs down, or 'Sign in to vote.', at the band's left. The openers at its right end lie under the sheet.",
+     "serves": [
+      "The votes left showing at the band's left (from 33rem of width up)"
+     ],
+     "find": "section#votes",
+     "share": 1
+    }
+   ],
+   "primary": "the comments sheet",
+   "focus": "The sheet is the one raised panel on the screen: a full-height column on the right, outlined in --edge over the report, standing on the bottom edge. The eye lands on its 18 px bold 'Comments' head at y 128, level with the report's byline, then runs down the bylines of the thread. The report at the left stays readable but quieter: it is the backdrop the sheet was raised over.",
+   "primary_share": 35,
+   "blank_share": 8,
+   "blank_why": "Below 30: only the 48 px side margins that line the frame and the sheet up under the header's edges, and the thin paper between the title line and the sheet's top."
+  },
+  {
+   "size": "laptop",
+   "regions": [
+    {
+     "name": "the comments sheet",
+     "holds": "A 512 by 528 px sheet from y 112 to the bottom edge, with its right edge at 1488 over the frame's right edge. Signed out it shows the head, the sign-in link and about four comments. Signed in it shows the head, the composer and about two comments, with the rest scrolling inside.",
+     "serves": [
+      "The thread: comments and their nested replies, with bylines, the Author badge and 'comment removed' placeholders",
+      "The 'Comments' heading",
+      "Close, at the head and at the end (plus Escape, and a click on the title or the header)",
+      "Comment composer ('Add a comment', 'Post comment'), signed in",
+      "'Sign in to comment.' link, signed out",
+      "Reply on each comment",
+      "Hide / Show replies toggle",
+      "'continue this thread' link at the depth cap",
+      "'No comments yet.'",
+      "Remove on each comment (owner only)"
+     ],
+     "find": "section#comments",
+     "share": 28
+    },
+    {
+     "name": "the report, left showing",
+     "holds": "The report frame's left 928 px, about 456 px tall. Its box runs on under the sheet, and the share counts what shows.",
+     "serves": [
+      "The report, left showing beside the sheet (from 33rem of width up)"
+     ],
+     "find": "iframe.report-frame",
+     "share": 43
+    },
+    {
+     "name": "the title line",
+     "holds": "The report's title and byline",
+     "serves": [
+      "The report's title line above the sheet"
+     ],
+     "find": "main.reader > h1",
+     "share": 4
+    },
+    {
+     "name": "the votes, left showing",
+     "holds": "The band's left group: likes and the thumbs, or the sign-in link",
+     "serves": [
+      "The votes left showing at the band's left (from 33rem of width up)"
+     ],
+     "find": "section#votes",
+     "share": 1
+    }
+   ],
+   "primary": "the comments sheet",
+   "focus": "On this wide, short screen the sheet is the tallest single thing in view, a full-height outlined panel at the right. The eye goes to its 'Comments' head and the cobalt action under it. The report keeps more area by design, because a comment is read against the passage it answers.",
+   "primary_share": 28,
+   "blank_share": 9,
+   "blank_why": "Below 30: the 48 px side margins and the paper between the band's left group and the sheet. Nothing is added to fill them."
+  },
+  {
+   "size": "large",
+   "regions": [
+    {
+     "name": "the comments sheet",
+     "holds": "A 512 by 848 px sheet from y 112 to the bottom edge, with its right edge at 1872 over the frame's right edge. It holds the head, the composer or the link, and most of the seeded thread.",
+     "serves": [
+      "The thread: comments and their nested replies, with bylines, the Author badge and 'comment removed' placeholders",
+      "The 'Comments' heading",
+      "Close, at the head and at the end (plus Escape, and a click on the title or the header)",
+      "Comment composer ('Add a comment', 'Post comment'), signed in",
+      "'Sign in to comment.' link, signed out",
+      "Reply on each comment",
+      "Hide / Show replies toggle",
+      "'continue this thread' link at the depth cap",
+      "'No comments yet.'",
+      "Remove on each comment (owner only)"
+     ],
+     "find": "section#comments",
+     "share": 24
+    },
+    {
+     "name": "the report, left showing",
+     "holds": "The report frame's left 1312 px, about 776 px tall. Its box runs on under the sheet, and the share counts what shows.",
+     "serves": [
+      "The report, left showing beside the sheet (from 33rem of width up)"
+     ],
+     "find": "iframe.report-frame",
+     "share": 55
+    },
+    {
+     "name": "the title line",
+     "holds": "The report's title and byline",
+     "serves": [
+      "The report's title line above the sheet"
+     ],
+     "find": "main.reader > h1",
+     "share": 3
+    },
+    {
+     "name": "the votes, left showing",
+     "holds": "The band's left group",
+     "serves": [
+      "The votes left showing at the band's left (from 33rem of width up)"
+     ],
+     "find": "section#votes",
+     "share": 1
+    }
+   ],
+   "primary": "the comments sheet",
+   "focus": "The sheet keeps its 512 px measure (about 60 characters a line for a top-level comment) instead of growing with the monitor. The extra width goes to the report beside it, so a passage and the comment on it are read side by side. The sheet stands out by its --edge outline, its --panel fill and its head at the top, and the eye lands on 'Comments'.",
+   "primary_share": 24,
+   "blank_share": 8,
+   "blank_why": "Below 30: the 48 px margins and the paper beside the band's left group. A big window adds report, never empty space."
+  }
+ ],
+ "for_the_builder": [
+  "Start from the look's foundation and the shell as the look's steps build them in internal/server/static/site.css: the --popup, --reading, --band-h, --space-screen and --text-title tokens, the '[popover]:not(:popover-open) { display: none !important; }' guard next to the [hidden] guard, and the Pop-up, Pop-up head, Close, Sign-in prompt link, Quiet and Neutral button components. This page's steps assume them and build nothing a second time.",
+  "In internal/server/templates/comments.html, rewrite only the \"comments\" define (the per-comment \"comment\" define stays byte for byte): `<section class=\"comments\" id=\"comments\" popover=\"auto\" aria-labelledby=\"comments-head\">`, then `<div class=\"pop-head\"><h2 id=\"comments-head\">Comments</h2>` followed by `<button type=\"button\" popovertarget=\"comments\" popovertargetaction=\"hide\">Close</button></div>`. Then the signed-in composer form, unchanged (rows=\"4\" stays, because branch_test.go:229 relies on it), or, signed out, `<p class=\"comment-hint\"><a href=\"/auth/github/login?next={{.SignInNext}}\">Sign in to comment.</a></p>`. Then the unchanged `{{range .Thread}}...{{else}}<p class=\"no-comments\">No comments yet.</p>{{end}}`. Then, as the section's last child, `<button type=\"button\" class=\"pop-close\" popovertarget=\"comments\" popovertargetaction=\"hide\">Close</button>`, then `</section>`. Both Close buttons sit outside any form, so the anonymous page still carries no <form> and no <textarea> (comment_test.go:244). The composer stays a direct child of the section, so `.comments > form button` keeps its Primary binding and look_test's '.comments > form textarea' kind still finds it.",
+  "In internal/server/templates/report.html (shared with the Report page's steps; do it once), keep `{{template \"comments\" .}}` as the last thing in the found branch, after .stage and after `{{template \"feedback\" .}}`, so the id order stays votes < feedback < comments and the sheet is never inside .rail.",
+  "In site.css, rescope the old in-flow rules so they stop reaching the pop-up. Replace `main.reader > .comments { max-width: var(--measure); margin-top: var(--space-section); }` and `main.reader > .comments.branch { margin-top: 0; }` with one rule, `main.reader > .comments.branch { max-width: var(--measure); margin-top: 0; }`. Its 0,2,1 specificity would otherwise beat the Pop-up's margin and width. `.comments > h2` stays as it is (it now matches only the branch page's h2; the sheet's h2 is in .pop-head).",
+  "In site.css, the Pop-up geometry for [popover], exactly as the look gives it: inline-size min(100%, var(--popup)); max-block-size calc(100% - 7rem); margin: auto clamp(0px, 100% - 33rem, max(1rem, (100% - var(--reading)) / 2 + 1rem)) 0 auto; padding 1rem .75rem; border 1px solid, then border-color var(--edge), then border-bottom-width 0; border-radius var(--radius) var(--radius) 0 0; background-color var(--panel); color var(--ink). No rule that matches the sheet may declare position, inset, top, right, bottom, left or any overflow*: the fixed position and the vertical scroll come only from the browser's [popover] rule. Leave ::backdrop alone.",
+  "In site.css, the Pop-up head: `.pop-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin: 0 0 var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid; border-bottom-color: var(--rule); }`, `.pop-head > h2 { margin: 0; min-width: 0; font-size: var(--text-lg); font-weight: 700; letter-spacing: -0.01em; line-height: var(--leading-tight); overflow-wrap: anywhere; }`, and `.pop-head > button { flex: none; }`. Bind `.pop-head > button` into the Quiet button rule (min-height --disclosure-h, no fill, no border) if the look's steps have not already. Give the end Close `.pop-close { margin: var(--space-5) 0 0; }` as a Neutral button at --control-h, which never sets display.",
+  "In site.css, the signed-out prompt inside the sheet: `.comment-hint { margin: 0 0 var(--space-5); }` stays, and its link takes the Sign-in prompt link look: --anchor, --text-sm, weight 600, line-height --leading-tight, a 1px underline at offset .2em thickening to 2px on hover, --action-hover while pressed. Leave every thread rule as it is (.comment, .comments > .comment + .comment, .replies, .byline, .body, .removed, .no-comments, .cut, .continue, the Comment action row, the Disclosure and the destructive tray). They already give the look's thread inside the sheet, and no thread box gains horizontal padding, border, width or position.",
+  "In internal/server/static/thread.js (shared with the Private feedback page; build it once), add the fragment opener the code design specifies inside the existing IIFE. It runs once at defer time and again on hashchange. It takes the hash's target and the closest [popover] around it, calls showPopover() in a try/catch if that pop-up is not already open, then calls scrollIntoView({block: 'start'}) on the target when the target is not the pop-up itself. It never closes or re-modes a pop-up, builds no markup and makes no request.",
+  "Leave the staging seed as it is. DeepThread's nine-comment chain (count '9 comments', pinned at internal/testutil/seeded/main_test.go:177) already overfills the sheet at every size, so the pictures show it at full height. DeepThread's real report body is the code design's step, and it is what shows beside the sheet from 33rem up.",
+  "Name these screens for the pictures: /reports/e004-look#comments signed out, signed in as octocat (reader) and as report-author (owner), and /#comments as octocat. Each must open the sheet at load through thread.js, scrolled to its top.",
+  "Before handing over, hold the result to the plan at the four sizes. At 390x844 the sheet is 390 wide, its top at 112, with the header and the title's first line uncovered above it. At 1280x900 it is 512x788 with its right edge at 1232. At 1536x640 it is 512x528 with its right edge at 1488. At 1920x960 it is 512x848 with its right edge at 1872. Nothing in it scrolls sideways, and a level-5 body is at least 247 px wide at 360. In dark the sheet is #172131 with a #6f7f98 edge. A click on the h1 closes it, and so do Escape and each Close, with the page's scroll and the frame's box unchanged afterwards."
+ ],
+ "limits": [
+  {
+   "limit": "The look caps every pop-up at 7rem (112 px) below the window's top at every width, to keep the header and the title's first line showing above a full-width phone sheet.",
+   "costs": "From 33rem of width up the sheet sits to the right of the title, so the cap protects nothing there, yet it takes 44 px of thread off the sheet. That matters most on the 1536x640 laptop, where the sheet is only 528 px tall.",
+   "would": "From 33rem of width up, let the sheet rise to just under the header (top about 4.25rem). Keep the 7rem cap only where the sheet spans the full width.",
+   "fixed_by": "look",
+   "element": ""
+  },
+  {
+   "limit": "The look's Composer and Textarea keep the comment field open at its full height at all times (min-height 6rem; rows=\"4\" gives about 124 px). With its label and button the composer is about 234 px at the top of the sheet.",
+   "costs": "On the 1536x640 laptop, a signed-in reader's first view of the sheet is mostly head and empty field, with room for about two comments of the conversation they came to read.",
+   "would": "Draw the comment field one line tall (--control-h) while it is empty and unfocused, and let it open to 6rem on :focus-within or once it holds text (:valid, since it is required). This is CSS only, and gives about 84 px back to the thread.",
+   "fixed_by": "look",
+   "element": ""
+  }
+ ],
+ "worked_out_by": {
+  "slice": "SL-024",
+  "at": "2026-12-03T14:29:35.802Z"
+ }
+}

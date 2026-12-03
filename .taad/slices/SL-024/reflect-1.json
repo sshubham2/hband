@@ -1,0 +1,174 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-024",
+ "stage": "reflect",
+ "attempt": 1,
+ "at": "2026-12-03T17:45:13.408Z",
+ "head": "e274b74cc552c9654ab4e7cec7e539ac88c56d57",
+ "run_id": 12767,
+ "summary": "SL-024 redrew the reader page (/reports/<slug> and /) as a one-window reading screen. The frame takes every pixel left by a 56px header, a compact title line and a one-row band of likes, votes and openers. Comments and private feedback became popover=\"auto\" sheets, and a few lines in thread.js open the sheet that holds a fragment target. It went through a second spike and a second design, four critique and four critique-review passes, a build that was cut off once, and a validate that halted once. It ended with the repro green, all seven E-016 finish bodies passing in three separate stages, and six engine pictures of the Private feedback screen still judged as placeholders.",
+ "payload": {
+  "status": "complete",
+  "summary": "SL-024 redrew the reader page (/reports/<slug> and /) as a one-window reading screen. The frame takes every pixel left by a 56px header, a compact title line and a one-row band of likes, votes and openers. Comments and private feedback became popover=\"auto\" sheets, and a few lines in thread.js open the sheet that holds a fragment target. It went through a second spike and a second design, four critique and four critique-review passes, a build that was cut off once, and a validate that halted once. It ended with the repro green, all seven E-016 finish bodies passing in three separate stages, and six engine pictures of the Private feedback screen still judged as placeholders.",
+  "estimate_error": "Risk was right, size was wrong. High risk held: risk-spike #1 had 2 of its 3 experiments fail, and the popover fork stayed unmeasured until spike #2. Medium size was too small. The build's modified/added list names 24 files (git diff 973513b10..535dba316). The build stage records 33 changed and code-review counted 25. They include 14 rewritten test files that pinned report.html markup by regex (vote_test, remove_test, showall_test, feedback_test, wrap_test, phone_test, stylesheet_test, look_test, the e004_2 acceptance test, the ported rows and others), two new test files, a new corpus, a probe.js exemption and a new thread.js behaviour. Gate reruns: critique 4, critique-review 4, design 2, spike 2, build 2, code-review 2, validate 2, build-check 2. The slice was labelled \"bug fix\", but it was a layout redesign plus a new overlay mechanism, merged with SC-072 to save about $56. A merged redesign of a template pinned by this many tests is large, not medium.",
+  "learned": [
+   {
+    "kind": "process",
+    "lesson": "When a spike rejects a mechanism and the design switches to a replacement, spike the replacement before the design is written. Do not leave it to a build-time test. Spike #1 only exercised <details> (cannot close on Escape). Design #1 then chose popover=auto from memory and left it as a fork that 'forces re-synthesis'. That cost spike #2, design #2 and a second round of critique and critique-review.",
+    "evidence": "risk-spike #2 measured popover=auto in 4 cases (103 OK readings, 0 FAIL) and design-slice #2 was built on its exact spelling. Gate counts: design 2, critique 4, critique-review 4. Design #1's own plan was 'the build's TestCommentsPopUpOpensAndCloses settles it first', which the spike stage's brief forbids."
+   },
+   {
+    "kind": "codebase",
+    "lesson": "The engine photographs only the FIRST entry listed for each named screen. Any screen that needs a signed-in or seeded viewer (Private feedback as a reader, the depth-cap thread) must be listed before its signed-out or fragment-only variant. List the entry that carries the content the design describes first, or the picture judged is the empty one.",
+    "evidence": "All six 'Private feedback' pictures (.taad-scratch/screens/s3-*.png) showed the ~196px signed-out sheet, not the reader's 788px (at 900 tall) sheet. The build's screens list put signed-out /reports/e004-look#feedback ahead of the reader entry (build-slice-1.json, screens lines ~700-711). The seed already has both letters (internal/testutil/seeded/seed.go:85-100)."
+   },
+   {
+    "kind": "process",
+    "lesson": "The engine's covered-control check lists every control under an open overlay as 'unusable'. A bottom sheet over the band therefore halts validate unless the screen design says which controls the open sheet is expected to cover. On this page those are the band's comments and feedback openers, and on a phone also 'Sign in to vote.' and 'Link to this report'. Write that expected list into the pop-up screens' design text for the next overlay slice.",
+    "evidence": "validate-slice #1 halted on 16 faults, all 'Comments' screens, all covered openers or links (wide, phone, laptop and large in light; wide and phone in dark). validate #2 accepted them as design-slice-2.json lines 89, 150 and 263 and passed. That cost a full validate lap with no product change."
+   },
+   {
+    "kind": "codebase",
+    "lesson": "The look rig measures widths 375 and 1280 only, while the engine photographs 390 and 1536x640 (laptop) and 1920x960 as well. Open-pop-up states at 1536x640, where the sheet is 512x528 and the thread scrolls inside it, are measured by no test. Add that size to the pop-up states before relying on the probe for anything laptop-specific.",
+    "evidence": "O-013: TestEveryScreenIsDesigned runs 35 states x 2 widths x 2 schemes. Critique finding m6 cites look_test.go:540 as 375x812 only. validate #2 carried the engine's 'Hide replies overlapping Hide replies' report at 1536x640 as 'not run'."
+   },
+   {
+    "kind": "codebase",
+    "lesson": "Reader-page rules in site.css that were written for the side-by-side rail each break a one-screen layout in a column. The corpus plants each old declaration at the end of the stylesheet and requires the reading screen to read as broken. Replace such rules in place; do not stack overrides on them. Extend internal/server/testdata/reading_screen_corpus.json in the same change.",
+    "evidence": "Critique M1 and O-050 named .stage {align-items:flex-start}, .sheet {flex:999 1 0; min-inline-size:62%}, .rail {flex:1 1 var(--rail)}, .votes > form {flex-basis:100%}, main's 4rem bottom padding and main.reader > .comments {margin-top}. The corpus has 7 rows that must report broken and 6 look-alikes that must stay quiet. The column items use `flex: 1 1 auto; block-size: 0` so lintWrapTriggers is untouched."
+   },
+   {
+    "kind": "estimate",
+    "lesson": "Size any slice that changes report.html, comments.html, feedback.html or site.css's reader rules as large. Eight test files pin their bytes by regex, and the edits only show up when the full internal/server package runs (~150 s). Plan one build pass for the pin rewrites, and run `go test ./internal/server` once per stage rather than per case.",
+    "evidence": "Build modified vote_test, remove_test, showall_test, feedback_test, wrap_test, phone_test, stylesheet_test, look_test, internal/testutil/seeded/main_test.go, the e004_2 acceptance test and tests/acceptance/ported/rows_test.go. Code-review reported internal/server at 155 s, and the build at about 150 s."
+   },
+   {
+    "kind": "process",
+    "lesson": "The review stage must leave the worktree clean. A stage's scratch under .taad-scratch/ inside the worktree is scanned by the fitness rules. Code-review's closing line said the tree was as it was, but untracked .taad-scratch/review files made internal/fitnessrules and Fitness op=check red in the worktree. The package passes in a clean clone. Run `git status --short` as the last step of every stage that writes scratch, or exclude the folder from the scan.",
+    "evidence": "validate-slice #2: `go test -count=1 -p 4 ./...` failed only in internal/fitnessrules, and Fitness op=check reported 18 violations, all inside .taad-scratch/review/. The same package passed in a clean clone of slice/SL-024 at e274b74. The survey's own .taad-scratch contents (overlay and repro files) did not fail it, so it depends on what is left there."
+   },
+   {
+    "kind": "process",
+    "lesson": "E-016's finish tests are never planted in a slice tree. Build, code-review and validate each rebuilt the same go -overlay or temp-package-dir harness by hand for the 7 finish bodies. Lines 1, 2, 3, 4 and 7 are tagged tests in internal/testutil/headless and run through -overlay. Lines 5 and 6 are whole packages and need temp dirs. A repeatable script that reads epics.finish in place (mode=ro) and runs them would save the three reimplementations.",
+    "evidence": "builds#470 (`-tags e016lineN -overlay`, lines 5 and 6 in temp package dirs), reviews#772 (same split, dirs removed afterwards) and validations#282 (scratch clone). The builder's own open item: 'A checks script under .taad/slices/SL-024/checks ... would make the epic check repeatable before validate'."
+   },
+   {
+    "kind": "risk",
+    "lesson": "After a click inside the sandboxed cross-origin report frame, focus lives in the frame, so Escape no longer reaches the page and cannot close an open pop-up. A frame click never light-dismisses either. The Close buttons and a click on the h1's first line do close it. A design or test that relies on Escape must not assume a prior frame click. Site script may not call hidePopover (fitness rule), so there is no script fix.",
+    "evidence": "builds#470 and validations#282 both measured it. Spike 214 r1: 4/4 cases, 0 pointerdowns reached the top document. Finish line 3 passes because it never clicks the frame."
+   },
+   {
+    "kind": "design",
+    "lesson": "Even with a real 9.9 KB DeepThread body (the M1 fix), the engine's 'space' check still flagged 37-57% open space on the Report and Comments pictures. It measured the staging report's own centred column inside the frame, and the validator had to dismiss it as the report's own margins. A report body that fills the frame width would avoid that noise next time the reader screens are photographed.",
+    "evidence": "validate-slice #2 item 3 (s1-wide-light: the frame fills y~135-843 with 'Look Notes' centred in its own column). O-022: DeepThread's e004-look body is a real 9.9 KB report with sections, a table and a list, with own colours, in internal/testutil/program/thread.go."
+   }
+  ],
+  "lessons_judged": [
+   {
+    "id": 950,
+    "verdict": "used",
+    "why": "The design drew page-dependent sign-in links only for signed-out viewers and edited no handler or 303 Location. That kept TestReaderPagesShareOneLayout's byte-identity for signed-in viewers; it passes."
+   },
+   {
+    "id": 941,
+    "verdict": "used",
+    "why": "Design item (7) bans a pure #ff0000 or #00ff00 in the new chrome and requires light-dark() tokens. No signal-colour failure occurred, and the found-state blank assay passes."
+   },
+   {
+    "id": 1032,
+    "verdict": "used",
+    "why": "It led to keeping .rail as the band and moving both pop-ups outside .rail, so the rail-over-frame guard stays meaningful. It also led to new pop-up states in TestEveryScreenIsDesigned, reached by fragment URL, with re-planted faults."
+   },
+   {
+    "id": 1021,
+    "verdict": "used",
+    "why": "It pushed the design to make popover the existing section.comments and section.feedback, not a wrapper box, which the spike's wrapper version broke 3 tests on. Level 5 was re-measured at 360 px (>= 240 px). The pop-up's literal padding and border are modelled in phone_test."
+   },
+   {
+    "id": 955,
+    "verdict": "not relevant",
+    "why": "Neither the depth cap nor the indent changed. The thread only moved into a pop-up, whose width was checked at 360 and at 375 (both modes) for level 5 >= 240 px, not at the 400 and 1000 widths the lesson names."
+   },
+   {
+    "id": 944,
+    "verdict": "used",
+    "why": "The redraw relied on / and /reports/<slug> sharing one renderReader template and on SignInNext coming from the stored slug only on the report page, so the sign-in links return to the right page. No Go handler was edited."
+   },
+   {
+    "id": 1001,
+    "verdict": "used",
+    "why": "The new mirror tests use headless.Open and Tab.Call. The non-mobile 375x844 case in TestNothingSpillsFromTheReadingScreen asserts against a 15 px classic scrollbar, as the lesson's scrollbar caveat implies."
+   },
+   {
+    "id": 957,
+    "verdict": "used",
+    "why": "The critic's majors targeted viewport and input shapes: the 1536x640 budget, main shrinking in a column flex body, the voted 39-character reader and the stacked rail rules. Build mutations proved the fixes (O-023, O-024 and O-050 each fail the named test without them). Spelling findings were capped at one round (m1, m3, no more spelling work). Some spelling effort still went in, for 9 corpus rows."
+   },
+   {
+    "id": 963,
+    "verdict": "used",
+    "why": "The feedback pop-up keeps today's order so /reports/<slug>/feedback comes before the reader's own message and the author's reply, and finish line 5 and TestVotesAndFeedbackFromTheReadingScreen pass."
+   }
+  ],
+  "missed": [
+   {
+    "gate": "critique",
+    "dimension": "cross-cutting-conformance",
+    "severity": "minor",
+    "what": "The design planned engine photographs of /reports/<slug>#comments, #feedback and #feedback-sent, and its contract lets an open bottom sheet cover the band's openers (spike constraint 1). It never said that the engine's covered-control check lists every covered control as 'unusable', or that on a phone the sheet also covers 'Sign in to vote.' and 'Link to this report'. Nothing in the screen text told the validator these were expected.",
+    "caught_by": "validate-slice #1, 16 'unusable' faults on the Comments screens (wide, phone, laptop and large in light; wide and phone in dark). validate #2 accepted them as the design after a lap.",
+    "prescribed_fix": ""
+   },
+   {
+    "gate": "code-review",
+    "dimension": "drift-from-design",
+    "severity": "minor",
+    "what": "The build listed the signed-out /reports/e004-look#feedback screen before the reader entry. The engine photographs the first entry, so all six 'Private feedback' pictures showed a ~196px signed-out sheet instead of the reader's sheet with the note, composer and letters. Code-review flagged the missing #feedback-sent reader screen as drift but not that the first listed entry decides the picture.",
+    "caught_by": "validate-slice #1: the frontend designer judged 6 of 18 pictures short (placeholder). The model validate #2 carried it forward as 'list the reader entry first'.",
+    "prescribed_fix": ""
+   },
+   {
+    "gate": "critique",
+    "dimension": "test-coverage",
+    "severity": "minor",
+    "what": "The design bound pop-up geometry and the look rig to 375 and 1280 widths, the finish line 7 sizes, but the engine also photographs 1536x640 and 1920x960. No check opens the comments pop-up at 1536x640 (512x528 sheet). So the engine's 'Hide replies' overlap report there is unmeasured, and validate recorded it as 'not run'.",
+    "caught_by": "validate-slice #1 engine picture; unmeasured at validate #2",
+    "prescribed_fix": ""
+   }
+  ],
+  "what_went_wrong": [
+   "Design ran twice. Design #1 deferred the popover=auto fork to the build's own test, after spike #1 had measured only <details> (it cannot close on Escape) and 2 of its 3 experiments failed. The fork decider then sent the slice back to spike #2 and the whole design was rewritten. That added 2 more critique and 2 more critique-review passes (4 each in total), and every one of those passes was disposed by a model, not a person.",
+   "build-check #1 halted. The survey called the work 'unbuilt' while marking 11 must-keep criteria as already present. The engine read that as 'partial' and asked, and build-check #2 had to 'build anyway'. One wasted gate on a slice whose repro already failed in 8 of 8 cases.",
+   "build-slice #1 was cut off by the provider's 5-hour limit. Attempt 2 inherited half-correct fitness.yaml rules from attempt 1 (no (?i), no <dialog> ban, backtick hole, quoting) and had to audit and fix them before anything else.",
+   "The build half-implemented an accepted fix. O-055 (M-add-2) asked for the depth-cap landing in both the look rig and the engine's screens, and only the look-rig half was built. Code-review had to find it. It also found undeclared drift: the `avatars` flag was dropped from the reader #comments state, the heights list was not moved to the pop-up states, and the reader #feedback-sent screen was not named. The screens half was then waived (N-528/N-529) and the engine never photographed the deep thread.",
+   "validate #1 halted on 16 covered-control faults that are the accepted pop-up design. validate #2 passed after a model explained them, while 6 'Private feedback' pictures still showed the signed-out sheet. The frontend designer's 'falls short' verdict on them was carried, not fixed, so no engine picture judged the signed-in feedback sheet.",
+   "Code-review judged 16 of 25 changed files by git diff only (including 1481-line feedback_test.go, 964-line look_test.go and probe.js). Its findings were omitted screens, gofmt and a comment. Its claim that the tree was left as it was proved false: untracked .taad-scratch/review files turned internal/fitnessrules red in the worktree (18 Fitness op=check violations), and only validate noticed.",
+   "Test-file hygiene debts were waived as notes. gofmt on look_test.go:545 and thread.go went to N-255. The unwanted-popover-display guard, which was in fact built, was waived as N-512 in the same pass. The sign-in-link probe role was waived as N-513 although the design and the build did add it, so the waiver notes disagree with what shipped."
+  ],
+  "unknowns": [
+   "Does it matter to real readers that, after a click inside the cross-origin report frame on desktop, Escape no longer closes an open pop-up? Close and the title click still work. Keyboard-only readers never click the frame, but a reader who clicks it to scroll the report loses Escape.",
+   "Is the engine's 'Hide replies' overlap at 1536x640 inside the comments pop-up a real defect or an artefact of the photographer scrolling the pop-up? Nobody measured it, and the look rig does not run that size.",
+   "Should a pop-up opened by thread.js at load show Chrome's :focus-visible ring on the container? The builder saw it at 1536x640, and the engine's Comments pictures show the ring and the sheet scrolled to its end, which the validator ascribed to the photographing tool. This needs a person's call on look and a re-check of a real #comments landing.",
+   "Can the engine's sign-in steps reach /reports/e004-look#feedback-sent as a reader? The header's sign-in link returns to the path without its fragment. Code-review raised it, and the design's slice checks and the Private feedback page's step 38 both name that state."
+  ],
+  "candidates": [
+   {
+    "title": "Photograph the signed-in reader's Private feedback sheet, the reader #feedback-sent state and the depth-cap thread in the engine's screens",
+    "urgency": "soon",
+    "why": "validate-slice #2 ('look falls short [placeholder]'): all 6 'Private feedback' pictures (.taad-scratch/screens/s3-wide, s3-phone, s3-laptop, s3-large in light; s3-wide and s3-phone in dark) show the ~196px signed-out sheet. The design plans the reader's sheet, reaching 732/788/528/848 px at 844/900/640/960 tall. The cause is entry order in the build's declared screens (build-slice-1.json, screens lines ~700-711, signed-out /reports/e004-look#feedback before the reader entry), not product code. The seed already holds both letters (internal/testutil/seeded/seed.go:85-100). The same screens list still lacks /reports/e004-look#comment-5 (th.IDs[4], signed out, no steps; N-528/N-529 were waived 'until a run shows it failing') and the reader #feedback-sent screen. The 6 pictures are that failing run. Counts: 6 pictures, 2 missing screens."
+   },
+   {
+    "title": "Probe the open comments and feedback pop-ups at 1536x640 and 1920x960 in the look rig",
+    "urgency": "soon",
+    "why": "The engine's picture at 1536x640 reported 'Hide replies' overlapping 'Hide replies' (rated poor), and validate #2 listed it as 'not run'. The look rig measures 375 and 1280 widths only (O-013: 35 states x 2 widths x 2 schemes; critique m6 cites look_test.go:540). The open pop-up at the laptop size (512x528, thread scrolling inside it) is probed by no test. Add the two engine sizes to the pop-up states in TestEveryScreenIsDesigned, or one case in TestNothingSpillsFromTheReadingScreen. Then confirm the overlap is real or retire it."
+   },
+   {
+    "title": "Keep untracked stage scratch out of the fitness scan so the worktree suite stays green",
+    "urgency": "soon",
+    "why": "validate-slice #2: `go test -count=1 -p 4 ./...` in the slice worktree failed only in internal/fitnessrules. Fitness op=check reported 18 violations, all in untracked .taad-scratch/review/ files left by code-review. The same package passes in a clean clone of slice/SL-024 at e274b74. The survey-time .taad-scratch contents (overlay and repro files) did not trip it, so any stage that copies site files there can turn the gate red. Exclude `.taad-scratch/**` in the .taad/fitness.yaml globs or the fitnessrules test walker."
+   }
+  ],
+  "reason": "Reflection built from the full slice record in the prompt. The ledger was not read.",
+  "filed": []
+ }
+}
