@@ -634,8 +634,8 @@ const rsSpill = `(async (A) => {` + rsLib + `
 // and dark, signed out and signed in, with each pop-up opened by one click on its opener and
 // every <details> opened, nothing on the page or in the open pop-up overflows sideways, overlaps
 // or is cut off. The phone is run in mobile emulation (the mode of the finish test) and again as
-// the non-mobile 390-wide picture the engine photographs, where the pop-up's own scrollbar
-// takes 15 px; a comment at the depth cap keeps at least 240 px inside the comments pop-up.
+// a non-mobile 375x844 (dark only), where the pop-up's own scrollbar takes 15 px; a signed-in
+// comment at the depth cap keeps at least 240 px inside the comments pop-up at 375 wide.
 func TestNothingSpillsFromTheReadingScreen(t *testing.T) {
 	w := seedLook(t)
 	b := newLookBrowser(t)
