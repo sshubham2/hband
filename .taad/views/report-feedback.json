@@ -1,0 +1,350 @@
+{
+ "name": "Private feedback",
+ "slug": "report-feedback",
+ "job": "Send the author a private note about a report and read their replies",
+ "in_shell": false,
+ "where": "internal/server/templates/feedback.html (the \"feedback\" define: section.feedback#feedback, popover=\"auto\"), called by internal/server/templates/report.html after div.stage and before the comments define. Styled in internal/server/static/site.css (Pop-up, Pop-up head, Close and Feedback pop-up content). Opened by the band's 'Private feedback' opener (popovertarget=feedback, drawn by the report page), or by internal/server/static/thread.js on a landing at /reports/<slug>#feedback or #feedback-sent (the 303s from internal/server/feedback.go:52 and :84). The same markup is drawn on / for the newest report.",
+ "purpose": "Send the author a private note about the report open behind it. A note sent earlier, and the author's answer to it, can be read in the same sheet later.",
+ "elements": [
+  {
+   "name": "Message field and 'Send to the author'",
+   "tier": "essential",
+   "when": "throughout",
+   "why": "This is the one thing a signed-in reader opens the sheet for: write a few sentences to the author and send them. Without it the sheet has no reason to exist."
+  },
+  {
+   "name": "Sign-in link for a signed-out reader ('Sign in to send the author private feedback.')",
+   "tier": "essential",
+   "when": "throughout",
+   "why": "For a reader who is not signed in, this link is the only way to the field. It returns them to this report, where they open the sheet again and write."
+  },
+  {
+   "name": "Privacy note ('Only the author reads this. It is not posted as a comment.')",
+   "tier": "supporting",
+   "when": "throughout",
+   "why": "A reader writes candidly only when they trust that nobody else will see it. The note is what separates this sheet from the public comments, so it sits right above the field."
+  },
+  {
+   "name": "Sheet head ('Feedback for the author') with the top Close",
+   "tier": "supporting",
+   "when": "throughout",
+   "why": "It says what the sheet is and who reads it, and offers a way out at once. It scrolls away with a long correspondence."
+  },
+  {
+   "name": "'Sent to the author.' confirmation",
+   "tier": "supporting",
+   "when": "after",
+   "why": "Once the reader sends, they need to know the note arrived. The green notice appears under the form after the send, scrolled into view."
+  },
+  {
+   "name": "Your letters and the author's replies",
+   "tier": "supporting",
+   "when": "after",
+   "why": "They exist only after a first send. A returning reader scrolls down to see whether the author answered. They read as a correspondence, oldest first, each reply under a cobalt rule with the Author badge."
+  },
+  {
+   "name": "End Close",
+   "tier": "supporting",
+   "when": "on-demand",
+   "why": "A reader who has scrolled through a long correspondence can close the sheet from where they are, without going back to the top."
+  },
+  {
+   "name": "The report beside it",
+   "tier": "supporting",
+   "when": "throughout",
+   "why": "On a desktop the reader is writing about a passage. The left of the report stays visible, and it can still be scrolled while the sheet is open (a click in it does not close the sheet)."
+  },
+  {
+   "name": "The report's title above it",
+   "tier": "supporting",
+   "when": "throughout",
+   "why": "It names the report the note is about, and it is the place to click to close the sheet. It is never covered."
+  },
+  {
+   "name": "Admin-page link for the author",
+   "tier": "optional",
+   "when": "rarely",
+   "why": "Only the owner sees it, and only when they open their own report's sheet. They do not write to themselves, so it points them to where readers' notes are read."
+  }
+ ],
+ "layout": "Over the reading screen, which stays as it is laid out (the header, the title line, the frame and the band), the sheet stands on the window's bottom edge: no border at the bottom, top corners rounded at 8px, a 1px --edge outline, a --panel fill, and no shadow or scrim. On a phone it is the full width. From 33rem up it is 512px wide, with its right edge on the frame's right edge. It is as tall as its content, and never reaches higher than 112px from the window's top, so the header and the title's first line always show above it. Top to bottom inside (padding 16px top and bottom, 12px at the sides):\n1. The head row: 'Feedback for the author' (18px, 700) at the left, a quiet 'Close' at the right, 12px of space, then a hairline and 16px.\n2. The privacy note, muted at 14px.\n3. The composer: 'Your message to the author' (14px, 500) over a full-width four-row field (about 124px), then the cobalt 'Send to the author' at the start under it.\n4. After a send, the green 'Sent to the author.' notice.\n5. The correspondence, oldest first. Each letter starts with a hairline, then a muted 'You wrote <time>' byline and the body at 16px/1.6. The author's replies follow, each 12px under it behind a 2px cobalt rule, with the Author badge and a time.\n6. The neutral end 'Close', 24px under the last item.\nThe eye goes from the bold head down to the field and the cobalt Send, which for a signed-in reader is the only filled control on screen. Content taller than the sheet scrolls inside it, vertically only. The head scrolls away with it.",
+ "uses": [
+  "Pop-up",
+  "Pop-up head",
+  "Close",
+  "Quiet button",
+  "Neutral button",
+  "Feedback pop-up content",
+  "Hint",
+  "Sign-in prompt link",
+  "Link",
+  "Composer",
+  "Textarea",
+  "Primary button",
+  "Notice",
+  "Feedback message",
+  "Byline",
+  "Badge"
+ ],
+ "states": [
+  {
+   "state": "closed",
+   "shows": "Not drawn and takes no room. The report page shows its band with 'Private feedback' (an up chevron) at the right end."
+  },
+  {
+   "state": "open, a signed-in reader who has never written",
+   "shows": "Head, privacy note, composer, end Close. The sheet is about 425px tall on the bottom edge, and the report shows above it (and to its left on a desktop)."
+  },
+  {
+   "state": "open, a reader with letters (the real case: two letters, the first answered)",
+   "shows": "Head, note, composer, then the correspondence. The sheet reaches its cap (732px at 844 tall, 788 at 900, 528 at 640, 848 at 960) and scrolls inside. The first screen shows the composer and the start of the first letter, with the author's cobalt-ruled reply in view at 390x844 and 1280x900."
+  },
+  {
+   "state": "sent (landing on #feedback-sent)",
+   "shows": "thread.js opens the sheet. The green 'Sent to the author.' notice under the form is scrolled to 1rem under the sheet's top when the sheet scrolls, and sits where it is when the sheet does not. The field is empty again, and the new letter is the last in the list. If the comments sheet was open before, it is closed."
+  },
+  {
+   "state": "signed out (opener, or a signed-out POST landing on #feedback)",
+   "shows": "A short sheet of about 190px: head, the cobalt underlined 'Sign in to send the author private feedback.' link (it returns to /reports/<slug>, or to / on the home page), end Close."
+  },
+  {
+   "state": "the author (owner)",
+   "shows": "Head, 'Readers' feedback on this report is on its admin page.' with the link, end Close. There is no composer."
+  },
+  {
+   "state": "a long letter (up to 5000 characters, or an unbroken word)",
+   "shows": "Line breaks kept (pre-wrap). An unbroken run breaks anywhere inside the sheet's width. The sheet scrolls vertically and never sideways."
+  },
+  {
+   "state": "many letters (a regular reader, a dozen letters)",
+   "shows": "The same sheet at its cap, scrolling inside. The head scrolls away, and the end Close waits after the last reply. Escape and a click on the title or header still close it."
+  },
+  {
+   "state": "without thread.js",
+   "shows": "A landing on #feedback or #feedback-sent leaves the sheet closed. One click on 'Private feedback' opens it, and the sent notice still shows, because the fragment is still the target."
+  },
+  {
+   "state": "loading",
+   "shows": "None. The sheet's content is in the page, so it appears at once, with no motion."
+  },
+  {
+   "state": "refused send (blocked account 403, report gone 404, service 503) or own letters unreadable",
+   "shows": "Unchanged: the server's plain refusal page, or the 503 page."
+  },
+  {
+   "state": "dark",
+   "shows": "--panel #172131 with the #6f7f98 edge over the navy paper or the report's own canvas. The muted text, the cobalt Send and reply rules, and the green notice all come from the light-dark() tokens."
+  }
+ ],
+ "phone": "At 390 (and 375) the sheet is the window's full width, flush with both sides, with its top edge 112px down. Above it are the 56px header and the title's first line, the only report context left. The frame and the band are covered while it is open. The privacy note wraps to two lines and the field is about 364px wide (349 when the sheet scrolls and Chrome draws its scrollbar). The Send button ends about 367px into the sheet, so the composer and the start of the first letter share the first screen. Nothing changes at a breakpoint: the width comes from min(100%, 32rem) and the margins from clamp(). A phone's own keyboard covering the lower sheet while typing is not measured here.",
+ "content": "Real size: a signed-in reader who has written to the author twice about this report. The first letter is short (about 100 characters) and the author answered it in two sentences. The second is about 360 characters in three short paragraphs and is not answered yet. Letters run up to 5000 characters, and a regular reader may have a dozen on one report. Other content: for a reader who never wrote, the note and the composer only; signed out, one line; for the owner, one line. The staging seed has only the first letter and its reply, so the builder adds the second letter so the photographed sheet reaches its cap, as it does for real readers.",
+ "plan": [
+  {
+   "size": "phone",
+   "regions": [
+    {
+     "name": "the feedback sheet",
+     "holds": "Head with Close, privacy note, composer, and the start of the correspondence (the first letter and the author's reply), scrolling inside up to the end Close",
+     "serves": [
+      "Message field and 'Send to the author'",
+      "Sign-in link for a signed-out reader ('Sign in to send the author private feedback.')",
+      "Privacy note ('Only the author reads this. It is not posted as a comment.')",
+      "Sheet head ('Feedback for the author') with the top Close",
+      "'Sent to the author.' confirmation",
+      "Your letters and the author's replies",
+      "End Close",
+      "Admin-page link for the author"
+     ],
+     "find": "section#feedback",
+     "share": 87
+    },
+    {
+     "name": "the report's title above it",
+     "holds": "The report's title on its first line (18px, 700), uncovered: which report the note is about, and the place to click to close the sheet",
+     "serves": [
+      "The report's title above it"
+     ],
+     "find": "main.reader > h1",
+     "share": 2
+    }
+   ],
+   "primary": "the feedback sheet",
+   "focus": "The sheet takes everything below the title: 390 by 732px, a --panel sheet with rounded top corners and an --edge outline rising over the report. The eye lands on the bold 'Feedback for the author', then the field and the cobalt 'Send to the author', the only filled control on the screen.",
+   "primary_share": 87,
+   "blank_share": 2,
+   "blank_why": "Almost none: the header, the title line and the sheet meet edge to edge. The only open space is the short gap at the end of the title line."
+  },
+  {
+   "size": "wide",
+   "regions": [
+    {
+     "name": "the feedback sheet",
+     "holds": "512 by 788px on the bottom edge, right edge 48px from the window's: head, note, composer, then the first letter and the author's reply, with the second letter below, scrolling inside",
+     "serves": [
+      "Message field and 'Send to the author'",
+      "Sign-in link for a signed-out reader ('Sign in to send the author private feedback.')",
+      "Privacy note ('Only the author reads this. It is not posted as a comment.')",
+      "Sheet head ('Feedback for the author') with the top Close",
+      "'Sent to the author.' confirmation",
+      "Your letters and the author's replies",
+      "End Close",
+      "Admin-page link for the author"
+     ],
+     "find": "section#feedback",
+     "share": 35
+    },
+    {
+     "name": "the report beside it",
+     "holds": "The left 672px of the report frame (about 716px tall), still readable and scrollable while the reader writes about it. Its right part lies under the sheet.",
+     "serves": [
+      "The report beside it"
+     ],
+     "find": "iframe.report-frame",
+     "share": 42
+    },
+    {
+     "name": "the report's title above it",
+     "holds": "The 22px one-line title over the byline, uncovered",
+     "serves": [
+      "The report's title above it"
+     ],
+     "find": "main.reader > h1",
+     "share": 3
+    }
+   ],
+   "primary": "the feedback sheet",
+   "focus": "The sheet is the one raised surface: a --panel sheet with an --edge outline and the only cobalt fill (Send), standing on the bottom edge over the right of the report. The eye lands on its bold head, then the field. Its 512px width is sized to writing: a field of about 60 characters a line, and letters at a reading measure. The report stays readable to its left.",
+   "primary_share": 35,
+   "blank_share": 10,
+   "blank_why": "Under 30: the 48px side gutters that line the frame and sheet up under the header, and the report's own margins inside the frame, which are the author's HTML."
+  },
+  {
+   "size": "laptop",
+   "regions": [
+    {
+     "name": "the feedback sheet",
+     "holds": "512 by 528px (the window minus 112px) with its right edge on the frame's: head, note and the whole composer (Send ends about 330px down), then the start of the first letter, scrolling inside",
+     "serves": [
+      "Message field and 'Send to the author'",
+      "Sign-in link for a signed-out reader ('Sign in to send the author private feedback.')",
+      "Privacy note ('Only the author reads this. It is not posted as a comment.')",
+      "Sheet head ('Feedback for the author') with the top Close",
+      "'Sent to the author.' confirmation",
+      "Your letters and the author's replies",
+      "End Close",
+      "Admin-page link for the author"
+     ],
+     "find": "section#feedback",
+     "share": 27
+    },
+    {
+     "name": "the report beside it",
+     "holds": "The left 928px of the 1440px frame, about 456px tall, readable beside the sheet",
+     "serves": [
+      "The report beside it"
+     ],
+     "find": "iframe.report-frame",
+     "share": 43
+    },
+    {
+     "name": "the report's title above it",
+     "holds": "The one-line 22px title over the byline",
+     "serves": [
+      "The report's title above it"
+     ],
+     "find": "main.reader > h1",
+     "share": 4
+    }
+   ],
+   "primary": "the feedback sheet",
+   "focus": "On this short window the sheet takes the full height it is allowed, so the whole composer (head, note, field, Send) is in view without scrolling. The eye lands on the head and the field, picked out by the sheet's outline and the cobalt Send. The wide report stays to its left.",
+   "primary_share": 27,
+   "blank_share": 9,
+   "blank_why": "Under 30: the 48px gutters that align the frame and the sheet with the header, and the report's own margins inside the frame."
+  },
+  {
+   "size": "large",
+   "regions": [
+    {
+     "name": "the feedback sheet",
+     "holds": "512 by 848px on the bottom edge, right edge 48px in: head, note, composer, the first letter with its reply and the start of the second, scrolling inside",
+     "serves": [
+      "Message field and 'Send to the author'",
+      "Sign-in link for a signed-out reader ('Sign in to send the author private feedback.')",
+      "Privacy note ('Only the author reads this. It is not posted as a comment.')",
+      "Sheet head ('Feedback for the author') with the top Close",
+      "'Sent to the author.' confirmation",
+      "Your letters and the author's replies",
+      "End Close",
+      "Admin-page link for the author"
+     ],
+     "find": "section#feedback",
+     "share": 24
+    },
+    {
+     "name": "the report beside it",
+     "holds": "The left 1312px of the 1824px frame, about 776px tall, readable beside the sheet",
+     "serves": [
+      "The report beside it"
+     ],
+     "find": "iframe.report-frame",
+     "share": 55
+    },
+    {
+     "name": "the report's title above it",
+     "holds": "The one-line title over the byline",
+     "serves": [
+      "The report's title above it"
+     ],
+     "find": "main.reader > h1",
+     "share": 3
+    }
+   ],
+   "primary": "the feedback sheet",
+   "focus": "The big window gives its extra width to the report, not to the note. The sheet keeps the 512px writing measure and the tallest height it is allowed, standing out as the only outlined panel with a cobalt fill. The eye lands on its head and the field.",
+   "primary_share": 24,
+   "blank_share": 12,
+   "blank_why": "Under 30: the 48px gutters, and the margins the author's report keeps inside its 1824px frame (the report's own HTML, which this page does not draw)."
+  }
+ ],
+ "for_the_builder": [
+  "Start from the foundation and the shell built from the look's steps. These rules must already be in site.css: the '[popover]:not(:popover-open) { display: none !important; }' guard, the Pop-up geometry (inline-size min(100%, var(--popup)), max-block-size calc(100% - 7rem), margin auto clamp(0px, 100% - 33rem, max(1rem, (100% - var(--reading)) / 2 + 1rem)) 0 auto, literal padding 1rem .75rem, a 1px solid border with border-color var(--edge) and border-bottom-width 0, top radius var(--radius), background-color var(--panel), color var(--ink)), Pop-up head, Close and the Sign-in prompt link. No rule matching section#feedback may declare position, inset, top, right, bottom, left or any overflow.",
+  "internal/server/templates/feedback.html: keep the define name, section.feedback and id=feedback, and add popover=\"auto\" to the section. Replace the bare h2 with <div class=\"pop-head\"><h2>Feedback for the author</h2><button type=\"button\" popovertarget=\"feedback\" popovertargetaction=\"hide\">Close</button></div>, using whatever class the foundation binds the top Close (Quiet button) to.",
+  "In the same file, keep the three viewer branches and their words exactly. Signed out, the hint becomes <p class=\"feedback-hint\"><a href=\"/auth/github/login?next={{.SignInNext}}\">Sign in to send the author private feedback.</a></p>, styled by the Sign-in prompt link rule and covered by the probe's sign-in role. The owner's hint and its /admin/reports/<slug>#feedback link are unchanged. The reader's note, form (action /reports/<slug>/feedback, textarea name=body required maxlength=5000 rows=4), hidden p#feedback-sent and ol.own-feedback stay in today's order: form before letters, as lesson #963 requires.",
+  "In the same file, after the branches close and before </section>, add the end Close as the section's last child in every branch: <button type=\"button\" popovertarget=\"feedback\" popovertargetaction=\"hide\">Close</button>, a Neutral button at --control-h with margin 1.5rem 0 0. Both Closes are type=button and outside the form, so an anonymous page still has no <form> or <textarea>. Do not add autofocus: on a phone it would raise the keyboard over the sheet for a reader who came to read a reply, and on #feedback-sent it would pull the view away from the notice.",
+  "internal/server/templates/report.html: make sure {{template \"feedback\" .}} is called after div.stage closes and before {{template \"comments\" .}}, outside .rail, so the DOM order stays #votes < #feedback < #comments. Make sure the band's feedback opener reads 'Private feedback' with popovertarget=feedback. Both belong to the report page's steps: check they are there, and do not draw them twice.",
+  "internal/server/static/site.css, for the content: take .feedback out of the Card rule (line 146), so the sheet's fill, edge and padding come only from the Pop-up rule. Delete '.feedback > h2 { margin: 0 0 var(--space-1); }', since the head's h2 is margin 0 through .pop-head. Keep '.feedback-hint, .feedback-note { margin: 0 0 var(--space-4); }' (both --text-sm, --ink-muted, line-height --leading). Keep '.feedback form { margin: .75rem 0 0 }' and the Composer rules (label weight 500, the field stretching, the button at the start). Keep the textarea at display block, width 100%, max-width 100%, min-height 6rem, margin 0 0 .75rem. In the scroll-margin rule, put #feedback-sent in place of .feedback (scroll-margin-top: 1rem), so the sent notice lands 1rem under the sheet's top.",
+  "site.css, the correspondence: .own-feedback is list-style none, margin 1.25rem 0 0, padding 0. Each .feedback-message has a 1px --rule top edge, padding-top 1rem and margin-top 1rem. Its byline ('You wrote <time>') is --text-sm, --ink-muted, sans, with line-height --leading-tight. Make sure '.feedback .body' gets the thread body's rule: --text-md, --ink, line-height --leading, margin .25rem 0, white-space pre-wrap, overflow-wrap anywhere. .feedback-reply is unchanged: no fill, a 2px --action left rule, padding .25rem 0 .25rem .75rem, margin .75rem 0 0, with the Author badge. .feedback-sent stays the success Notice (margin .75rem 0) and is drawn only by #feedback-sent:target. The [hidden]:not(:target) guard keeps it undrawn otherwise. Nothing in the sheet may set a width wider than its content box.",
+  "internal/testutil/seeded/seed.go: after the author's reply (line 94) and before the blocked account's steps, have the same reader send a second, unanswered letter, so the photographed sheet has real-size content: \"Two smaller things from a second read.\\n\\nThe table in the third section runs past the right edge on my phone, so I turned it sideways to read the last column.\\n\\nAnd in the closing section, is the page-weight figure measured with the images embedded or without them? The text does not say, and it changes how the comparison reads.\" Check it with mustSeeOther. Post it after the reply so the one-reply-form check at line 89 still holds. Then run go test -count=1 ./internal/testutil/seeded/... and keep it passing.",
+  "Open the seeded app (go run ./internal/testutil/seeded -port <port>), signed in as the seeded reader, at /reports/e004-look#feedback and /reports/e004-look#feedback-sent, at 390x844, 1280x900 (light and dark), 1536x640 and 1920x960. Check: the sheet stands on the bottom edge with no bottom border; its top is at 112px (it reaches its cap with the two letters); its right edge is at x=1232 at 1280, 1488 at 1536 and 1872 at 1920; it is flush with both sides at 390. The header and the title's first line are uncovered. 'Send to the author' is in the first screen of the sheet at 1536x640. Nothing scrolls sideways inside the sheet. The green notice shows only on #feedback-sent.",
+  "Open /reports/e004-look#feedback signed out and as the owner. Signed out: a short sheet (head, the sign-in link, end Close), and the link's next is /reports/e004-look. On /#feedback the next is /. Owner: the admin-page hint. Close it each way: Escape, the top Close, the end Close, and a click on the title's first line. Each must close it with the page and the frame unmoved. A click in the report frame must not close it.",
+  "Name these screens for the engine's photographs: /reports/e004-look#feedback and /reports/e004-look#feedback-sent as the reader. Measure regions by section#feedback (primary), iframe.report-frame and main.reader > h1."
+ ],
+ "limits": [
+  {
+   "limit": "Each sheet has a Close after its head and another as its last child in every viewer's branch, as the code design's pop-up contract requires (feedback.html: 'a Close after its h2 and another as its last child').",
+   "costs": "On the short signed-out and owner sheets (one line of words), the second Close sits about 60px under the first, so the same action shows twice in a small space.",
+   "would": "Draw the end Close only in the reader's branch, where letters can outgrow the sheet and scroll its head away.",
+   "fixed_by": "design",
+   "element": ""
+  },
+  {
+   "limit": "A refused send (a blocked account's 403, a report unpublished meanwhile, a 503) answers the server's bare text page. The brief keeps the behaviour of sending private feedback unchanged.",
+   "costs": "The reader leaves the reading screen for a plain page and loses what they wrote.",
+   "would": "Answer by reopening the sheet with the draft kept in the field and the refusal as a danger Notice above it.",
+   "fixed_by": "request",
+   "element": ""
+  },
+  {
+   "limit": "On a landing at #feedback-sent, thread.js only opens the sheet and scrolls the notice into view. The code design's fragment opener moves no focus.",
+   "costs": "A keyboard or screen-reader user is left at the top of the page. They are not told 'Sent to the author.', and they have to Tab through the header, title, frame and band to reach the sheet.",
+   "would": "Move focus to the sent notice (tabindex=-1) when the sheet opens on #feedback-sent.",
+   "fixed_by": "design",
+   "element": ""
+  }
+ ],
+ "worked_out_by": {
+  "slice": "SL-024",
+  "at": "2026-12-03T14:30:47.630Z"
+ }
+}
