@@ -170,6 +170,11 @@
         ["accent send feedback", ".feedback form button", "accent", "onAccent", "fill"],
         ["accent send reply", ".feedback-inbox form button", "accent", "onAccent", "fill"],
         ["accent upload", "form[action=\"/admin/reports\"] button", "accent", "onAccent", "fill"],
+        // The signed-out prompts are links (a contextual hint rule would draw them as muted text), so each place
+        // one sits is judged as a link: --anchor, not the hint's muted colour.
+        ["sign-in prompt in the band", "a.vote-hint", "", "anchor", "text"],
+        ["sign-in prompt in the comments", ".comments .comment-hint a", "", "anchor", "text"],
+        ["sign-in prompt in the feedback sheet", ".feedback .feedback-hint a[href^=\"/auth/\"]", "", "anchor", "text"],
         ["danger summary of .remove", ".remove > summary", "", "danger", "text"],
         ["danger summary of .block", ".block > summary", "", "danger", "text"],
         ["danger summary of .delete", ".delete > summary", "", "danger", "text"],
@@ -227,11 +232,20 @@
 
       // The page-top of the first drawn instance of each kind of control the caller names, and the page's
       // height: what the engine's 4000 px picture can see of the screen as it loads.
+      // A kind first drawn inside an open pop-up is judged against the pop-up, not the page: its top minus the
+      // pop-up's top, at the scroll the landing left, has to be inside the pop-up's own height. Content scrolled
+      // above the pop-up's box counts as reached; content below its bottom is reported as far past any picture.
       stats.tops = {};
       for (const [name, sel] of Object.entries(args.kinds || {})) {
         for (const el of document.querySelectorAll(sel)) {
           if (!visible(el)) continue;
-          stats.tops[name] = Math.round(el.getBoundingClientRect().top + scrollY);
+          const pop = el.closest(":popover-open");
+          if (pop) {
+            const rel = el.getBoundingClientRect().top - pop.getBoundingClientRect().top;
+            stats.tops[name] = rel < pop.clientHeight ? Math.max(0, Math.round(rel)) : 1000000;
+          } else {
+            stats.tops[name] = Math.round(el.getBoundingClientRect().top + scrollY);
+          }
           break;
         }
       }
@@ -249,8 +263,12 @@
       for (const el of document.body.querySelectorAll("*")) {
         if (el.getClientRects().length === 0 || el.tagName === "OPTION") continue;
         const s = getComputedStyle(el);
-        if (s.position === "fixed" || s.position === "sticky") bad("position", el, "is " + s.position + ": a band over the page covers the target of a fragment");
-        if (s.overflowX !== "visible" && s.overflowX !== ownOverflow(el) && !el.matches(".body")) bad("overflow", el, "has overflow-x " + s.overflowX + ": a box that scrolls or clips sideways hides what does not fit");
+        // The one exemption is an open pop-up: the browser's own [popover] rule makes it fixed and lets it scroll
+        // vertically (overflow auto), so it is exempt from fixed, and from overflow-x auto only while it does not
+        // scroll sideways. A box inside a pop-up, or a sticky box anywhere, is judged like any other.
+        const open = el.matches(":popover-open");
+        if (s.position === "sticky" || (s.position === "fixed" && !open)) bad("position", el, "is " + s.position + ": a band over the page covers the target of a fragment");
+        if (s.overflowX !== "visible" && s.overflowX !== ownOverflow(el) && !el.matches(".body") && !(open && s.overflowX === "auto" && el.scrollWidth <= el.clientWidth)) bad("overflow", el, "has overflow-x " + s.overflowX + ": a box that scrolls or clips sideways hides what does not fit");
       }
 
       // (i) nothing is drawn on top of anything else, and the report frame has no rail card on it.
@@ -266,8 +284,13 @@
           }
         }
       }
+      // While a pop-up is open it covers the page under it by design, so the overlap loop probes only what is
+      // inside it (each element is scrolled to the middle of the pop-up's own box, so what lies below its first
+      // screenful is judged too). The check of the frame against the rail above is not affected.
+      const openPop = document.querySelector(":popover-open");
+      const popScroll = openPop ? openPop.scrollTop : 0;
       let probed = 0;
-      for (const el of document.body.querySelectorAll(overlapSel)) {
+      for (const el of (openPop || document.body).querySelectorAll(overlapSel)) {
         if (!visible(el) || (el.tagName === "INPUT" && el.type === "hidden")) continue;
         // Inside a closed details only its own summary is drawn.
         const closed = el.closest("details:not([open])");
@@ -288,7 +311,10 @@
         }
       }
       window.scrollTo(0, 0);
-      stats.overlapProbed = probed;    }
+      if (openPop) openPop.scrollTop = popScroll;
+      stats.overlapProbed = probed;
+      stats.openPop = openPop ? openPop.id : "";
+    }
 
     // (d) contrast: 4.5 for every text, 3 for every filled or bordered control.
     let minText = 99, texts = 0, controls = 0;
@@ -359,7 +385,8 @@
         if (shown !== want) bad("hidden-state", note, "drawn=" + shown + ", want " + want);
       }
       for (const b of document.querySelectorAll("button.toggle")) {
-        if (args.scripts > 0 && !visible(b)) bad("hidden-state", b, "a toggle is still hidden after the script ran");
+        // A toggle inside a closed pop-up is not drawn, with or without the script: only a toggle that is drawn can be hidden.
+        if (args.scripts > 0 && !visible(b) && !b.closest("[popover]:not(:popover-open)")) bad("hidden-state", b, "a toggle is still hidden after the script ran");
         const was = b.hidden;
         b.hidden = true;
         if (getComputedStyle(b).display !== "none") bad("hidden-state", b, "a toggle given the hidden attribute is still drawn");

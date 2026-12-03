@@ -1,0 +1,369 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-024",
+ "stage": "critique",
+ "attempt": 2,
+ "at": "2026-12-03T13:41:32.909Z",
+ "head": "0365d8462ee772cf281e38573d17abdb0264583f",
+ "run_id": 12741,
+ "summary": "The rework answers most of what I raised last time:\n- **M1 (blank frame):** DeepThread gets a real report body.\n- **M3 (main shrinks):** main gets inline-size 100%, and the frame-width assertion is added.\n- **m1 (rule spelling):** the rule now has (?i), and an IDL `el.popover === 'auto'` check backs it.\n- **m2 (closed-state guard):** the `[popover]:not(:popover-open)` guard rule is in, with TestClosedPopUpStaysUndrawn.\n- **m5 (closing tap):** both Close buttons are in, the strip option is gone, and the h1 click point is pinned.\n- **m6 (line 7):** a line-7 mirror is added.\n- **m7 (sign-in links):** a probe role now covers them.\n- **M-add-1 (unquoted finish steps):** line 1's unvoted viewer, line 2's logged-only scroll and line 3's close order are now quoted.\n\nStill owed to the build:\n- **M2 (1536x640 budget):** the budget is now 230 px, reached by widening main, but no fallback is named.\n- **m3 (#feedback-sent look state):** the new text drops capped only from the as-loaded states. It does not say whether the #feedback-sent state keeps capped.\n\nNew in this version: one major and three minors.\n- **Major: the stacked band breaks on the stylesheet's old side-by-side layout rules.** The band now sits under the frame using the kept .stage, .sheet and .rail classes, but the design names no override for the rules written when the rail sat beside the frame (site.css:196-198). Stacked in a column, `.stage { align-items: flex-start }` and `.sheet { min-inline-size: 62% }` make the frame about 62% of main's width. `.rail { flex: 1 1 20rem }` gives the band a 320 px height basis, and the rail's column layout puts the feedback opener on a row of its own. Left as a wrapping row instead, the frame never gets the leftover height. Either way finish line 1 fails at every size until those rules are overridden on the reading screen. The M3 fix on main does not reach them.\n- **Minor: the e004_2 test change is recorded as a faithful port.** The design rewrites an earlier epic's acceptance check but keeps row E42-437 as Ported. The project has an Amended kind for exactly this. The same test's phone-fit loop on /reports/<slug> would also stop measuring the thread.\n- **Minor: the voted-reader case is not checked.** The case for a voted reader with a 39-character login points at the repro test, whose reader never votes.\n- **Minor: the new script rule misses backtick strings.** Its setAttribute pattern does not match backtick-quoted strings, and its because-text names only the bracket-access hole (CC-001).",
+ "payload": {
+  "status": "complete",
+  "verdict": "needs-fixes",
+  "summary": "The rework answers most of what I raised last time:\n- **M1 (blank frame):** DeepThread gets a real report body.\n- **M3 (main shrinks):** main gets inline-size 100%, and the frame-width assertion is added.\n- **m1 (rule spelling):** the rule now has (?i), and an IDL `el.popover === 'auto'` check backs it.\n- **m2 (closed-state guard):** the `[popover]:not(:popover-open)` guard rule is in, with TestClosedPopUpStaysUndrawn.\n- **m5 (closing tap):** both Close buttons are in, the strip option is gone, and the h1 click point is pinned.\n- **m6 (line 7):** a line-7 mirror is added.\n- **m7 (sign-in links):** a probe role now covers them.\n- **M-add-1 (unquoted finish steps):** line 1's unvoted viewer, line 2's logged-only scroll and line 3's close order are now quoted.\n\nStill owed to the build:\n- **M2 (1536x640 budget):** the budget is now 230 px, reached by widening main, but no fallback is named.\n- **m3 (#feedback-sent look state):** the new text drops capped only from the as-loaded states. It does not say whether the #feedback-sent state keeps capped.\n\nNew in this version: one major and three minors.\n- **Major: the stacked band breaks on the stylesheet's old side-by-side layout rules.** The band now sits under the frame using the kept .stage, .sheet and .rail classes, but the design names no override for the rules written when the rail sat beside the frame (site.css:196-198). Stacked in a column, `.stage { align-items: flex-start }` and `.sheet { min-inline-size: 62% }` make the frame about 62% of main's width. `.rail { flex: 1 1 20rem }` gives the band a 320 px height basis, and the rail's column layout puts the feedback opener on a row of its own. Left as a wrapping row instead, the frame never gets the leftover height. Either way finish line 1 fails at every size until those rules are overridden on the reading screen. The M3 fix on main does not reach them.\n- **Minor: the e004_2 test change is recorded as a faithful port.** The design rewrites an earlier epic's acceptance check but keeps row E42-437 as Ported. The project has an Amended kind for exactly this. The same test's phone-fit loop on /reports/<slug> would also stop measuring the thread.\n- **Minor: the voted-reader case is not checked.** The case for a voted reader with a 39-character login points at the repro test, whose reader never votes.\n- **Minor: the new script rule misses backtick strings.** Its setAttribute pattern does not match backtick-quoted strings, and its because-text names only the bracket-access hole (CC-001).",
+  "findings": [
+   {
+    "id": "M1",
+    "severity": "major",
+    "dimension": "unfounded-assumptions",
+    "nature": "defect",
+    "class_of": "rules written for the side-by-side rail, read again in the stacked one-screen layout",
+    "threat": "accident",
+    "claim": "The design keeps .stage, .sheet and .rail and says only that '.stage stacks .sheet above .rail at every width' and that 'main, .stage and .sheet pass the leftover height down'. The only layout mechanics it names are inline-size 100% on main and the frame's min-height floor. The existing declarations, written for the rail beside the frame, break the one-screen geometry in either way of stacking. (1) As a column, `.stage { align-items: flex-start }` stops .sheet stretching across. .sheet is then sized to fit its content, held up only by `min-inline-size: 62%`, so the frame is about 62% of main's width: roughly 734 px at 1280 against the contract's 1184, which caps line 1 near 40%. In the same column, `.rail { flex: 1 1 var(--rail) }` turns 20rem into a 320 px height basis, so the band takes about 320 px of the 230–316 px budgets on its own. `.rail`'s `flex-direction: column; gap: var(--space-4)` also puts the feedback opener, a sibling of section.votes, on a third row, against 'at most 2 rows at 375 unvoted'. The 1.5rem row gap of .stage adds another 24 px. (2) As a wrapping row, align-items: flex-start means .sheet's height comes from its content. With the old height declaration gone, the iframe falls back to its height=\"800\" attribute and the page overflows. The M3 fix on main does not reach any of these.",
+    "evidence": "site.css:196-198; design component 'Stylesheet' items (1)-(2); first-screen contract 'The frame's width equals main's content width: about 1184 px at 1280, 1440 at 1536, 343 at 375' and 'The band is at most 2 rows at 375 unvoted'",
+    "file": "internal/server/static/site.css",
+    "line": 196,
+    "end_line": 198,
+    "quote": {
+     "path": "internal/server/static/site.css",
+     "line": 196,
+     "text": ".stage { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.5rem 2rem; }"
+    },
+    "fix": "Name the stacked mechanics under the reading-screen hook. .stage: flex column, align-items stretch, flex 1, a small literal gap. .sheet: flex 1 1 0, min-inline-size reset, itself a column flex container so the iframe can take flex 1 1 0 with the stated floor. .rail: flex none, laid out as a wrapping row so the feedback opener shares a row with the votes. Add to TestReaderScreenFillsTheViewport that the band's box is no taller than its content plus padding. That way a 320 px basis or a third row is reported as itself, not as a budget miss."
+   },
+   {
+    "id": "m1",
+    "severity": "minor",
+    "dimension": "cross-cutting-conformance",
+    "nature": "defect",
+    "claim": "The design rewrites tests/acceptance/e004_2's TestE004FoldAndFitInBrowser to load /reports/<a>#comments and says 'Its ported:E42-437 tag stays on that statement'. Row E42-437 is Kind Ported, and its Says records the approved E-004 line-2 step `tab.open(f\"{BASE}/reports/{a}\")`. After the change the Go statement no longer makes that step, but the port table keeps calling it faithful. The project has a kind for exactly this: Amended, 'made differently on purpose; Why says how and why'. Separately, the same test's phone-fit loop (rows RE-221 and RE-260) also navigates to /reports/<slug>, opens every details.reply and checks scrollWidth. With the thread in a closed pop-up it measures no thread and passes without checking anything. The design does not mention that loop.",
+    "evidence": "tests/acceptance/ported/rows_test.go:183; ported_test.go:48 (Amended kind); e004_2_deep_threads_and_toggle_test.go:291-301",
+    "file": "tests/acceptance/ported/rows_test.go",
+    "line": 183,
+    "quote": {
+     "path": "tests/acceptance/ported/rows_test.go",
+     "line": 183,
+     "text": "{ID: \"E42-437\", Source: \"ledger:42/tests/acceptance/test_e004_2_deep_threads_and_toggle.py\", At: 437, Kind: Ported,"
+    },
+    "fix": "Reclassify E42-437 as Amended, with a Why citing SL-024/SC-072: the fold is read inside the comments pop-up opened by #comments. Point the RE-221/RE-260 loop's report-page entry at /reports/<slug>#comments so it measures the open thread again. If its row text changes, mark that row Amended as well."
+   },
+   {
+    "id": "m2",
+    "severity": "minor",
+    "dimension": "test-coverage",
+    "nature": "defect",
+    "claim": "The case 'a 375x812 phone, signed in as a reader who has voted (three band rows ...), with a 39-character login' names the repro test as its check. That test mints a fresh reader and never votes, so it always measures the two-row unvoted band. The contract holds this shape to at least 50%, and it is the tallest band and the tallest header the design names, but no named check exercises it.",
+    "evidence": "reader_layout_sl024_test.go:80 mints the reader; nothing in the test posts a vote. Spike 213 also recorded: 'That test seeds a reader with no vote'.",
+    "file": "internal/server/reader_layout_sl024_test.go",
+    "line": 80,
+    "quote": {
+     "path": "internal/server/reader_layout_sl024_test.go",
+     "line": 80,
+     "text": "reader := h.mintUser(store.User{GitHubID: 7, Login: \"reader-\" + strings.Repeat(\"x\", 32), AvatarURL: avatar}) // 39 characters"
+    },
+    "fix": "Add the voted 39-character-login reader at 375x812 and 375x844 to TestReaderScreenFillsTheViewport. seedLook's reader already has that login and an up vote. Assert at least 50% share, no page scroll and the controls in view, and point the case's check at that test. The repro stays unchanged as the acceptance command."
+   },
+   {
+    "id": "m3",
+    "severity": "minor",
+    "dimension": "cross-cutting-conformance",
+    "nature": "defect",
+    "claim": "In the new rule 'site script only opens the pop-up that holds a fragment target', the pattern `(setAttribute|removeAttribute|toggleAttribute)\\(\\s*[\"']popover` misses a backtick string: setAttribute(`popover`, 'manual'). That is a spelling CC-001 asks rules to be tested against. The rule's because-text names only bracket access as a hole. removeAttribute through a backtick also escapes the IDL check: once the element is no longer [popover], 'every [popover] reflects auto' has nothing to check.",
+    "evidence": "design architecture_rules[1].must_not_match[2] and its because ('Known hole: bracket access ... is not matched'); CC-001",
+    "fix": "Widen the quote class to [\"'`] and name the remaining holes (bracket access, computed attribute names) in the because-text. Then stop (#939, #1008). No further spelling work."
+   }
+  ],
+  "dimensions_checked": [
+   {
+    "dimension": "unfounded-assumptions",
+    "result": "M1: the rules written for the side-by-side rail (site.css:196-198) break the stacked one-screen layout. Rechecked: M3's width fix (inline-size 100% plus max(var(--page), 100% - 4rem)) keeps 1216 px and a 48 px left edge at 1280 and gives 1440 px at 1536, which lifts the 1536x640 budget to 230 px (0.6*1536*640/1440 = 409.6). M1's frame content is now planned. M2's fallback is still owed by the build, as decided."
+   },
+   {
+    "dimension": "missing-edge-cases",
+    "result": "none new. m5 is answered: both Close buttons, the strip dropped, and a non-interactive h1 click point kept uncovered. The long-title overflow stays bounded: worked through at 375x844, a 60-character title plus the floor still fits. The #votes landing on a page with a little scroll range is clamped, so the band stays at the bottom."
+   },
+   {
+    "dimension": "under-engineering",
+    "result": "none: the closed-state guard is now in site.css and tested by TestClosedPopUpStaysUndrawn, and pop-up positioning is proved in the browser by TestPopUpPositionComesFromTheBrowser."
+   },
+   {
+    "dimension": "over-engineering",
+    "result": "none: ten in-package mirror tests and two light fitness rules are proportionate for a high-risk slice whose finish tests are never planted in its tree. There are no new scripts, handlers or lint code."
+   },
+   {
+    "dimension": "contract-gaps",
+    "result": "none new. Per the design's quotes, the finish-line steps the mirrors repeat now cover line 1's unvoted viewer, line 2's logged-only scroll and line 3's close order. m3 (capped on #feedback-sent) is still owed by the build, as decided."
+   },
+   {
+    "dimension": "error-paths",
+    "result": "none: thread.js does nothing on every miss (no hash, unknown id, decode error, no support, already open). The scripts-off landing is still one click. Every 303 Location and status mapping is unchanged."
+   },
+   {
+    "dimension": "drift-from-design",
+    "result": "none: nothing is built. The tree still matches main apart from the repro test and the fitness.yaml entry."
+   },
+   {
+    "dimension": "cross-cutting-conformance",
+    "result": "m1: the e004_2 rewrite keeps row E42-437 as Ported where the project's Amended kind applies, and its phone-fit loop on /reports/<slug> would pass without measuring the thread. m3: the new script rule misses backtick strings (CC-001). Rule 1 now carries (?i), like its siblings, and the #971 Fitness op=check is named. The because-texts contain ': ' and so must be single-quoted YAML."
+   },
+   {
+    "dimension": "test-coverage",
+    "result": "m2: the voted-reader 375x812 shape names the repro test as its check, but that test never votes. The line-7 mirror, the trusted-input control and the IDL check all answer earlier gaps."
+   },
+   {
+    "dimension": "security",
+    "result": "none: the iframe tag and sandbox are unchanged. The sign-in links render only for signed-out viewers, through html/template escaping of SignInNext. thread.js has no HTML sink, request or location write. The new DeepThread body is test-seed data served from /raw under its no-script policy."
+   },
+   {
+    "dimension": "narrows-scope",
+    "result": "none: the layout is redrawn, the comments and feedback become pop-ups, every element the brief named has a recorded decision with a reason, and the old-form pins the brief opens are rewritten rather than frozen."
+   }
+  ]
+ },
+ "prescribed": {
+  "host": 770,
+  "at": "2026-12-03T13:52:56.061Z",
+  "runs": [
+   {
+    "run_id": 12745,
+    "resumed_from": "2fa3e060-353d-4e0d-8612-c05db572f43e",
+    "ending": "completed",
+    "cost_usd": 2.4974315999999996,
+    "lost_resume": false
+   }
+  ],
+  "keys_sent": [
+   {
+    "finding_id": 2173,
+    "key": "M-add-1#2173",
+    "digest": "0ad52ba39d340f89"
+   },
+   {
+    "finding_id": 2174,
+    "key": "M-add-2",
+    "digest": "49ee72d48a7f512d"
+   },
+   {
+    "finding_id": 2169,
+    "key": "M1#2169",
+    "digest": "3f5ac12bb0f23915"
+   },
+   {
+    "finding_id": 2170,
+    "key": "m1#2170",
+    "digest": "a0f79502dcd9fdbe"
+   },
+   {
+    "finding_id": 2171,
+    "key": "m2",
+    "digest": "8aa54579d7b96226"
+   },
+   {
+    "finding_id": 2172,
+    "key": "m3#2172",
+    "digest": "5fbfe403e9c895d0"
+   },
+   {
+    "finding_id": 2167,
+    "key": "M-add-1#2167",
+    "digest": "3e6435ed5f90071e"
+   },
+   {
+    "finding_id": 2157,
+    "key": "M1#2157",
+    "digest": "9c010f3189636032"
+   },
+   {
+    "finding_id": 2158,
+    "key": "M2",
+    "digest": "de911ebca2e91720"
+   },
+   {
+    "finding_id": 2159,
+    "key": "M3",
+    "digest": "15ee9bf25659f817"
+   },
+   {
+    "finding_id": 2160,
+    "key": "m1#2160",
+    "digest": "d198a5df2935e34d"
+   },
+   {
+    "finding_id": 2162,
+    "key": "m3#2162",
+    "digest": "321eaad8cf2247c4"
+   },
+   {
+    "finding_id": 2164,
+    "key": "m5",
+    "digest": "745b2b11778010b3"
+   },
+   {
+    "finding_id": 2165,
+    "key": "m6",
+    "digest": "83bedeedcbdf2233"
+   }
+  ],
+  "verdicts": [
+   {
+    "finding_id": 2173,
+    "key": "M-add-1#2173",
+    "digest": "0ad52ba39d340f89",
+    "verdict": "holds",
+    "severity": "none",
+    "checked": "site.css:231-232 (`main.reader > .comments` and `.comments.branch` rules), branch.html:1-8 (section.comments.branch is a direct child of main.reader), phone_test.go:144-178 (the wrap() subject regex strips `:not([popover])` to `.comments` and classes `.comments.branch` as 'other'), site.css:63 (border-box), and the other rules that match the pop-up sections (site.css:146 `.feedback` panel, :212 scroll-margin).",
+    "why": "Both rescopes work. Merging into line 232 leaves the branch page exactly as it is today: max-width var(--measure) and margin-top 0. `:not([popover])` raises specificity to (0,3,1) and never matches the open or closed pop-up. phone_test reads either selector the same way as today, and max-width/margin-top add no horizontal space there. The other rules that reach the pop-ups do not change their geometry. The `.feedback` panel rule at site.css:146 gives the feedback pop-up `border: 1px solid; border-color: var(--rule)` and panel padding, which is the literal-plus-longhand edge shape the design wants, and the feedback pop-up carries no thread for the level-5 width rule. TestCommentsPopUpOpensAndCloses's uncovered-h1 check is a real guard against regression.",
+    "instead": ""
+   },
+   {
+    "finding_id": 2174,
+    "key": "M-add-2",
+    "digest": "49ee72d48a7f512d",
+    "verdict": "hole",
+    "severity": "minor",
+    "checked": "probe.js:228-237 (stats.tops = rect.top + scrollY for the first drawn instance of each kind), :270-290 (overlap loop calls el.scrollIntoView({block:'center'}), then window.scrollTo(0,0)), look_test.go:144-159 (coverageKinds), :568-577 (tops judged against captureTop for every state that draws the kind), look_test.go:51-108 (seedLook keeps chain ids only in a local slice; lookWorld exposes only branch), thread.go:26-53 (the staging seed's level-5 comment).",
+    "why": "The rationale is right to drop probe-stepping. scrollIntoView on a descendant scrolls the pop-up's own overflow:auto box, so overlap is already judged below the first screenful. The replacement it prescribes is under-specified in two places. (1) 'Coverage tops measured against the open pop-up's visible box' has no defined meaning for content scrolled above that box. In the new #comment-<cap> state, thread.js scrolls the cap comment to the top. The first drawn 'comment composer' and 'reply summary' (on comment 1) then sit above the box, with negative tops relative to it. A check written as 'inside the visible box' fails every such state, and one written as 'not below its bottom' passes. Which one the builder writes decides whether the new state can pass at all. (2) seedLook keeps the cap comment's id only in the local `chain` slice (look_test.go:67-80), so the state cannot be named until lookWorld carries that id. The engine's screen for the staging seed is also a fixed URL holding a database id, which is stable only while the seeding order is fixed.",
+    "instead": "Define the coverage rule for pop-up content: for each kind first drawn inside an open pop-up, its top minus the pop-up's top, at the scroll position the landing left, must be less than the pop-up's clientHeight. Content scrolled above counts as reached. Keep captureTop for everything outside the pop-up. Add a `capID` field to lookWorld, set from chain[threadDepthCap-1] in seedLook. Name the engine's deep-thread screen from DeepThread's th.IDs[4] as the launcher seeds it."
+   },
+   {
+    "finding_id": 2169,
+    "key": "M1#2169",
+    "digest": "3f5ac12bb0f23915",
+    "verdict": "hole",
+    "severity": "major",
+    "checked": "wrap_test.go:27-45 (lengthRE accepts %, zeroLength('0%') is true; noTrigger includes auto), :47-110 (lintWrapTriggers is per rule and ignores flex direction: grow > 0 with a zero or default basis and no non-zero min-inline-size/min-width fires 'flex-no-trigger'), :194-223 (TestSiteCSSHasAWrapTriggerOnEveryGrowingBox runs that lint over all of site.css and requires `min-inline-size: 62%;` to stay present), site.css:196-198, 203, 207-208, report.html:5 (height=\"800\").",
+    "why": "The mechanics are right, but the spelling fails an existing test. `.stage { flex: 1 }` (default basis 0%), `.sheet { flex: 1 1 0; min-inline-size: 0 }` and the iframe's `flex: 1 1 0` each grow from a zero basis with no non-zero min-inline-size. lintWrapTriggers flags every one, so TestSiteCSSHasAWrapTriggerOnEveryGrowingBox fails, and so would the design's `main { flex: 1 }`. Using an auto basis to escape the lint does not work. The iframe's basis then becomes the 800 px from its height attribute, and under a min-height:100svh body the column grows to fit it, so the page overflows. Zero bases are needed on these column items, so the lint is what has to change. Two other parts do not do what the prescription says. The band assertion ('no taller than its content plus padding') is trivially true under `flex: none` and cannot see a third row: a third row is content. And 'rail as a wrapping row so the feedback opener shares a row with the votes' does not hold at 375. section.votes's max-content (likes, count button, Thumbs up, Thumbs down) is wider than the 343 px rail, so it fills a line and the opener, its sibling, wraps to a third row, against the contract's 'at most 2 rows at 375 unvoted'.",
+    "instead": "Rewrite lintWrapTriggers in this slice, as the brief allows (wrap pins are in scope), so it applies only to row-axis growth. For example, skip rules under the reading-screen hook that declare or inherit flex-direction column, and add a corpus row for a column item with `flex: 1 1 0` that must stay quiet. Alternatively give each column item a zero-height auto basis (`flex: 1 1 auto; block-size: 0`), which the lint does not flag. Put the feedback opener inside section#votes, outside the vote form, so it wraps with the vote controls rather than as a separate flex item. Replace the band-height assertion with a row count at 375: distinct rounded tops of the band's controls, at most 2 unvoted and 3 voted, as the contract states."
+   },
+   {
+    "finding_id": 2170,
+    "key": "m1#2170",
+    "digest": "a0f79502dcd9fdbe",
+    "verdict": "hole",
+    "severity": "minor",
+    "checked": "e004_2_deep_threads_and_toggle_test.go:251-303 (E42-437 navigation; the fit loop over th.Branch and /reports/<slug> reads only documentElement.scrollWidth vs width), rows_test.go:183, :392, :397 (E42-437, RE-221, RE-260 all Kind Ported), ported_test.go:39-52 (the Amended kind and its Why rule).",
+    "why": "Reclassifying E42-437 as Amended is right, and the fold read works inside the open pop-up: toggle.click() is not a pointer event, so it does not light-dismiss. But pointing the RE-221/RE-260 loop's report entry at #comments does not make it 'measure the open thread again'. The open pop-up is position:fixed in the top layer, and its UA overflow:auto clips the thread inside its own scroll box. A fixed box's content adds nothing to the root's scrollable overflow, and a clipped scroller adds nothing either. documentElement.scrollWidth therefore stays at or below the viewport width however far a level-5 body overflows inside the pop-up. With the change as prescribed, the loop still passes without checking the thread, and an Amended row would vouch for that.",
+    "instead": "Also, at the report entry, read the open pop-up: `document.querySelector('#comments:popover-open')` must exist, its scrollWidth must be at most its clientWidth, and its rect must lie within 0..width. Mark RE-221 Amended with a Why citing SL-024/SC-072: the report page's thread is measured inside the open comments pop-up, whose overflow the document cannot see. Mark RE-260 Amended too if its aggregate now covers the pop-up readings."
+   },
+   {
+    "finding_id": 2171,
+    "key": "m2",
+    "digest": "8aa54579d7b96226",
+    "verdict": "holds",
+    "severity": "none",
+    "checked": "look_test.go:51-109 (seedLook mints a reader with the 39-character login at :59 and casts `vote=up` at :92; its only Fatalf on page shape reads the continue link from the HTML bytes at :102-106, which the pop-up keeps), reader_layout_sl024_test.go:80 (the repro never votes).",
+    "why": "seedLook gives exactly the shape the case names: a 39-character login with an up vote, so the band shows 'Your vote' and 'Take back my vote'. seedLook does not fatal under the redesign, because it reads `href=\"/reports/x/comments/N\"` from the served bytes, and those stay in the closed pop-up's markup. The test runs one world per call, so other mirrors that change votes do not reach it. Adding 375x812 and 375x844 with ≥50%, no page scroll and controls in view gives the contract's voted-reader bar a check. The unchanged repro stays the acceptance command.",
+    "instead": ""
+   },
+   {
+    "finding_id": 2172,
+    "key": "m3#2172",
+    "digest": "5fbfe403e9c895d0",
+    "verdict": "holds",
+    "severity": "none",
+    "checked": "The design's architecture_rules[1] third pattern; .taad/fitness.yaml:333-343 and :647-654 (how sibling static and template rules are spelled and quoted); thread.js:1-26 (no existing call matches the widened class); lesson #971 (because-text containing ': ' must be a single-quoted scalar).",
+    "why": "`[\"'`]` is valid RE2 and closes the backtick spelling the finding named. A backtick in the middle of a YAML scalar is legal; only a leading one is reserved. Nothing in thread.js, or in the planned opener (closest('[popover]'), matches(':popover-open'), showPopover()), matches the widened pattern. The prescription names the holes it leaves and stops there, as #939 and #1008 ask. The builder must write the because-text, which will contain 'Known hole: ...', as a single-quoted scalar with doubled apostrophes (#971), and run Fitness op=check, as the design's slice checks already require. Whitespace before the paren (`setAttribute (`) also escapes, as it did before. That is no new hole and falls under the spelling work the prescription rightly declines.",
+    "instead": ""
+   },
+   {
+    "finding_id": 2167,
+    "key": "M-add-1#2167",
+    "digest": "3e6435ed5f90071e",
+    "verdict": "holds",
+    "severity": "none",
+    "checked": "The current design's contract 'Finish-line steps the mirrors repeat (quoted from E-016)' (line 1: unvoted signed-in viewer, 64x64 grid; line 2: optional f.scrollIntoView, frameTop and scroll only logged; line 3: close order own-close, then opener, then an outside point that is not a control or an iframe) and its 'Slice checks' list.",
+    "why": "Since this was filed, the design has quoted the three steps it asked for, and none of them triggers its escape clauses. Line 2 does not assert the frame's top. Line 3's outside point excludes iframes. Line 1's signed-in viewer has not voted. What the prescription still requires, that the build read epics.finish in place (mode=ro, SELECT only) and copy the steps literally, is buildable and costs nothing the design does not already plan. It names the old test 'TestReaderScreenFrameCoversTheScreen'; the current design calls it TestReaderScreenFillsTheViewport. A test under either name still runs, because `go test -count=1 ./...` is one of the slice checks, so nothing passes without running.",
+    "instead": ""
+   },
+   {
+    "finding_id": 2157,
+    "key": "M1#2157",
+    "digest": "9c010f3189636032",
+    "verdict": "holds",
+    "severity": "none",
+    "checked": "thread.go:30-53 (DeepThread's Publish body; the ported:RE-108 tag sits on the login-length check, not the body), seeded/main_test.go:115-171 (RawSum is only recorded; the pins are RawStatus 200, RawBytes > 0 and HomeFrame `src=\"/raw/e004-look\"`), seeded/screens_test.go:127 (only the 'Look Notes' title on /admin), a repo-wide grep for 'Look Notes', RE-221, RE-260 and RE-108 in tests/acceptance/ported/rows_test.go.",
+    "why": "No test pins the e004-look raw bytes. The seeded pins check status, a non-zero length and that the home page frames /raw/e004-look, and a richer body with the same slug and title keeps all of them. The newest published report is still e004-look, so HomeFrame holds. The only ported row inside DeepThread (RE-108) checks the login length. The finish tests that call DeepThread judge the top document (elementFromPoint on the iframe element, site-chrome overlap), and none of that can see the frame's content. A tall plain-HTML body is still a script-free report served under rawCSP.",
+    "instead": ""
+   },
+   {
+    "finding_id": 2158,
+    "key": "M2",
+    "digest": "de911ebca2e91720",
+    "verdict": "hole",
+    "severity": "major",
+    "checked": "site.css:186 (`main { ... padding: 1.5rem 1rem 4rem }`), :189 (main.reader overrides only padding-top: clamp(1.25rem, .75rem + 1.5vw, 2rem), which is 32 px at 1536), :192-193 (h1 margin space-2, .meta margin space-head = 24 px at 1536), :146 (the .votes panel: padding clamp(1rem, .75rem + .75vw, 1.25rem) = 20 px plus a 1 px border), :208 (vote form flex-basis 100%), :157 (header min-height 3.5rem); the current design's 230 px budget at 1536x640 and its band-under-frame decision; lesson #1029 (no wrapper between h1 and p.meta).",
+    "why": "The list of compactions leaves out the largest single cost on a one-screen page: main's 4rem (64 px) bottom padding, which nothing in the reader rules overrides. Arithmetic at 1536x640 with the band under the frame: header 57, top padding 32, compact h1 about 28 plus 8 margin, .meta about 21 plus 24, stage gap about 8, one-row band 40 without the panel box, bottom padding 64. That is about 282 px against the 230 budget. Shrinking the .meta margin and dropping the panel box, both named, still leaves about 260 px; without the bottom padding it is about 200 px. A builder who follows the list exactly can miss the budget and then reach for the named fallback, 'the dock sharing a row with the identity line'. That cannot be built in this design: the band is .rail, after .sheet inside .stage, below the frame, and the identity line (h1 then p.meta, with no wrapper allowed between them) is above the frame. So the measured fallback this prescription names is not available. It also names the test 'TestReaderScreenFrameCoversTheScreen', which the design has renamed.",
+    "instead": "Add to the compaction list, under the reading-screen hook: main's bottom padding goes to a small literal (for example .5rem) or 0, and the vote form loses flex-basis 100% so the votes and openers share one row at wide widths. Replace the unbuildable fallback with one that fits the band-under-frame layout: at wide, short screens put h1 and p.meta on one line by making main.reader's h1 inline-flow with the byline, with no wrapper element. Measure at 1536x640 in TestReaderScreenFillsTheViewport."
+   },
+   {
+    "finding_id": 2159,
+    "key": "M3",
+    "digest": "15ee9bf25659f817",
+    "verdict": "holds",
+    "severity": "none",
+    "checked": "site.css:63 (`*, *::before, *::after { box-sizing: border-box; }`), :186 (main max-width var(--page), margin 0 auto, 1rem inline padding), :54 (--page = max(76rem, 100% - 12rem)), layout.html and base.html:12-13 (body's only flex children are header.site-header and main).",
+    "why": "With border-box sizing, inline-size: 100% includes main's 1rem padding, so there is no sideways overflow at 375. The auto margins still centre main once max-width clamps it. In a column-flex body, a percentage inline-size resolves against the body's definite content width. The site header has no auto margins and is stretched as before. Arithmetic at 1280: 100% - 12rem = 1088 is less than 1216, so max-width is 1216 px and the frame 1184 px with its left edge at 48 px, which keeps frame_test's oracle valid. The design has already moved the frame-width assertion into TestReaderScreenFillsTheViewport; the old test name here is harmless because the full-suite slice check runs every test.",
+    "instead": ""
+   },
+   {
+    "finding_id": 2160,
+    "key": "m1#2160",
+    "digest": "d198a5df2935e34d",
+    "verdict": "holds",
+    "severity": "none",
+    "checked": ".taad/fitness.yaml:647-654 (the current rule) and :153, :611 (sibling (?i) rules); whatpr.org/html/9029 and html.spec.whatwg.org/dev/popover.html as searched in the first pass (IDL popover reflects 'limited to only known values'; the invalid-value default is Manual); the `\\bpopover\\s*=` prefix tested against popovertarget= and popovertargetaction= in report.html, comments.html and feedback.html as designed.",
+    "why": "Reflection 'limited to only known values' returns the canonical keyword of the computed state. el.popover therefore reads 'manual' for an invalid value such as 'true', or for `popover=`manual`` (where the backtick becomes part of an unquoted value), and 'auto' for '', 'AUTO' or 'auto'. Asserting === 'auto' closes casing and invalid values structurally on every rendered reading page. `(?i)` brings the regex in line with its sibling rules. `\\bpopover\\s*=` does not match popovertarget= or popovertargetaction=, so the planned markup cannot trip it. The remaining holes (script writes, and templates that never render on a reading page) are named and left, per #939 and #1008.",
+    "instead": ""
+   },
+   {
+    "finding_id": 2162,
+    "key": "m3#2162",
+    "digest": "321eaad8cf2247c4",
+    "verdict": "holds",
+    "severity": "none",
+    "checked": "look_test.go:118 (capped means the page draws a comment at the depth cap), :507-527 (every capped state), :591-594 (capped plus mobile requires atCap ≥ 1), :653 (the 360 pass selects by name 'reader report' or 'branch', so the #feedback-sent state was never in it), :814-825 (the 'sent' planted-fault state carries no capped), probe.js:213-224 (atCap counts only drawn bodies), :270-288 (overlap judged at the element's centre after scrollIntoView).",
+    "why": "capped is used in exactly two places, and neither breaks when it is dropped from #feedback-sent. The atCap requirement goes away, which is correct because no comment is drawn while the comments pop-up is closed. The 360 selection never matched that state's name. The planted fault still fires inside the open feedback pop-up. thread.js opens section#feedback for the #feedback-sent target, `.own-feedback { position: relative; margin-top: -4rem }` pulls the later list over the note, and elementFromPoint at the note's centre returns the list, which is a descendant of the open pop-up. The probe's inside-only overlap pass therefore still reports 'overlap' on p#feedback-sent.",
+    "instead": ""
+   },
+   {
+    "finding_id": 2164,
+    "key": "m5",
+    "digest": "745b2b11778010b3",
+    "verdict": "holds",
+    "severity": "none",
+    "checked": "report.html:2 (`<h1>{{.Report.Title}}</h1>`, plain text, no anchor), layout.html:1-10 (the interactive header controls: brand, All reports, Sign out POST, Sign in), the design's pop-up contract (the h1's first line stays uncovered at 375x844 and 1280x900; Close after the h2 and as the last child), comment_test.go:244 (anonymous page: no <form>, no <textarea>).",
+    "why": "The prescribed point is plain heading text that is not over the frame, so the click that light dismiss passes through activates nothing. Asserting 'no vote changed, nothing navigated' catches a drifted point that lands on Sign out or a Thumbs button. A long title only wraps the h1; its first line stays where it was. The end Close is type=button outside any form, so the anonymous no-<form> pin and the signed-in byte identity hold. Both Closes are styled through the existing button rules, so the probe's 'default-button' check holds. The design applies the same contract to the feedback pop-up.",
+    "instead": ""
+   },
+   {
+    "finding_id": 2165,
+    "key": "m6",
+    "digest": "83bedeedcbdf2233",
+    "verdict": "hole",
+    "severity": "minor",
+    "checked": "look_test.go:540 (the rig's phone viewport is 375x812, mobile true), the spike comments-details-popup-fragment-open (level 5 is 241 px at 375 non-mobile with 15 px page and panel scrollbars, against 271 px with mobile emulation), lesson #1021 (4 px of slack), lesson #1025 (non-mobile pictures draw classic scrollbars), the design's 'Finish-line steps' contract (line 7 is listed only as 'probe steps, copied').",
+    "why": "The mirror is specified as '375x844 and 1280x900, light and dark' but not as mobile or non-mobile, and M-add-1#2167's literal-copy requirement names only lines 1-3. At 375 the mode decides the result. A non-mobile viewport gives the open, scrolling pop-up a 15 px classic scrollbar; the spike measured level 5 at 241 px against the 240 px minimum, and today's slack is 4 px. Mobile emulation draws overlay scrollbars that take no width. If the mirror runs in one mode and line 7 in the other, the slice can pass its mirror and fail the epic check, which is the gap m6 was meant to close. The mirror's 'scrollWidth <= clientWidth for the pop-up' also misses a descendant that clips sideways rather than overflowing, but probe (h) already flags that on every element except .body.",
+    "instead": "Read line 7's body in place, the same way as lines 1-3, and copy its Viewport mobile flag, its scheme and viewer steps and its probe expression into TestNothingSpillsFromTheReadingScreen. If the mode cannot be read, run both modes at 375x844. Assert level 5 is at least 240 px inside the open comments pop-up in that run as well."
+   }
+  ],
+  "unmatched": [],
+  "unchecked": [],
+  "moved": [],
+  "annotated": [
+   "finding:2174",
+   "finding:2169",
+   "finding:2170",
+   "finding:2158",
+   "finding:2165"
+  ],
+  "counts": {
+   "holds": 9,
+   "hole": 5,
+   "unworkable": 0,
+   "no_verdict": 0
+  },
+  "summary": "I checked all 14 prescriptions against the tree. Nine hold and five have holes. Two of the holes are major and both are in layout prescriptions; the other three are minor and sit in test plumbing.\n\n**M1#2169 (my own fix, major).** As written it breaks an existing test. The lint in TestSiteCSSHasAWrapTriggerOnEveryGrowingBox (wrap_test.go:51-110) flags any rule that grows from a zero basis without a non-zero min-inline-size. It does not know which way the flex runs, and it counts `0%` as zero. So `.stage { flex: 1 }`, `.sheet { flex: 1 1 0; min-inline-size: 0 }` and the iframe's `flex: 1 1 0` would all be flagged. Switching to an auto basis is not a safe way out: an auto basis takes 800 px from the iframe's height attribute and the page overflows. Two more gaps: the band-height assertion cannot see a third row, and a wrapping .rail at 375 still pushes the feedback opener onto a third row.\n\n**M2 (major).** It leaves out main's 4rem bottom padding (site.css:186). That is 64 of the 230 px budget at 1536x640, and it is what decides whether the budget can be met. Its fallback, the dock sharing a row with the title line, cannot be built while the band sits under the frame and h1 must be followed directly by p.meta.\n\n**m1#2170 (minor).** Pointing e004_2's phone-fit loop at #comments does not make it measure the thread. `documentElement.scrollWidth` cannot see inside a fixed pop-up that scrolls on its own.\n\n**M-add-2 (minor).** The rule for \"coverage measured against the pop-up's visible box\" is not defined for content scrolled above the box. Also, seedLook does not keep the id of the comment at the depth cap.\n\n**m6 (minor).** The line-7 mirror does not copy line 7's own viewport mode. The headless spike measured a 15 px scrollbar difference between mobile and non-mobile at 375, against 1 px of slack (lesson #1021).\n\nThe rest hold. In M-add-1#2167, M2 and M3, the test is named by its old name; the current design calls it TestReaderScreenFillsTheViewport. The full `go test ./...` slice check still runs whichever name is used.",
+  "why": "",
+  "round": "landed"
+ }
+}

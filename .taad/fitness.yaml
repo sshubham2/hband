@@ -642,3 +642,20 @@ rules:
     must_not_match:
     - '(?i)position\s*:\s*(-webkit-)?(fixed|sticky)'
     because: 'Every form POST answers 303 to a fragment (#comment-N, #feedback-sent, #votes; lesson #950). A fixed or sticky band covers the top of that target. The overlap probe scrolls each element to the viewport centre, so it never sees the covering. probe.js also reads the computed position of every box.'
+
+  # settled by SL-024
+  - name: site pop-ups are light-dismissable popovers, never manual or hint
+    files: internal/server/templates/**
+    must_not_match:
+    - '(?i)\bpopover\s*=\s*["'']?(manual|hint)\b'
+    - '(?i)<dialog\b'
+    because: 'A manual popover does not close on Escape or on a click outside, and a hint popover is closed by unrelated auto popovers. The comments and feedback pop-ups must close on Escape and with a pointer, leaving the report where it was (E-016 finish line 3), and opening one must close the other. The stack chose native popovers over dialog wiring. The pattern is case-insensitive because popover is an enumerated attribute (popover="Manual" is manual). Known holes, named and not chased: an invalid value (popover="true"), which browsers treat as manual and which only the IDL check in TestPopUpPositionComesFromTheBrowser (every [popover] reflects auto) catches, and script that writes el.popover, which the rule on static scripts covers.'
+
+  # settled by SL-024
+  - name: site script only opens the pop-up that holds a fragment target
+    files: internal/server/static/*.js
+    must_not_match:
+    - '\b(hidePopover|togglePopover|showModal)\s*\('
+    - '\.popover\s*=[^=]'
+    - '(setAttribute|removeAttribute|toggleAttribute)\(\s*["''`]popover'
+    because: 'The stack allows site script to open a popover holding a fragment target and nothing else. Closing belongs to Escape, light dismiss and the Close buttons. A script that closes, toggles or re-modes a pop-up can hide a 303 landing target (#comment-N, #feedback-sent), or turn a pop-up manual so Escape stops closing it. The quote class takes single, double and backtick strings. Known holes, named and not chased: bracket access (el["popover"]), a computed attribute name, whitespace between the method name and its parenthesis; the IDL check in TestPopUpPositionComesFromTheBrowser backs the first two for every [popover] still on the page.'

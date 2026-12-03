@@ -1,6 +1,7 @@
-{{define "feedback"}}<section class="feedback" id="feedback">
-<h2>Feedback for the author</h2>
-{{if not .SignedIn}}<p class="feedback-hint">Sign in to send the author private feedback.</p>
+{{define "feedback"}}<section class="feedback" id="feedback" popover="auto" aria-labelledby="feedback-head">
+<div class="pop-head"><h2 id="feedback-head">Feedback for the author</h2>
+<button type="button" popovertarget="feedback" popovertargetaction="hide">Close</button></div>
+{{if not .SignedIn}}<p class="feedback-hint"><a href="/auth/github/login?next={{.SignInNext}}">Sign in to send the author private feedback.</a></p>
 {{else if .Viewer.IsOwner}}<p class="feedback-hint">Readers' feedback on this report is on <a href="/admin/reports/{{.Report.Slug}}#feedback">its admin page</a>.</p>
 {{else}}<p class="feedback-note">Only the author reads this. It is not posted as a comment.</p>
 <form method="post" action="/reports/{{.Report.Slug}}/feedback">
@@ -18,4 +19,5 @@
 </div>
 {{end}}</li>
 {{end}}</ol>
-{{end}}{{end}}</section>{{end}}
+{{end}}{{end}}<button type="button" class="pop-close" popovertarget="feedback" popovertargetaction="hide">Close</button>
+</section>{{end}}

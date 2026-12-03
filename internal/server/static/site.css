@@ -54,10 +54,16 @@
   --page: max(76rem, 100% - 12rem);
   --measure: 42rem;
   --rail: 20rem;
+  --reading: max(var(--page), 100% - 4rem);
+  --popup: 32rem;
+  --band-h: 2.25rem;
+  --space-screen: clamp(.5rem, .25rem + 1vw, .75rem);
+  --text-title: clamp(1.125rem, 1rem + .5vw, 1.375rem);
 }
 
-/* Hidden states stay hidden until the one thing that reveals them: the script drops the attribute, or the fragment targets the element. */
+/* Hidden states stay hidden until the one thing that reveals them: the script drops the attribute, or the fragment targets the element. A pop-up is drawn only while it is open: no display rule of the site can draw a closed one in the flow of the page. */
 [hidden]:not(:target) { display: none !important; }
+[popover]:not(:popover-open) { display: none !important; }
 
 /* Element baseline. No font-size on html, body, main, section, article or the thread boxes: the thread model reads their widths. */
 *, *::before, *::after { box-sizing: border-box; }
@@ -105,8 +111,8 @@ a.primary, .signin { display: inline-flex; align-items: center; min-height: var(
 button.danger, .remove form button, .block form button, form[action$='/delete'] button { background-color: var(--critical); border-color: var(--critical); color: var(--on-critical); }
 button.danger:hover, .remove form button:hover, .block form button:hover, form[action$='/delete'] button:hover { background-color: var(--critical-hover); border-color: var(--critical-hover); }
 .primary:disabled, .comments > form button:disabled, .reply form button:disabled, .feedback form button:disabled, .feedback-inbox form button:disabled, form[action='/admin/reports'] button:disabled, button.danger:disabled, .remove form button:disabled, .block form button:disabled, form[action$='/delete'] button:disabled { background-color: var(--sunken); border-color: var(--rule); color: var(--ink-muted); }
-.quiet, .site-header button { min-height: var(--disclosure-h); padding: 0 .625rem; border: 0; background-color: transparent; color: var(--ink); }
-.quiet:hover, .site-header button:hover { background-color: var(--sunken); }
+.quiet, .site-header button, .pop-head > button { min-height: var(--disclosure-h); padding: 0 .625rem; border: 0; background-color: transparent; color: var(--ink); }
+.quiet:hover, .site-header button:hover, .pop-head > button:hover { background-color: var(--sunken); }
 
 /* Disclosures: a summary and the replies toggle are quiet text actions. The replies toggle keeps a chevron; Reply, Remove, Block and Delete read as words. The toggle never sets display; the hidden guard owns it. */
 summary { display: flex; align-items: center; width: fit-content; max-width: 100%; min-height: var(--disclosure-h); color: var(--ink-muted); font-size: var(--text-sm); font-weight: 600; line-height: var(--leading-tight); list-style: none; cursor: pointer; }
@@ -142,10 +148,10 @@ summary:hover, .toggle:hover { color: var(--ink); text-decoration-line: underlin
 .avatar::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background-color: var(--sunken); }
 .byline .avatar, .meta .avatar { width: 1.5rem; height: 1.5rem; }
 
-/* Cards: flat --panel panels with a hairline edge. The comment thread is unboxed. */
-.votes, .feedback, dl, .tile, .upload, main > form[action='/admin/reports'], .feedback-inbox .feedback-message, .mod, .blocked-account, .empty { padding: var(--panel-pad); background-color: var(--panel); border: 1px solid; border-color: var(--rule); border-radius: var(--radius); }
-:where(.votes, .feedback, dl, .tile, .upload, main > form[action='/admin/reports'], .feedback-inbox .feedback-message, .mod, .blocked-account) > :first-child { margin-top: 0; }
-:where(.votes, .feedback, dl, .tile, .upload, main > form[action='/admin/reports'], .feedback-inbox .feedback-message, .mod, .blocked-account) > :last-child { margin-bottom: 0; }
+/* Cards: flat --panel panels with a hairline edge. The comment thread is unboxed, the reaction band is not a card, and the comments and feedback pop-ups take their fill and edge from the Pop-up rule. */
+dl, .tile, .upload, main > form[action='/admin/reports'], .feedback-inbox .feedback-message, .mod, .blocked-account, .empty { padding: var(--panel-pad); background-color: var(--panel); border: 1px solid; border-color: var(--rule); border-radius: var(--radius); }
+:where(dl, .tile, .upload, main > form[action='/admin/reports'], .feedback-inbox .feedback-message, .mod, .blocked-account) > :first-child { margin-top: 0; }
+:where(dl, .tile, .upload, main > form[action='/admin/reports'], .feedback-inbox .feedback-message, .mod, .blocked-account) > :last-child { margin-bottom: 0; }
 
 /* Empty states: a page-level one is a card, an inline one a tint inside a section. */
 .empty, main.reader > h1:first-child + p:last-child, main.reader > .legend + p:last-child { padding: var(--space-6) var(--space-5); color: var(--ink-muted); font-size: var(--text-md); }
@@ -188,29 +194,49 @@ body > main:not(.reader) { padding-top: var(--space-8); }
 body > main:not(.reader) > p { max-width: var(--measure); }
 main.reader { padding-top: clamp(1.25rem, .75rem + 1.5vw, 2rem); }
 
-/* The reader page: title and byline, the report sheet beside a rail of two cards, then the conversation in a reading column. */
+/* The reading screen: a found report is exactly one window tall. The header is one row, the title and byline one compact line, the report sheet takes every pixel that is left, and the reaction band sits under it, so wheel input over the frame scrolls only the report and the votes never leave the window. The hooks match only a found report page (a .stage in main.reader), never All reports, the branch page or the empty and unavailable home. The side-by-side rules of the old rail (a wrapping stage, a sheet that grew beside it, a rail with a length basis, a frame with a fixed height) are gone, not overridden: the boxes below stack at every width and pass the leftover height down. A growing column item takes a zero block size as its basis (flex: 1 1 auto, block-size: 0), which is a zero basis written so that it is not a row that should wrap. */
+body:has(> main.reader > .stage) { display: flex; flex-direction: column; min-block-size: 100svh; }
+body:has(> main.reader > .stage) > .site-header { flex: none; padding-inline: max(1rem, (100% - var(--reading)) / 2 + 1rem); }
+body:has(> main.reader > .stage) .who { display: none; }
+main.reader:has(> .stage) { flex: 1 1 auto; display: flex; flex-direction: column; inline-size: 100%; max-width: var(--reading); padding: var(--space-screen) 1rem; }
+main.reader:has(> .stage) > h1 { flex: none; max-width: none; margin: 0; font-size: var(--text-title); letter-spacing: -0.01em; line-height: 1.25; }
+main.reader:has(> .stage) > .meta { flex: none; display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-1); margin: .125rem 0 0; line-height: var(--leading-tight); }
+
+/* The reader page: title and byline, the report sheet, then the reaction band under it. */
 main.reader > h1 { max-width: 48rem; margin: 0 0 var(--space-2); overflow-wrap: anywhere; }
 main.reader > .meta { margin: 0 0 var(--space-head); }
 .author { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
 .meta .avatar { margin-right: var(--space-2); }
-.stage { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.5rem 2rem; }
-.sheet { flex: 999 1 0; min-inline-size: 62%; }
-.rail { flex: 1 1 var(--rail); min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }
-.report-frame { width: 100%; height: max(24rem, 100vh - 15rem); min-height: 24rem; margin: 0; }
+.stage { flex: 1 1 auto; block-size: 0; min-block-size: 0; display: flex; flex-direction: column; align-items: stretch; gap: var(--space-2); margin-top: var(--space-screen); }
+.sheet { flex: 1 1 auto; block-size: 0; min-block-size: min(24rem, 50svh); display: flex; }
+.rail { flex: none; margin: 0; min-width: 0; }
+.report-frame { width: 100%; height: auto; min-height: min(24rem, 50svh); margin: 0; }
 iframe { display: block; max-width: 100%; border: 1px solid; border-color: var(--rule); border-radius: var(--radius-sm); background-color: Canvas; }
 
-/* Reactions: the counts on one line, then the vote buttons sharing the next. */
-.votes { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); font-variant-numeric: tabular-nums; }
+/* The reaction band: one line of instruments under the frame, on the paper, with no card. The likes and the thumbs (or the sign-in link) lead, 'Your vote' and Take back follow, and the two openers stand at the far end. Only text and the Take back button carry an order, so the tab order is what the eye sees. */
+.votes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; padding: 0; font-variant-numeric: tabular-nums; }
 .votes p { margin: 0; }
-.likes, .comment-count { color: var(--ink); font-size: var(--text-md); font-weight: 600; }
-.comment-count::before { content: '\00b7'; margin-right: var(--space-3); color: var(--ink-muted); }
-.vote-hint, .your-vote { flex-basis: 100%; }
-.votes > form { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: var(--space-2); margin: var(--space-2) 0 0; }
-.votes > form button { flex: 1 1 auto; }
+.votes > form { display: contents; }
+.votes button { flex: none; min-height: var(--band-h); padding: 0 .75rem; white-space: nowrap; }
+.likes { color: var(--ink); font-size: var(--text-md); font-weight: 600; white-space: nowrap; }
+.your-vote { order: 1; white-space: nowrap; }
+.votes button[value='none'] { order: 1; padding: 0 .625rem; border: 0; background-color: transparent; }
+.votes button[value='none']:hover { background-color: var(--sunken); }
+.openers { order: 2; display: flex; flex-wrap: nowrap; gap: var(--space-2); margin-inline-start: auto; }
+.comment-count::after, .feedback-opener::after { content: ''; display: inline-block; flex: none; width: .4em; height: .4em; margin-left: .5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(.15em) rotate(-135deg); }
+a.vote-hint { display: inline-flex; align-items: center; min-height: var(--band-h); color: var(--anchor); font-weight: 600; line-height: var(--leading-tight); white-space: nowrap; }
+a.vote-hint:active { color: var(--action-hover); }
+.comment-hint a, .feedback-hint a[href^='/auth/'] { font-weight: 600; }
 
-/* The letter card: a private note to the author, set apart from the public thread. */
-.comments, .feedback, .feedback-inbox { scroll-margin-top: 1rem; }
-.feedback > h2 { margin: 0 0 var(--space-1); }
+/* The pop-ups: the comments and the private feedback, each a popover opened by a button of the band (or by thread.js on a fragment that names something inside it) and closed by Escape, a click on the page outside it, or either Close. A sheet that stands on the window's bottom edge, at most 7rem below its top so the header and the title's first line stay uncovered, and from 33rem of width up 512px wide with its right edge on the frame's. Its fixed position and its vertical scrolling come only from the browser's own [popover] rule: no rule of this file gives a pop-up a position, an inset or an overflow. The browser's border and padding are replaced by literals. */
+[popover] { inline-size: min(100%, var(--popup)); max-block-size: calc(100% - 7rem); margin: auto clamp(0px, 100% - 33rem, max(1rem, (100% - var(--reading)) / 2 + 1rem)) 0 auto; padding: 1rem .75rem; border: 1px solid; border-color: var(--edge); border-bottom-width: 0; border-radius: var(--radius) var(--radius) 0 0; background-color: var(--panel); color: var(--ink); }
+.pop-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin: 0 0 var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid; border-bottom-color: var(--rule); }
+.pop-head > h2 { margin: 0; min-width: 0; font-size: var(--text-lg); font-weight: 700; letter-spacing: -0.01em; line-height: var(--leading-tight); overflow-wrap: anywhere; }
+.pop-head > button { flex: none; }
+.pop-close { margin: var(--space-5) 0 0; }
+
+/* The letter sheet: a private note to the author, set apart from the public thread. */
+.comments, #feedback-sent, .feedback-inbox { scroll-margin-top: 1rem; }
 .feedback-hint, .feedback-note { margin: 0 0 var(--space-4); }
 .comments textarea, .feedback textarea, .feedback-inbox textarea { display: block; width: 100%; max-width: 100%; margin: 0 0 var(--space-3); }
 .feedback form { margin: var(--space-3) 0 0; }
@@ -228,8 +254,7 @@ iframe { display: block; max-width: 100%; border: 1px solid; border-color: var(-
 .comments > form label, .feedback form label { font-weight: 500; }
 
 /* The thread is unboxed, and its indent is a literal 18px a level: TestThreadFitsPhoneWidth reads these rules. */
-main.reader > .comments { max-width: var(--measure); margin-top: var(--space-section); }
-main.reader > .comments.branch { margin-top: 0; }
+main.reader > .comments.branch { max-width: var(--measure); margin-top: 0; }
 .comments > h2 { margin: 0 0 var(--space-4); font-size: var(--text-xl); }
 .comments > form { margin: 0 0 var(--space-6); }
 .comment-hint { margin: 0 0 var(--space-5); }

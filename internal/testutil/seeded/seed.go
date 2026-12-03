@@ -93,6 +93,11 @@ func seedScreens(t program.T, p *program.Program, th program.Thread) {
 	mustSeeOther(t, "the author's reply",
 		owner.Post(t, "/admin/feedback/"+m[0][1]+"/reply", url.Values{"body": {"Yes: past the fifth level a reply continues on its own page, behind 'continue this thread'."}}))
 
+	// A second letter, longer and not answered yet, so the reader's own feedback sheet holds as
+	// much as a regular reader's does and reaches its height. It is posted after the reply, so the
+	// owner's page above had exactly one reply form when the reply was written.
+	mustSeeOther(t, "the reader's second private message",
+		reader.Post(t, "/reports/"+th.Slug+"/feedback", url.Values{"body": {"Two smaller things from a second read.\n\nThe table in the third section runs past the right edge on my phone, so I turned it sideways to read the last column.\n\nAnd in the closing section, is the page-weight figure measured with the images embedded or without them? The text does not say, and it changes how the comparison reads."}}))
 	noisy := p.SignIn(t, noisyUser)
 	var ids []string
 	for _, text := range []string{

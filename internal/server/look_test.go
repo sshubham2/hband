@@ -46,6 +46,7 @@ type lookWorld struct {
 	slug     string
 	branch   string // the branch page the report page's own "continue this thread" points at
 	readerID int64
+	capID    int64 // the comment at the depth cap: the one the report page cuts with "continue this thread"
 }
 
 func seedLook(t *testing.T) *lookWorld {
@@ -78,6 +79,7 @@ func seedLook(t *testing.T) *lookWorld {
 		chain = append(chain, id)
 		parent = id
 	}
+	w.capID = chain[threadDepthCap-1]
 	h.say(w.owner, "x", "The author answers the first comment.", chain[0])
 	gone := h.say(w.reader, "x", "This one is removed.", 0)
 	h.say(w.reader, "x", "A reply under the removed comment.", gone)
@@ -130,7 +132,8 @@ const refuseUpload = `(() => { const f = document.querySelector('form[action="/a
 var roleSeen = []string{"danger confirm in .remove", "danger confirm in .block", "danger delete", "accent sign in",
 	"accent post comment", "accent post reply", "accent send feedback", "accent send reply", "accent upload",
 	"danger summary of .remove", "danger summary of .block", "danger summary of .delete",
-	"accent page-head action", "neutral page-head action", "current admin nav item"}
+	"accent page-head action", "neutral page-head action", "current admin nav item",
+	"sign-in prompt in the band", "sign-in prompt in the comments", "sign-in prompt in the feedback sheet"}
 
 // captureTop is the page-top, in CSS px, under which every control kind must first be
 // drawn on every screen as it loads (every details closed), at 375 and 1280 px. The
@@ -144,7 +147,7 @@ const captureTop = 3900
 var coverageKinds = map[string]string{
 	"report frame":             "iframe.report-frame",
 	"preview frame":            "main[data-hband-admin] > iframe",
-	"vote form":                ".votes > form",
+	"vote form":                ".votes > form button", // the form itself is display: contents, so it has no box of its own
 	"feedback composer":        ".feedback form textarea",
 	"comment composer":         ".comments > form textarea",
 	"reply summary":            "details.reply > summary",
@@ -234,7 +237,7 @@ func (b *lookBrowser) tokens(dark bool) map[string]string {
 		return fmt.Sprintf("rgb(%d, %d, %d)", r, g, bl)
 	}
 	return map[string]string{"danger": rgb("critical"), "onDanger": rgb("on-critical"), "accent": rgb("action"), "onAccent": rgb("on-action"),
-		"surface2": rgb("sunken"), "text": rgb("ink")}
+		"surface2": rgb("sunken"), "text": rgb("ink"), "anchor": rgb("anchor")}
 }
 
 func (b *lookBrowser) args(st lookState, dark bool, width int, mobile bool) map[string]any {
@@ -504,17 +507,29 @@ func TestEveryScreenIsDesigned(t *testing.T) {
 	tab := b.tab
 
 	states := []lookState{
-		{name: "anonymous home", w: w, path: "/", scripts: 1, capped: true},
-		{name: "anonymous report", w: w, path: "/reports/x", scripts: 1, capped: true},
+		// The reading screen draws no thread as it loads: the comments and the feedback are
+		// pop-ups, so each is measured open, reached by the fragment that names it (thread.js
+		// opens the pop-up that holds it), for each viewer. The loaded states draw none, so
+		// they are not capped; the states that open the comments are.
+		{name: "anonymous home", w: w, path: "/", scripts: 1},
+		{name: "anonymous report", w: w, path: "/reports/x", scripts: 1},
+		{name: "anonymous report comments", w: w, path: "/reports/x#comments", scripts: 1, capped: true},
+		{name: "anonymous report feedback", w: w, path: "/reports/x#feedback", scripts: 1},
 		{name: "anonymous all reports", w: w, path: "/reports"},
 		{name: "anonymous branch", w: w, path: w.branch, scripts: 1, capped: true},
-		{name: "reader home", w: w, sid: w.reader, path: "/", scripts: 1, capped: true},
-		{name: "reader report", w: w, sid: w.reader, path: "/reports/x", scripts: 1, capped: true, forced: true, avatars: true},
-		{name: "reader report after sending feedback", w: w, sid: w.reader, path: "/reports/x#feedback-sent", scripts: 1, capped: true},
+		{name: "reader home", w: w, sid: w.reader, path: "/", scripts: 1},
+		{name: "reader home comments", w: w, sid: w.reader, path: "/#comments", scripts: 1, capped: true},
+		{name: "reader report", w: w, sid: w.reader, path: "/reports/x", scripts: 1, forced: true, avatars: true},
+		{name: "reader report comments", w: w, sid: w.reader, path: "/reports/x#comments", scripts: 1, capped: true, forced: true},
+		{name: "reader report at the depth cap", w: w, sid: w.reader, path: "/reports/x#comment-" + strconv.FormatInt(w.capID, 10), scripts: 1, capped: true},
+		{name: "reader report feedback", w: w, sid: w.reader, path: "/reports/x#feedback", scripts: 1},
+		{name: "reader report after sending feedback", w: w, sid: w.reader, path: "/reports/x#feedback-sent", scripts: 1},
 		{name: "reader all reports", w: w, sid: w.reader, path: "/reports"},
 		{name: "reader branch", w: w, sid: w.reader, path: w.branch, scripts: 1, capped: true, forced: true},
 		{name: "reader at the admin door", w: w, sid: w.reader, path: "/admin"},
-		{name: "owner report", w: w, sid: w.owner, path: "/reports/x", scripts: 1, capped: true, shots: true, forced: true},
+		{name: "owner report", w: w, sid: w.owner, path: "/reports/x", scripts: 1, shots: true, forced: true},
+		{name: "owner report comments", w: w, sid: w.owner, path: "/reports/x#comments", scripts: 1, capped: true, shots: true, forced: true},
+		{name: "owner report feedback", w: w, sid: w.owner, path: "/reports/x#feedback", scripts: 1},
 		{name: "owner admin", w: w, sid: w.owner, path: "/admin", shots: true, forced: true, adminNav: true},
 		{name: "owner admin after a refused upload", w: w, sid: w.owner, refuse: true, shots: true, adminNav: true},
 		{name: "owner admin report", w: w, sid: w.owner, path: "/admin/reports/x", shots: true, forced: true, adminNav: true, avatars: true},
@@ -527,8 +542,7 @@ func TestEveryScreenIsDesigned(t *testing.T) {
 		{name: "owner branch", w: w, sid: w.owner, path: w.branch, scripts: 1, capped: true},
 		{name: "reports unavailable: home", w: wd, path: "/"},
 		{name: "reports unavailable: all reports", w: wd, path: "/reports"},
-		{name: "long title: report", w: wl, sid: wl.owner, path: "/reports/" + wl.slug, scripts: 1},
-		{name: "long title: all reports", w: wl, sid: wl.owner, path: "/reports"},
+		{name: "long title: report", w: wl, sid: wl.owner, path: "/reports/" + wl.slug, scripts: 1},		{name: "long title: all reports", w: wl, sid: wl.owner, path: "/reports"},
 		{name: "long title: admin", w: wl, sid: wl.owner, path: "/admin", adminNav: true},
 		{name: "long title: admin report", w: wl, sid: wl.owner, path: "/admin/reports/" + wl.slug, adminNav: true},
 	}
@@ -650,7 +664,7 @@ func TestEveryScreenIsDesigned(t *testing.T) {
 		for _, st := range states {
 			// The two admin states whose slug is 80 unbroken characters are judged at 360 as well.
 			admin360 := strings.HasPrefix(st.name, "long title: admin")
-			if admin360 || st.capped && st.sid != w.owner && (strings.Contains(st.name, "branch") || st.name == "reader report") {
+			if admin360 || st.capped && st.sid != w.owner && (strings.Contains(st.name, "branch") || st.name == "reader report comments" || st.name == "reader report at the depth cap") {
 				b.visit(st)
 				v := vp{"phone 360", 360, 800, true}
 				record(st, v, scheme, dark, "closed", b.measure(st, dark, 360, true))
@@ -747,7 +761,7 @@ func TestLookProbeSeesTheStylesheetBeforeTheDesign(t *testing.T) {
 	b.setScheme(false)
 	got := map[string]bool{}
 	for _, st := range []lookState{
-		{name: "reader report", w: w, sid: w.reader, path: "/reports/x", scripts: 1},
+		{name: "reader report comments", w: w, sid: w.reader, path: "/reports/x#comments", scripts: 1},
 		{name: "owner admin", w: w, sid: w.owner, path: "/admin", adminNav: true},
 	} {
 		b.visit(st)
@@ -811,6 +825,7 @@ func TestLookProbeSeesWhatTheDesignForbids(t *testing.T) {
 	b.tab.Call("Network.setCacheDisabled", map[string]any{"cacheDisabled": true})
 	adminReport := lookState{name: "owner admin report", w: w, sid: w.owner, path: "/admin/reports/x", adminNav: true}
 	report := lookState{name: "reader report", w: w, sid: w.reader, path: "/reports/x", scripts: 1}
+	comments := lookState{name: "reader report comments", w: w, sid: w.reader, path: "/reports/x#comments", scripts: 1}
 	sent := lookState{name: "reader report after sending feedback", w: w, sid: w.reader, path: "/reports/x#feedback-sent", scripts: 1}
 	admin := lookState{name: "owner admin", w: w, sid: w.owner, path: "/admin", adminNav: true}
 	cases := []struct {
@@ -818,16 +833,20 @@ func TestLookProbeSeesWhatTheDesignForbids(t *testing.T) {
 		st                          lookState
 	}{
 		{"a header over the heading below it", ".site-header { position: relative; z-index: 1; margin-bottom: -3rem; }", "overlap", "", adminReport},
-		// The rail covers the middle of the frame's width, away from its centre and
-		// corners: only the check of the frame against the rail's boxes sees it.
-		{"a rail over the report frame", ".rail { position: relative; margin-left: -24rem; }", "overlap", "is covered by the rail", report},
-		{"a body over the Reply summary below it (a closed details)", ".comment > .body { position: relative; margin-bottom: -2rem; }", "overlap", "summary \"Reply\"", report},
-		{"the list of own letters over the note that was sent (a hidden-attribute element the fragment shows)", ".own-feedback { position: relative; margin-top: -4rem; }", "overlap", "p#feedback-sent", sent},
+		// The band under the frame pulled up over its bottom edge: only the check of the
+		// frame against the rail's boxes sees it, because the buttons it covers are at the
+		// frame's edge, away from its centre and corners.
+		{"the band pulled up over the report frame", ".rail { position: relative; margin-top: -6rem; }", "overlap", "is covered by the rail", report},
+		{"a body over the Reply summary below it (a closed details, inside the open comments pop-up)", ".comment > .body { position: relative; margin-bottom: -2rem; }", "overlap", "summary \"Reply\"", comments},
+		{"the list of own letters over the note that was sent (a hidden-attribute element the fragment shows, inside the open feedback pop-up)", ".own-feedback { position: relative; margin-top: -4rem; }", "overlap", "p#feedback-sent", sent},
 		{"a box that clips", ".ledger td { overflow: hidden; white-space: nowrap; }", "overflow", "", admin},
 		{"a box that scrolls through its height", ".rail { overflow-y: auto; max-height: 20rem; }", "overflow", "", report},
 		{"overflow: overlay", ".ledger td { overflow: overlay; }", "overflow", "", admin},
 		{"a sticky band", ".site-header { position: sticky; top: 0; }", "position", "", report},
 		{"a fixed band", ".admin-nav { position: fixed; top: 0; }", "position", "", admin},
+		// The exemption is for the open pop-up itself and nothing inside it.
+		{"a fixed heading inside the open comments pop-up", ".comments .pop-head > h2 { position: fixed; }", "position", "", comments},
+		{"a box that scrolls sideways inside the open comments pop-up", ".comments .pop-head { overflow-x: auto; }", "overflow", "", comments},
 	}
 	b.tab.Viewport(1280, 900, false)
 	b.setScheme(false)
@@ -850,7 +869,7 @@ func TestLookProbeSeesWhatTheDesignForbids(t *testing.T) {
 
 	// The stylesheet as shipped says none of it, and a clipped .body is not one of them.
 	serveStylesheet(w.h, css)
-	for _, st := range []lookState{adminReport, report, admin} {
+	for _, st := range []lookState{adminReport, report, comments, sent, admin} {
 		b.visit(st)
 		for _, v := range b.measure(st, false, 1280, false).Violations {
 			if code, _, _ := strings.Cut(v, ":"); code == "overlap" || code == "overflow" || code == "position" {

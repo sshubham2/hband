@@ -1,0 +1,212 @@
+{
+ "schema": "slice-record@1",
+ "slice": "SL-024",
+ "title": "Redraw the reader page around the report: the frame gets most of the screen, the vote controls stay in view while reading, and the comments move into a pop-up a click opens over the page",
+ "status": "active",
+ "branch": "slice/SL-024",
+ "opened_at": "2026-12-03T10:47:15.853Z",
+ "merge_commit": null,
+ "how_to_read": "Each attempt is one line and a `details` filename in this same directory. Open a detail file ONLY when this index points you at one -- the summaries are here so you do not have to. `caused_by` is what sent the stage back; `changed` is what the attempt then touched, counted by kind. Several attempts in a row that were caused by the same stage and changed no `src` is a loop, not progress.",
+ "open": [
+  {
+   "stage": "repro",
+   "issue": "observed: the report frame covers 47.6% of the 1280x900 viewport at scroll 0 (frame 831x660 at y 190.7), want at least 50%; at 375x812 the vote controls are out of view (Thumbs up at y 910.9 / prompt at y 826.7, 0.0 px shown)"
+  },
+  {
+   "stage": "build-check",
+   "issue": "At desktop width (1280x900), light and dark, signed in and out, the report frame takes most of the screen (at least 50% of the viewport at scroll 0, the repro's bar): missing"
+  },
+  {
+   "stage": "build-check",
+   "issue": "At 375 px the vote controls are on screen or within reach while the report is read: missing"
+  },
+  {
+   "stage": "build-check",
+   "issue": "The layout of /reports/<slug> is redrawn (not just restyled), and for each of the site header, title and date, like and comment counts, and the feedback box, a recorded decision (stays, shrinks or moves behind a click) with its reason: missing"
+  },
+  {
+   "stage": "build-check",
+   "issue": "SC-072: the comments are read and written in a floating pop-up that a click opens over the page, instead of a section below the report: missing"
+  },
+  {
+   "stage": "build-check",
+   "issue": "SC-072: the control that opens the comments sits next to the vote controls kept in view: missing"
+  },
+  {
+   "stage": "design-slice",
+   "issue": "Where the vote band sits: under the frame as today's .rail (practice, selected) or in a head row above the frame shared with the title (crossdomain). Both fit the height budgets on paper; the selection rests on matching the pinned markup and on the scrollIntoView-clamping argument, not on a measurement."
+  },
+  {
+   "stage": "design-slice",
+   "issue": "The phone pop-up: full viewport height (practice) or bottom-anchored, leaving the header and title line uncovered (crossdomain). Settled as a behaviour contract (the h1 first line stays uncovered); how it looks is the frontend designer's."
+  },
+  {
+   "stage": "design-slice",
+   "issue": "Keep the .rail class as the band (practice, selected) or retire it with its wrap pin (crossdomain)."
+  },
+  {
+   "stage": "design-slice",
+   "issue": "The feedback opener's label: 'Feedback' or 'Private feedback'. Either matches line 5's revealer regex; the frontend designer's choice."
+  },
+  {
+   "stage": "design-slice",
+   "issue": "The viewport unit for the one-screen height: svh (practice, selected) or vh then dvh (crossdomain)."
+  },
+  {
+   "stage": "design-slice",
+   "issue": "Test shape: tests built around the spike's readings (practice) or literal mirrors of the finish lines (crossdomain). Both are kept, merged where they overlap."
+  }
+ ],
+ "stages": [
+  {
+   "stage": "repro",
+   "title": "Repro",
+   "order": 1,
+   "state": "passed",
+   "attempts": []
+  },
+  {
+   "stage": "build-check",
+   "title": "Build check",
+   "order": 2,
+   "state": "passed",
+   "attempts": []
+  },
+  {
+   "stage": "risk-spike",
+   "title": "Risk spike",
+   "order": 3,
+   "state": "passed",
+   "attempts": []
+  },
+  {
+   "stage": "design-slice",
+   "title": "Design",
+   "order": 4,
+   "state": "passed",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "passed",
+     "at": "2026-12-03T12:03:40.699Z",
+     "head": "0365d8462ee772cf281e38573d17abdb0264583f",
+     "summary": "The two proposals agree on the core, and so does what the tree measures.",
+     "caused_by": null,
+     "changed": {},
+     "details": "design-slice-1.json"
+    },
+    {
+     "n": 2,
+     "state": "passed",
+     "at": "2026-12-03T13:15:56.362Z",
+     "head": "0365d8462ee772cf281e38573d17abdb0264583f",
+     "summary": "Practice is the core because it matches how the code is already shaped.",
+     "caused_by": {
+      "kind": "revoke",
+      "why": "wrong",
+      "reason": "Trip 1 of 2 back to the risk spike: the design left 1 fork that only a measurement can settle. O-021: unsettled design fork: Does popover=\"auto\" with popovertarget and popovertargetaction=hide behave as the pop-up contract needs in headless Chrome 158 under CDP mouse and key input? That means: open on one click without scrolling the page, close on Escape, close on Close, close on a page click outside, and use a computed fixed position and overflow auto from the UA only. Its context: Both proposals assume it from memory. No spike exercised popover; the only measured overlay was the <details> panel, which cannot close on Escape. The build's TestCommentsPopUpOpensAndCloses settles it first. The synthesis marked this as forcing a re-synthesis: the losing answer moves a component boundary, a contract or the data model. How the fork decider would measure it: MEASURE IT IN THE RISK SPIKE. Do not settle it in the build. SETUP - Clone the repo at 0365d84, or use slice/SL-024. Use the overlay harness the earlier spikes used (taadrepro_test.go and taadsession.go copied into the clone). - Use seedLook, headless.Open from CHROME_BIN (Chrome 158.0.8127.37) and Network.setCookie for the reader. Never start Edge. - Set TMP, TEMP and TAAD3_HOME to new folders outside the repo. Nothing is written to the project repo. SCRATCH EDITS, ON THE CLONE ONLY - report.html, inside section.votes#votes and outside the vote form: `<button type=\"button\" popovertarget=\"comments\" class=\"comment-count\">{{.CommentCount}} comments</button>`. - comments.html, on the section itself: popover=\"auto\". Add `<button type=\"button\" popovertarget=\"comments\" popovertargetaction=\"hide\">Close</button>` after its heading, and a second one as the section's last child. - site.css: append one rule only, with no position, no overflow and no '@'. Example: `#comments[popover]{margin:auto 0 0 0; inline-size:100%; max-inline-size:100%; block-size:60svh}`. It anchors the pop-up to the bottom, so the header, h1 and byline stay outside it. CASES 1280x900 non-mobile and 375x844 mobile (dsf 2), each signed out and signed in, light scheme. That is 4 cases; the investigation measured that the scheme changes no geometry. INPUT, ALL THROUGH tab.Call - Clicks: Input.dispatchMouseEvent mouseMoved, then mousePressed, then mouseReleased (button left, clickCount 1) at the target rect's centre. - Escape: Input.dispatchKeyEvent rawKeyDown then keyUp, with key 'Escape', code 'Escape', windowsVirtualKeyCode 27 and nativeVirtualKeyCode 27. - Positive control, added by Runtime.evaluate before any input: capture listeners on document for keydown and pointerdown that record isTrusted, key and keyCode. STEPS AND READINGS, PER CASE (a) Fresh load via about:blank. Expect: section#comments computed display 'none', matches(':popover-open') false, IDL el.popover === 'auto'. (b) Scroll so the opener is in view and record scrollY S, the frame's rect and location.href. Click the opener once. Expect: :popover-open true, scrollY === S, frame rect unchanged within 0.5 px, href unchanged. (c) While open, read getComputedStyle: position must be 'fixed', overflowX and overflowY 'auto'. Also call CSS.getMatchedStylesForNode on the section. No rule of origin 'regular' may declare position or overflow; those declarations must come only from 'user-agent'. (d) Press Escape. Expect the pop-up closed, and the control logged isTrusted true with keyCode 27. (e) Click the opener again: it opens. Click the opener while open: it closes. (f) Open it and click the top Close: it closes. Open it, set its scrollTop to scrollHeight, and click the end Close: it closes. (g) Open it and click the centre of the h1's first text line. First confirm elementFromPoint there is the h1 and not a link or button, and that the point is outside the pop-up and outside the frame. Expect: closed, href unchanged, and for the signed-in reader the 'Your vote' text unchanged. (h) After every close in (d) to (g): scrollY and the frame rect equal their values before the open. RECORDED, NOT DECIDING - Whether a click over the frame, outside the pop-up, closes it. - Optionally: put popover=\"auto\" on #feedback with its own opener, and check whether opening it closes #comments. HOW THE RESULT DECIDES THE FORK - Readings (a) to (h) all hold in all 4 cases, with the control trusted: the fork is settled for popover=\"auto\" as designed. The design and the 'overlays are native popovers' stack choice stand, and no re-synthesis is needed. TestCommentsPopUpOpensAndCloses must copy these exact CDP input recipes and the h1 click point. - The control shows the Escape or pointer event untrusted or never delivered: the run is invalid, not a verdict. Re-run with Emulation.setFocusEmulationEnabled true. - (b), (d), (e), (f), (g) or (h) fails while the control passes: popover=auto does not meet the pop-up contract. The slice returns to design synthesis carrying the measured failure. - (c) fails, meaning the UA does not give fixed and auto, or a site.css rule supplies them: return to synthesis on how the fitness rules and the probe exemption treat the pop-up. - (a) fails only because an existing author display rule draws the closed section: that is not a fork failure. It is the run that makes waived N-512 ('[popover]:not(:popover-open){display:none !important}') required work for the build. Reality can answer this, and nothing has measured it yet. Every spike exercised a <details> panel; none exercised popover. The design rests on two recalled claims: that a CDP Escape closes an open popover, and that the position:fixed and overflow:auto come from the UA. The synthesis marked the fork as one that forces re-synthesis, and the measure loop is unused (0 of 2 laps), so a spike lap is cheap. The design's own plan, letting the build's TestCommentsPopUpOpensAndCloses settle it first, is the thing this stage forbids. A builder who hit a failure would settle it by writing code: swapping to <dialog>, adding script wiring, or spelling overflow in site.css against the fitness rules, with no record that a choice was made. The measurement is shaped to separate a harness fault from a real result. The trusted-input control exists because Chromium closes a popover only on a trusted Escape, the case m4 raised. Reading the cascade origin through CSS.getMatchedStylesForNode is what makes 'from the UA only' a measured fact, not just a computed value. The outside-click point is pinned to non-interactive h1 text away from the frame. That answers m5 and part 3 of M-add-1 (light dismiss never fires over the sandboxed frame, and a tap could land on Sign out or a vote button), so the build inherits a click point that is known to work. The risk spike measures these first. Write the design again with what it measured: its experiments are under what reality already said about this slice.",
+      "cause": "fork-measure",
+      "stage": "build-slice",
+      "from": [
+       "build-slice"
+      ]
+     },
+     "changed": {},
+     "details": "design-slice-2.json"
+    }
+   ]
+  },
+  {
+   "stage": "critique",
+   "title": "Critique",
+   "order": 5,
+   "state": "passed",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "passed",
+     "at": "2026-12-03T12:40:14.179Z",
+     "head": "0365d8462ee772cf281e38573d17abdb0264583f",
+     "summary": "The core holds up against the tree and the web.",
+     "caused_by": null,
+     "changed": {},
+     "details": "critique-1.json"
+    },
+    {
+     "n": 2,
+     "state": "passed",
+     "at": "2026-12-03T13:41:32.909Z",
+     "head": "0365d8462ee772cf281e38573d17abdb0264583f",
+     "summary": "The rework answers most of what I raised last time: - **M1 (blank frame):** DeepThread gets a real report body.",
+     "caused_by": {
+      "kind": "revoke",
+      "why": "stale",
+      "reason": "critique passed on 2026-12-03T12:55:02.706Z, and design-slice has judged since (2026-12-03T13:41:32.420Z). Sent back to read the tree as it now stands -- the merge refuses a pass older than the work it judged, so this was owed either way. Scoped `stale`: only the tree moved, so this reads the diff rather than the whole slice.",
+      "cause": "knock-on",
+      "stage": "design-slice",
+      "from": [
+       "design-slice"
+      ]
+     },
+     "changed": {},
+     "details": "critique-2.json"
+    }
+   ]
+  },
+  {
+   "stage": "critique-review",
+   "title": "Critique review",
+   "order": 6,
+   "state": "passed",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "passed",
+     "at": "2026-12-03T12:55:02.746Z",
+     "head": "0365d8462ee772cf281e38573d17abdb0264583f",
+     "summary": "All ten first-review findings hold at the severity filed.",
+     "caused_by": null,
+     "changed": {},
+     "details": "critique-review-1.json"
+    },
+    {
+     "n": 2,
+     "state": "passed",
+     "at": "2026-12-03T13:47:24.639Z",
+     "head": "0365d8462ee772cf281e38573d17abdb0264583f",
+     "summary": "**What the rework answers.** It answers the earlier objections.",
+     "caused_by": {
+      "kind": "revoke",
+      "why": "stale",
+      "reason": "critique-review passed on 2026-12-03T13:01:34.253Z, and design-slice has judged since (2026-12-03T13:41:32.420Z). Sent back to read the tree as it now stands -- the merge refuses a pass older than the work it judged, so this was owed either way. Scoped `stale`: only the tree moved, so this reads the diff rather than the whole slice.",
+      "cause": "knock-on",
+      "stage": "design-slice",
+      "from": [
+       "design-slice"
+      ]
+     },
+     "changed": {},
+     "details": "critique-review-2.json"
+    }
+   ]
+  },
+  {
+   "stage": "build-slice",
+   "title": "Build",
+   "order": 7,
+   "state": "waiting",
+   "attempts": [
+    {
+     "n": 1,
+     "state": "waiting",
+     "at": "2026-12-03T14:32:20.155Z",
+     "head": "973513b105fee7a353da500c3dcab97e58ae5eb9",
+     "summary": "the provider turned this away rather than running it -- You've hit your 5-hour limit · resets 10:20pm (Asia/Kolkata); it was cut off partway: a model had already worked in this run, and what it spent is booked",
+     "caused_by": null,
+     "changed": {},
+     "details": "build-slice-1.json"
+    }
+   ]
+  }
+ ]
+}

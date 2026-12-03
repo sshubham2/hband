@@ -268,7 +268,7 @@ func (h *harness) drawn(t *testing.T, slug string) map[int64]bool {
 	return seen
 }
 
-var printedCount = regexp.MustCompile(`<p class="comment-count">(\d+) comments?</p>`)
+var printedCount = regexp.MustCompile(`class="comment-count"[^>]*>(\d+) comments?<`)
 
 // TestShowAllCommentCount: for each of the spike's fixtures the number on the
 // show-all row is the one the report page prints, is the count of the comments

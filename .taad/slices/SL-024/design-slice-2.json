@@ -1,0 +1,671 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-024",
+ "stage": "design-slice",
+ "attempt": 2,
+ "at": "2026-12-03T13:15:56.362Z",
+ "head": "0365d8462ee772cf281e38573d17abdb0264583f",
+ "run_id": 12740,
+ "summary": "",
+ "payload": {
+  "status": "complete",
+  "selection_rationale": "Practice is the core because it matches how the code is already shaped. It keeps .stage > .sheet, .rail and every pinned class and id (lesson #1029, which last time changed no behaviour test). The rail simply becomes the band under the frame, stacked at every width. That leaves probe.js's rail-vs-frame overlap guard and wrap_test's `.stage > .sheet, .stage > .rail` selector meaningful, where crossdomain would retire both. The band under the frame is also robust in the shape line 2 measures. With the votes at the page's bottom, iframe.scrollIntoView is clamped by the page's (zero or tiny) scroll range, so the band never scrolls off. A head row above the frame is the first thing a scrollIntoView pushes off the top whenever the page has any scroll range. Practice raised over_engineering_flag against JS drawers, sticky bars and postMessage resizing. That flag is honoured: no new script file, no handler, route or store change, no new CSS lint.\n\nFrom crossdomain, the pieces that answer measured or structural facts are taken:\n- main gets inline-size 100% on the reading screen. As a column-flex item with auto cross margins it would otherwise shrink to its content and squeeze the frame (M3).\n- main's max-width becomes max(var(--page), 100% - 4rem), inheriting the base centring margins. 1280 is unchanged (frame_test's 48 px edge and its uncentring mutation still hold), and 1536 gains frame width for the tight 1536x640 budget.\n- The frame gets an explicit min-height floor, so the iframe's height=\"800\" attribute cannot become its automatic flex minimum.\n- The closed-state guard rule.\n- The probe exemption is narrowed to 'only while it does not scroll sideways'.\n- The h1's first text line is the pinned light-dismiss point. Spike 214 measured it, and frame clicks never dismiss.\n- The feedback hint becomes a sign-in link too, and a probe role covers the new links (lesson #1030).\n- DeepThread gets a real report body, so the engine's photographed frame is not marked 'shows nothing' (#1027).\n- Mirror tests repeat the finish lines' literal steps, because the finish tests are never planted in the slice tree.\n\nSpike 214 settled the popover fork (4/4 cases, 0 FAIL of 103). The design is built on its exact spelling (popover on section#comments and section#feedback, popovertarget buttons, popovertargetaction=hide) and on its five constraints.",
+  "components": [
+   {
+    "name": "Reader page template (redraw)",
+    "lives_at": "internal/server/templates/report.html",
+    "responsibility": "Found state, in order:\n- h1, then p.meta, adjacent with no wrapper.\n- div.stage, holding div.sheet (the unchanged iframe.report-frame) followed by div.rail. The rail is now the band under the frame at every width. It holds section.votes#votes: likes, the 'Your vote' text, and the vote form when signed in, or the 'Sign in to vote.' prompt when signed out. Inside the same section, the comment count becomes a button that opens the comments: popovertarget=comments, class comment-count, text 'N comment(s)'. Beside the votes section the rail also holds a feedback opener, a button with popovertarget=feedback whose label names feedback.\n- After .stage, outside .rail: {{template \"feedback\" .}} then {{template \"comments\" .}}, both as pop-ups.\nDOM order stays id=votes < id=feedback < id=comments.\nThe empty and unavailable states keep today's markup and in-flow layout.",
+    "key_interactions": "Signed out, 'Sign in to vote.' becomes a link to /auth/github/login?next={{.SignInNext}}, so on /reports/<slug> it returns to the report and on / to /. Everything that varies by page is drawn only for signed-out viewers, so TestReaderPagesShareOneLayout's byte-identity holds for signed-in viewers (lesson #950). An anonymous page still carries no <form> and no <textarea> (comment_test.go:244): the openers and Close buttons are type=button outside any form."
+   },
+   {
+    "name": "Comments pop-up",
+    "lives_at": "internal/server/templates/comments.html",
+    "responsibility": "The \"comments\" define becomes section.comments#comments with popover=\"auto\". It holds, in order:\n- the h2;\n- a Close button (type=button, popovertarget=comments, popovertargetaction=hide);\n- the composer when signed in, or 'Sign in to comment.' as a link to /auth/github/login?next={{.SignInNext}} when signed out;\n- the thread;\n- a second Close as the section's last child.\nThe per-comment \"comment\" define (article, Reply and Remove details, Author badge, 'comment removed', toggle, continue link) is unchanged. branch.html and the admin report page keep their own in-flow sections and do not become pop-ups.",
+    "key_interactions": "Opened by the band's count button, or by thread.js on #comments and #comment-<id> (the 303 landings of comment.go and admin.go). Closed by Escape, either Close, or a click on page text outside it. Opening the feedback pop-up closes it (spike 214 r2)."
+   },
+   {
+    "name": "Feedback pop-up",
+    "lives_at": "internal/server/templates/feedback.html",
+    "responsibility": "section.feedback#feedback becomes popover=\"auto\", with a Close after its h2 and another as its last child. What each viewer sees is unchanged:\n- signed out: the hint, now a sign-in link with the same text and next={{.SignInNext}};\n- the owner: the admin-page link;\n- a signed-in reader: the note, the form, the hidden p#feedback-sent, and their own messages with the author's replies, in today's order, so /reports/<slug>/feedback comes before them (lesson #963).",
+    "key_interactions": "Opened by the band's feedback button, or by thread.js on #feedback and #feedback-sent. Inside the open pop-up, #feedback-sent:target together with the [hidden]:not(:target) guard still reveals the note. If the reveal rule is ever lost the result is 'no note', never a false 'Sent' (lesson #968)."
+   },
+   {
+    "name": "Stylesheet: reading screen, band, pop-ups, header",
+    "lives_at": "internal/server/static/site.css",
+    "responsibility": "(1) A hook that matches only a found reader page (the report template's .stage in main.reader; never the branch page, show-all, admin, or the empty or unavailable states). Under it:\n- body is a column at least 100svh tall;\n- main takes inline-size 100% and max-width max(var(--page), 100% - 4rem), and does not re-declare the base rule's centring margins;\n- main, .stage and .sheet pass the leftover height down, so the iframe grows into it, with an explicit min-height floor of min(24rem, 50svh);\n- nothing on this screen spells fixed or sticky.\n(2) .stage stacks .sheet above .rail at every width.\n(3) The title line is compact: the h1 at a small heading size, and the byline beside or under it.\n(4) span.who is not drawn in the header of a found reader page.\n(5) The guard `[popover]:not(:popover-open) { display: none !important; }`, next to the [hidden] guard.\n(6) Pop-up geometry by margin, inline-size and block-size only. No rule matching a pop-up declares position, inset, top, right, bottom, left or any overflow*. The browser's own [popover] rule supplies fixed and auto. The UA's medium border and .25em padding are overridden with a literal width and style plus a border-*-color longhand, and literal padding. The open pop-up lies inside the viewport and leaves the site header and the h1's first text line uncovered at 375x844 and 1280x900.\n(7) Colours only through the existing light-dark() tokens, never a pure #ff0000 or #00ff00 (lesson #941).",
+    "key_interactions": "Existing pins all hold: no '@', no fixed or sticky spelled, no overflow auto, scroll, overlay or hidden spelled (the fitness rules), and no colour-scheme, filter or opacity on the frame. The height budgets in the first-screen contract bind the frontend designer's look."
+   },
+   {
+    "name": "Fragment opener",
+    "lives_at": "internal/server/static/thread.js",
+    "responsibility": "Added inside the existing IIFE. It runs once when the deferred script executes, and again on every hashchange:\n1. id = decodeURIComponent(location.hash.slice(1)), or the raw text if decoding throws.\n2. el = document.getElementById(id); pop = el && el.closest('[popover]').\n3. If pop exists, is not :popover-open and has showPopover, call pop.showPopover() inside try/catch.\n4. If el is not pop itself, call el.scrollIntoView({block: 'start'}).\nIt never closes or re-modes a pop-up, builds no markup and makes no request.",
+    "key_interactions": "This is the only site script that touches a pop-up, which is exactly what the stack allows. readerData.ThreadScript already loads it on every found home and report page. The existing reply toggles work unchanged inside the pop-up."
+   },
+   {
+    "name": "Staging report with real content",
+    "lives_at": "internal/testutil/program/thread.go",
+    "responsibility": "DeepThread's e004-look publish body becomes a real plain-HTML report: several h2 sections, paragraphs, a list and a table, with inline style and no script, tall enough to fill the frame at 390x844, 1280x900 and 1536x640. Slug 'e004-look' and title 'Look Notes' are unchanged.",
+    "key_interactions": "Used by the staging seed the engine photographs (internal/testutil/seeded), by the e004 acceptance packages and by E-016 line 7. seeded/main_test's HomeFrame (/raw/e004-look) and the 'Look Notes' pins keep passing. tests/acceptance/ported must still pass (Verbatim rows)."
+   },
+   {
+    "name": "Look probe: pop-up exemption and sign-in role",
+    "lives_at": "internal/server/testdata/look/probe.js",
+    "responsibility": "Section (h):\n- position fixed is allowed only on an element matching :popover-open; sticky is never allowed, and fixed on anything else (including a box inside an open pop-up) still fires;\n- overflow-x auto is allowed only on a :popover-open element, and only while its scrollWidth <= clientWidth.\nSection (i): while a pop-up is open, the overlap loop probes only that pop-up's descendants, because covering the page under it is the design. The .rail-vs-frame check is unchanged, and now guards the band.\nA new role binds the signed-out sign-in prompt links and is listed in look_test's roleSeen (lesson #1030)."
+   },
+   {
+    "name": "Look rig states and planted faults",
+    "lives_at": "internal/server/look_test.go",
+    "responsibility": "New states are reached by fragment URL, so visit() needs no new step:\n- anonymous /reports/x#comments (capped);\n- reader /reports/x#comments (capped, forced, avatars);\n- owner /reports/x#comments (capped, shots, forced);\n- reader /#comments (capped);\n- reader /reports/x#feedback.\nThe existing reader #feedback-sent state now measures the open feedback pop-up. The as-loaded report and home states drop capped. The 360 depth-5 pass and the heights list run on the #comments states. coverageKinds is unchanged; the comment composer is now first drawn in the #comments states.\nPlanted faults:\n- 'a rail over the report frame' becomes .rail { position: relative; margin-top: -6rem; };\n- 'a body over the Reply summary' moves to a #comments state;\n- added: '.comments > h2 { position: fixed; }' inside the open pop-up must fire 'position';\n- added: a sideways scroller inside the open pop-up must fire 'overflow';\n- the sticky .site-header and fixed .admin-nav faults still fire;\n- the own-letters-over-the-note fault fires inside the open feedback pop-up."
+   },
+   {
+    "name": "Wrap and thread-width models",
+    "lives_at": "internal/server/wrap_test.go",
+    "responsibility": "wrapProblems now requires `.stage > .sheet, .stage > .rail` to be stacked at 360, 375, 960 and 1280, with the frame filling main's content width at each. TestWrapMeasurementSeesASqueezedFrame plants one rule putting the stage's boxes side by side and requires the stack check to fire at 1280. TestSiteCSSHasAWrapTriggerOnEveryGrowingBox keeps a census of the growing boxes that remain; if .sheet stops being one, its removed-trigger proof moves to .ledger.\nIn phone_test.go, TestThreadFitsPhoneWidth:\n- models the report page's gutter as the comments pop-up's literal horizontal padding plus border at full width;\n- keeps main's padding as the branch page's gutter;\n- requires level 5 >= 240 px at 360 for each;\n- accepts inline-size or width 100%, max-width on main, and the pop-up's inline-size when it resolves to at least the viewport at 360."
+   },
+   {
+    "name": "Pins rewritten to behaviour",
+    "lives_at": "internal/server/vote_test.go",
+    "responsibility": "Each test that pinned the old markup is rewritten to pin the behaviour it stood for:\n- vote_test.go:122 pinned `class=\"vote-hint\">Sign in to vote.</p>`. It now requires an anonymous viewer to see 'Sign in to vote.' inside a link to /auth/github/login whose next is /reports/<slug>, and no vote form.\n- remove_test.go countRE (:53) and the likes-then-count regex (:544), showall_test.go printedCount (:271) and internal/testutil/seeded countRE read the count from the element with class comment-count, whatever its tag.\n- tests/acceptance/e004_2 TestE004FoldAndFitInBrowser loads /reports/<a>#comments, so the fold runs inside the open pop-up. Its ported:E42-437 tag stays on that statement.\n- comment_test.go:244 passes unchanged ('Sign in to comment.' text, no <form>, no <textarea>)."
+   },
+   {
+    "name": "Reading-screen and pop-up browser tests (new file)",
+    "lives_at": "internal/server/reader_screen_test.go",
+    "responsibility": "Package server, in-process harness (newHarness, seedLook, mintUser, mustUpload), headless.Open and Tab.Call, with cookies set through Network.setCookie. Tests:\n- TestReaderScreenFillsTheViewport (line 1's 64x64 elementFromPoint grid, plus scrollHeight <= innerHeight+1 and frame width equal to main's content width);\n- TestReaderScreenVotesStayInReach (line 2's finders and scrollIntoView, a 60-character title, a report taller than the frame read by wheel, and the #votes landing at 375x844);\n- TestCommentsPopUpOpensAndCloses (line 3's literal steps, plus spike 214 readings (a)-(h), with its trusted-input control, its h1 click point, and Escape sent both as line 3's keyDown and as the spike's rawKeyDown);\n- TestFragmentLandingsOpenTheirPopUp;\n- TestFeedbackPopUpOpensAndCloses;\n- TestClosedPopUpStaysUndrawn;\n- TestPopUpPositionComesFromTheBrowser (CSS.getMatchedStylesForNode: no regular-origin rule declares position, inset, top, right, bottom, left or overflow* on an open pop-up, and the IDL el.popover === 'auto' for every [popover]);\n- TestCommentsArePostedFromThePopUp (line 4);\n- TestVotesAndFeedbackFromTheReadingScreen (line 5);\n- TestNothingSpillsFromTheReadingScreen (line 7, with each pop-up open, details closed and then open).\nNot in package headless_test, so no identifier collides with a finish test the engine plants there.",
+    "key_interactions": "The repro internal/server/reader_layout_sl024_test.go is committed unchanged, and passing it is the slice's acceptance command. The E-016 finish tests are never planted in the slice tree."
+   }
+  ],
+  "contracts": [
+   {
+    "name": "Found reader page, first screen (/reports/<slug> and /)",
+    "kind": "ui",
+    "auth_model": "Anonymous viewer:\n- header: brand, All reports, 'Sign in with GitHub';\n- band: likes, the 'N comment(s)' opener, the feedback opener, and the 'Sign in to vote.' link with next=SignInNext.\nSigned-in reader:\n- header: avatar and Sign out, with span.who not drawn;\n- band: likes, the count opener, the feedback opener, Thumbs up and Thumbs down, and after a vote the 'Your vote' text and 'Take back my vote'.\nOwner: the same, plus Admin.",
+    "error_cases": "The empty and unavailable states keep today's layout; 503 only when unavailable. A title long enough that header, title line, band and the frame's floor exceed the viewport makes the page scroll a little, and the band stays at the page's bottom. Real phones with a dynamic toolbar are a known limit (N-505, N-507, N-509).",
+    "notes": "Must hold at 1280x900, 1536x640, 375x844 and 375x812, light and dark, signed out and signed in:\n- The page is no taller than the viewport (scrollHeight <= innerHeight+1), so wheel input over the frame can never move the votes.\n- Frame cover, by a 64x64 elementFromPoint grid at load: at least 60% for the anonymous viewer and for a signed-in reader who has not voted (the E-016 line 1 shapes; target 62% or more). At least 50% for a voted reader with a 39-character login (the repro).\n- The frame's width equals main's content width: about 1184 px at 1280, 1440 at 1536, 343 at 375. Its left edge stays at 48 px at 1280 (frame_test).\n- Hard budgets for the height of everything that is not the frame: 230 px at 1536x640, 290 at 375x844, 316 at 1280x900. Targets: 200 at 1536x640 and 260 at 375x844.\n- The header is one row at 375 for every seeded login. The band is at most 2 rows at 375 unvoted and at most 3 voted.\n- The vote controls (or the sign-in link returning to /reports/<slug>) lie wholly inside the viewport and are uncovered, both as loaded and after iframe.scrollIntoView({block:'start'}).\nDecisions the brief asked for:\n- Header: stays, shrinks; 'Signed in as @login' is not drawn here.\n- Title and date: stay, shrunk to one compact line.\n- Like and comment counts: stay in the band; the comment count becomes the comments opener.\n- Feedback box: moves behind a click.\nThe look, the element order within the band and the styling belong to the frontend designer, within these budgets."
+   },
+   {
+    "name": "Comments pop-up",
+    "kind": "ui",
+    "auth_model": "Anonymous: the thread, plus 'Sign in to comment.' as a link with next=SignInNext. Signed in: the composer at the top, and Reply on each comment. Owner: Remove too. The Author badge, 'comment removed' placeholders, Hide/Show replies and 'continue this thread' links (to the branch page) behave as before.",
+    "error_cases": "A click inside the sandboxed frame does not close it (spike 214 r1). At phone width the opener may lie under the pop-up (spike constraint 1), so nothing relies on the opener to close it there. With thread.js missing, a fragment landing leaves it closed and one click on the count opens it. With no comments it shows 'No comments yet.' plus the composer or the link.",
+    "notes": "- Opening: one click on button.comment-count, whose text 'N comment(s)' matches E-016 line 3's count regex.\n- Opening does not scroll the page or move the frame by more than 0.5 px, and every close restores both (spike readings b and h).\n- Closing: Escape, the top Close, the end Close, or a click on the h1's first text line, which stays uncovered and off the frame while the pop-up is open, at 1280x900 and 375x844.\n- Its box lies inside the viewport; nothing in it scrolls sideways or sticks out.\n- At 360, level 5 keeps at least 240 px.\n- Opening the feedback pop-up closes it."
+   },
+   {
+    "name": "Feedback pop-up",
+    "kind": "ui",
+    "auth_model": "The same viewer branches as today's feedback.html: the hint (now a sign-in link) when signed out, the admin-page link for the owner, and the note, form, hidden #feedback-sent and own messages with replies for a signed-in non-owner.",
+    "error_cases": "A POST while signed out answers 303 #feedback, which opens the pop-up on the sign-in link. A successful send answers 303 #feedback-sent: the pop-up opens and the note is revealed by :target and scrolled into view. An OwnFeedback read failure still renders the 503 page.",
+    "notes": "The opener's label names feedback or the author, matching line 5's revealer regex /feedback|message|author|private/i. It has the same Close controls and closing contract as the comments pop-up. Only one pop-up is open at a time."
+   },
+   {
+    "name": "thread.js fragment opener",
+    "kind": "function",
+    "error_cases": "No hash, an unknown id, a target outside any [popover], a pop-up that is already open, a decode error, or no showPopover support: nothing beyond the scroll happens, and nothing throws.",
+    "notes": "It runs at defer time and on hashchange. It opens only the [popover] that holds location.hash's target, then scrolls the target into view with block 'start'. It never calls hidePopover or togglePopover, never writes the popover attribute or property, makes no network call and uses no HTML sink."
+   },
+   {
+    "name": "Write landings (unchanged)",
+    "kind": "rest",
+    "auth_model": "Unchanged: auth.Participant gates writes; owner removal on admin routes; CrossOriginProtection and SameSite=Lax.",
+    "error_cases": "Every 400/403/404/503 mapping in vote.go, feedback.go, comment.go and admin.go is unchanged.",
+    "notes": "- Vote: 303 /reports/<slug>#votes. #votes sits in the band of a page with no scroll range, so the frame stays in view (reading D).\n- Feedback: #feedback or #feedback-sent.\n- Comment: #comments (signed out, or the thread could not be read), #comment-<id>, or a branch page.\n- Removal: /reports/<slug>#comments, or /admin/reports/<slug>#comments, where the admin page keeps its own in-flow section.\nNo handler is edited."
+   },
+   {
+    "name": "probe.js pop-up exemption",
+    "kind": "function",
+    "notes": "Exempt: computed position fixed, and overflow-x auto, on an element matching :popover-open, the latter only while its scrollWidth <= clientWidth. While a pop-up is open, overlap is probed only inside it. Planted faults prove the exemption is narrow:\n- a fixed h2 inside the open pop-up fires;\n- a sideways scroller inside the open pop-up fires;\n- a sticky .site-header fires;\n- a fixed .admin-nav fires;\n- a band pulled over the frame fires.\nThat the position and overflow come from the browser's own stylesheet is proved separately, in the browser, by TestPopUpPositionComesFromTheBrowser."
+   },
+   {
+    "name": "Finish-line steps the mirrors repeat (quoted from E-016)",
+    "kind": "cli",
+    "notes": "- Line 1: about:blank, then /reports/<slug>, 300 ms, a 64x64 grid with elementFromPoint(...) === iframe.report-frame, share >= 0.60, at 1280x900, 1536x640 and 375x844 mobile. The signed-in viewer has not voted.\n- Line 2: optional f.scrollIntoView({block:'start', inline:'nearest', behavior:'instant'}), then 300 ms. The controls are the vote form's name=vote up and down elements (action path /reports/<slug>/vote), or a[href] with path /auth/github/login and next=/reports/<slug>. Each must lie wholly in the viewport (±1) and be hit at left+w/5, the middle and right-w/5. frameTop and scroll are only logged.\n- Line 3: open with one mouse click (mouseMoved, mousePressed, mouseReleased; left button; clickCount 1) on a button, a[href], summary, [role=button] or label showing the count. Escape is keyDown then keyUp, key and code 'Escape', virtual key codes 27. Close order: an own close control (/close|dismiss|done/ or popovertargetaction=hide, not inside [id^=comment-], not a POST-form button), then the opener if it can be hit, then a plain outside point that is not a control or an iframe.\n- Lines 4, 5 and 7: the writer and landed, revealer and probe steps, copied.\nA mirror failure counts against the design only when the trusted-input control logged the input."
+   },
+   {
+    "name": "Slice checks",
+    "kind": "cli",
+    "notes": "Each must exit 0:\n- go test -count=1 -run ^TestReaderPageFrameFillsScreenAndVotesStayInView$ ./internal/server\n- go test -count=1 -run '^(TestReaderScreenFillsTheViewport|TestReaderScreenVotesStayInReach|TestCommentsPopUpOpensAndCloses|TestFragmentLandingsOpenTheirPopUp|TestFeedbackPopUpOpensAndCloses|TestClosedPopUpStaysUndrawn|TestPopUpPositionComesFromTheBrowser|TestCommentsArePostedFromThePopUp|TestVotesAndFeedbackFromTheReadingScreen|TestNothingSpillsFromTheReadingScreen)$' ./internal/server\n- go test -count=1 -run '^(TestEveryScreenIsDesigned|TestLookProbeSeesWhatTheDesignForbids|TestThreadFitsPhoneWidth)$' ./internal/server\n- go test -count=1 ./tests/acceptance/...\n- go test -count=1 ./...\nThe engine's Fitness op=check must also pass on .taad/fitness.yaml (lesson #971).\nScreens for the engine's look: /reports/<slug> and / for each viewer (signed out, reader, owner), /reports/<slug>#comments for each viewer, /reports/<slug>#feedback and /reports/<slug>#feedback-sent."
+   }
+  ],
+  "key_decisions": [
+   {
+    "decision": "A found reader page's first screen is exactly one viewport tall: header, compact title line, frame, band. The frame takes the leftover height through flex growth, with an explicit min-height floor of min(24rem, 50svh). Under the reading-screen hook, main takes inline-size 100% and max-width max(var(--page), 100% - 4rem), and inherits the base rule's centring margins. The unit is svh.",
+    "reversibility": "cheap",
+    "rationale": "This removes the cause the investigation named: a fixed frame height with content stacked around it, and a page that can scroll the votes away while the frame scrolls its own document (the scroll trap). Without inline-size 100%, main as a column-flex item with auto margins shrinks to its content. Without the explicit floor, height=\"800\" becomes the iframe's automatic minimum. The wider max-width changes nothing at 1280 (frame_test's 48 px edge and its uncentring mutation still hold) and lifts the 1536x640 budget. svh keeps a phone's toolbar from hiding the band. All of this is CSS only."
+   },
+   {
+    "decision": "The vote band sits under the frame at every width. It is today's div.rail, stacked after .sheet inside .stage, and holds section.votes#votes, with the comment count as the comments opener inside it, and a feedback opener.",
+    "reversibility": "cheap",
+    "rationale": "Under the frame, a scrollIntoView to the frame's top is clamped by the page's zero (or tiny) scroll range, so the band stays at the page's bottom. A head row above the frame is pushed off the top whenever the page can scroll at all. Keeping .rail keeps every pinned class (lesson #1029) and keeps probe.js's rail-vs-frame guard and wrap_test's selector meaningful. A rail beside the frame cannot meet 60% at 1536x640, and votes above a fixed-height frame were measured as a no-go at phone width (spike 213). The comment opener sits next to the votes, as SC-072 asks."
+   },
+   {
+    "decision": "Decisions on each element, as the brief asked.\n- Site header: stays and shrinks. span.who ('Signed in as @login') is not drawn on found reader pages; brand, All reports, avatar, Admin and Sign out or Sign in stay.\n- Title and date: stay, as one compact line.\n- Like count: stays on screen in the band.\n- Comment count: stays on screen and becomes the comments opener.\n- Feedback box (form, note, own messages, author replies): moves behind a click, into a pop-up.",
+    "reversibility": "cheap",
+    "rationale": "Reasons:\n- At 375 a 39-character login wraps the header to 133 px (measured), which is most of the phone's 60% margin; the bytes stay in layout.html, so every body test of 'Signed in as' passes, and every other page still shows the text.\n- The report carries its own heading inside the frame, so the site title is only wayfinding; today's 190 px above the frame drops to about 40-70.\n- The counts are cheap and are what a reader decides on.\n- The feedback box is used rarely and its list grows without limit; in the page flow it would break the one-viewport invariant at 375."
+   },
+   {
+    "decision": "The pop-ups are popover=\"auto\" on section#comments and section#feedback themselves, opened by popovertarget buttons. Each has a Close (popovertargetaction=hide) after its heading and another as its last child. Geometry uses margin, inline-size and block-size only: no author rule matching a pop-up declares position, inset, top, right, bottom, left or overflow*. The UA border and padding are overridden with literals. `[popover]:not(:popover-open){display:none !important}` guards the closed state. Both sit after .stage, outside .rail.",
+    "reversibility": "expensive",
+    "rationale": "Spike 214 measured this spelling in Chrome 158 (4/4 cases, 0 FAIL of 103):\n- closed at load;\n- one trusted click opens it, with scroll, href and frame unchanged;\n- the only position fixed and overflow auto come from the user-agent origin;\n- Escape, both Close buttons and an h1 click close it, and scroll and frame are restored;\n- opening #feedback closes #comments.\nThe guard keeps a later display rule from drawing a closed pop-up in the flow. Outside .rail, an open pop-up is not flagged by the rail-over-frame check. The 303 landings, E-016 lines 3, 4, 5 and 7, the look rig and the engine's screens all depend on this contract."
+   },
+   {
+    "decision": "Closing is by Escape, either Close, or a click on page text outside the pop-up. The pinned point is the centre of the h1's first text line, which must stay uncovered, outside the pop-up and off the frame while a pop-up is open, at 1280x900 and 375x844. Nothing relies on a click over the frame, or on the opener at phone width.",
+    "reversibility": "cheap",
+    "rationale": "Measured: a click in the sandboxed frame never reaches the top document (r1, 4/4), and on a short phone page the opener lies under the pop-up (C3). Practice's full-height phone panel would leave a phone no pointer way out except the Close buttons. Requiring the h1 line to stay uncovered keeps the measured light-dismiss point and matches the bottom-anchored geometry the spike measured."
+   },
+   {
+    "decision": "Fragment landings open the pop-up that holds their target, through a few lines in thread.js (showPopover, then scrollIntoView). Every server 303 Location stays as it is.",
+    "reversibility": "cheap",
+    "rationale": "HTML has no declarative way to open a popover on :target. thread.js already loads on every found report page, and the stack allows site script for exactly this. Keeping the Locations keeps the comment, feedback, vote and removal pins, and lesson #950's same-bytes rule."
+   },
+   {
+    "decision": "The signed-out prompts 'Sign in to vote.', 'Sign in to comment.' and the feedback hint become links to /auth/github/login?next={{.SignInNext}}, with their text unchanged. A new look-probe role covers them.",
+    "reversibility": "cheap",
+    "rationale": "E-016 line 2 needs a returning sign-in link in reach in the band, and line 4 needs one inside the pop-up. With the prompt itself a link, the sign-in return is met more directly than by the header link alone. vote_test.go:122 is rewritten to pin that behaviour. The role follows lesson #1030 (contextual link rules hide colour defects)."
+   },
+   {
+    "decision": "The look probe exempts only :popover-open boxes: position fixed, and overflow-x auto only while the box does not scroll sideways. Pop-up states are reached by fragment URL, and overlap is probed inside the open pop-up. Origin is proved in the browser (CSS.getMatchedStylesForNode), not by new CSS lint.",
+    "reversibility": "cheap",
+    "rationale": "The brief puts probe.js:252 and look_test.go:149 in scope. The exemption is as narrow as what was measured, so every other fixed, sticky or scrolling band still fails. Geometry is judged in the browser (lessons #1028, #957). The existing site.css fitness rules that ban spelling fixed, sticky and overflow stand unchanged."
+   },
+   {
+    "decision": "Class names and ids stay: .stage, .sheet, .rail (now the band), .votes#votes, .comment-count (now on the opener button), .vote-hint, .comment-hint, .feedback-hint, #feedback, #feedback-sent, #comments. The order votes < feedback < comments is kept. The tests that pinned the rail beside the frame, the <p> count, the <p> hint, and comments drawn at load are rewritten to pin the behaviour they stood for.",
+    "reversibility": "cheap",
+    "rationale": "Lesson #1029's markup policy led to zero behaviour-test changes last time. The brief opens these pins to change, so they are rewritten, never kept as freezes. The e004_2 browser check loads #comments so it still folds a drawn thread."
+   },
+   {
+    "decision": "DeepThread's e004-look report gets a real body, with slug and title unchanged. The slice ships in-process mirror tests that repeat the finish lines' literal steps, in package server.",
+    "reversibility": "cheap",
+    "rationale": "The engine photographs the staging seed, and a frame holding only <h1>Look Notes</h1> at 60-75% of the screen would be marked 'shows nothing' (#1027). The finish tests are planted only at the epic check, so without mirrors the slice could not see a finish-line failure before then. Package server avoids colliding with the identifiers (size, sizes, signedIn, lib) of finish tests the engine plants in package headless_test."
+   }
+  ],
+  "proposals": [
+   {
+    "designer": "practice",
+    "selected": "core",
+    "note": "Kept: the band as .rail under the frame at every width; pop-ups outside .rail after .stage; thread.js fragment opener; header span.who not drawn; sign-in links; the closed-state guard; the probe exemption limited to :popover-open; fragment-URL look states and re-planted faults; the wrap and phone-model rewrites; the pin rewrites; the pop-up behaviour tests. Its over_engineering_flag was heeded: no drawer, sticky bar or resize script. Changed at the seam: its full-height phone pop-up is replaced by the requirement that the h1's first line stay uncovered; its vague 'column wider than --page' becomes crossdomain's exact width rules."
+   },
+   {
+    "designer": "crossdomain",
+    "selected": "partial",
+    "note": "Taken:\n- main inline-size 100% (the column-flex shrink trap) and max-width max(var(--page), 100% - 4rem), keeping the base centring;\n- the explicit min-height floor against height=800;\n- the h1 dismiss point;\n- the 'while it does not scroll sideways' condition on the exemption;\n- the feedback-hint link and the sign-in probe role;\n- DeepThread's real report body;\n- mirror tests that copy the finish lines' literal steps, including line 3's keyDown Escape;\n- the hard height budgets.\nNot taken: the head row above the frame, and retiring .rail and its wrap pins. The mirrors' home moves out of the repro file, which stays unchanged."
+   }
+  ],
+  "coherence_check": "Two proposals, composed. The seams checked:\n\n(1) Band position against the light-dismiss point. Practice puts the band under the frame and gives phones a full-height pop-up; crossdomain pins the measured dismiss point on the h1's first line. Combined as they were, a phone would have no outside point. Redesigned: the band stays under the frame, and the pop-up contract now requires the site header and the h1's first text line to stay uncovered while a pop-up is open, at 375x844 and 1280x900. That matches the bottom-anchored geometry spike 214 measured.\n\n(2) Width. Practice's 'column may be wider than --page' left the flex shrink trap open (main with auto margins inside a column body shrinks to its content). Adopted crossdomain's inline-size 100% plus max(var(--page), 100% - 4rem) with no re-declared margins. Checked against frame_test: 1216 px at 1280 and a 48 px left edge are both unchanged, and the uncentring mutation still bites. phone_test's boxOf refuses inline-size on main, so it is rewritten to accept 100% and max-width (neither adds horizontal space).\n\n(3) .rail. Crossdomain retires it; practice keeps it. Kept: the band is .rail, stacked under .sheet, so probe.js's rail-vs-frame guard now guards the band. The feedback pop-up moves out of .rail; otherwise an open pop-up over the frame would trip that same guard.\n\n(4) Tests. Crossdomain placed the mirrors in the repro file, which must stay unchanged. They move to a new file in package server; package headless_test would collide with identifiers the planted finish tests declare.\n\n(5) The probe exemption is the union of both: fixed only on :popover-open, never sticky; overflow-x auto only on :popover-open and only while it does not scroll sideways.\n\n(6) Error contracts agree: the fragment opener is a no-op on every miss, and all 303 Locations and status codes are unchanged in both proposals.\n\n(7) Consistency is the same everywhere: server-rendered bytes, no client state. TestReaderPagesShareOneLayout holds because the page-dependent sign-in links appear only for signed-out viewers. comment_test.go:244 holds because the openers and Close buttons are type=button outside any form.\n\n(8) Escape. Line 3 sends keyDown, the spike measured rawKeyDown; the mirror sends both with the trusted-input control. Under the stack there is no design alternative (site script may not close pop-ups), so a failure would be a finish-test question, not a re-synthesis. For that reason it is an outside claim, not a decidable disagreement.\n\n(9) Rules. Fitness patterns avoid lookahead because the project's Go evaluator cannot run it (fitness.yaml says so).\n\nNot contested by anyone: both proposals' height estimates are arithmetic, not measurements. The choice of band under versus head row above has survived no experiment, only the scrollIntoView argument. Both are must-verify in the build, through TestReaderScreenFillsTheViewport and TestReaderScreenVotesStayInReach.",
+  "screens": [
+   {
+    "name": "Report page /reports/<slug> (found), first screen",
+    "changes": "Redrawn around the frame. The page is exactly one viewport tall:\n- the site header in one row (the 'Signed in as' text is not drawn here);\n- a compact title line (title, author, date, 'Link to this report');\n- the report frame taking all the leftover height and main's full content width;\n- under the frame, the band: like count, the comment count as a button that opens the comments, a feedback button, and the vote controls (Thumbs up, Thumbs down, and after a vote 'Your vote' and 'Take back my vote') or, signed out, a 'Sign in to vote.' link back to the report.\nNo comments section below the report. Must meet the cover, width and height budgets in the first-screen contract at 1280x900, 1536x640, 375x844 and 375x812, light and dark, for each viewer. The frame shows the staging report's real content. Nothing pure red or pure green in the chrome."
+   },
+   {
+    "name": "Home page / (found newest report)",
+    "changes": "The same redraw as the report page; it draws the same template. Signed out, its sign-in links return to /. For a signed-in viewer its bytes are identical to /reports/<newest>."
+   },
+   {
+    "name": "Comments pop-up (over the report page)",
+    "changes": "New. Opened by the count button, or by landing on #comments or #comment-<id>. It shows the 'Comments' heading, a Close button, then either the composer (signed in) or a 'Sign in to comment.' link (signed out), then the full thread (Author badge, 'comment removed', Hide/Show replies, Reply, Remove for the owner, 'continue this thread'), and a Close at the end. It lies inside the viewport, leaves the site header and the title's first line uncovered at 375x844 and 1280x900, scrolls only vertically inside itself, and keeps a level-5 comment at least 240 px wide at 360. Engine states: /reports/<slug>#comments signed out, as a reader and as the owner, and /#comments as a reader."
+   },
+   {
+    "name": "Feedback pop-up (over the report page)",
+    "changes": "New home for the private feedback box. Opened by the band's feedback button, or by landing on #feedback or #feedback-sent. Contents are unchanged:\n- signed out: the hint, now a sign-in link;\n- the owner: the admin-page link;\n- a reader: the note, the form, 'Sent to the author.' after a send, and their own messages with the author's replies.\nIt has Close buttons at the top and the end, the same placement rules as the comments pop-up, and only one pop-up is open at a time. Engine states: /reports/<slug>#feedback and /reports/<slug>#feedback-sent as a reader."
+   },
+   {
+    "name": "Site header on found reader pages",
+    "changes": "'Signed in as @login' is not drawn, so the header stays one row at 375 with a 39-character login. Every other page's header is unchanged."
+   }
+  ],
+  "architecture_rules": [
+   {
+    "name": "site pop-ups are light-dismissable popovers, never manual or hint",
+    "files": "internal/server/templates/**",
+    "must_not_match": [
+     "(?i)\\bpopover\\s*=\\s*[\"']?(manual|hint)\\b",
+     "(?i)<dialog\\b"
+    ],
+    "because": "A manual popover does not close on Escape or on a click outside, and a hint popover is closed by unrelated auto popovers. The comments and feedback pop-ups must close on Escape and with a pointer, leaving the report where it was (E-016 finish line 3), and opening one must close the other. The stack chose native popovers over dialog wiring. Known hole: script that writes el.popover is caught only by the site-script rule and the IDL check in TestPopUpPositionComesFromTheBrowser, and an invalid attribute value (which browsers treat as manual) is caught only by that IDL check."
+   },
+   {
+    "name": "site script only opens the pop-up that holds a fragment target",
+    "files": "internal/server/static/*.js",
+    "must_not_match": [
+     "\\b(hidePopover|togglePopover|showModal)\\s*\\(",
+     "\\.popover\\s*=[^=]",
+     "(setAttribute|removeAttribute|toggleAttribute)\\(\\s*[\"']popover"
+    ],
+    "because": "The stack allows site script to open a popover holding a fragment target and nothing else. Closing belongs to Escape, light dismiss and the Close buttons. A script that closes, toggles or re-modes a pop-up can hide a 303 landing target (#comment-N, #feedback-sent), or turn a pop-up manual so Escape stops closing it. Known hole: bracket access (el[\"popover\"]) is not matched; the IDL check in TestPopUpPositionComesFromTheBrowser backs it."
+   }
+  ],
+  "cases": [
+   {
+    "behaviour": "the report fills the first screen",
+    "shape": "a short, wide laptop window, 1536x640, signed out and signed in as a reader who has not voted, light and dark",
+    "why": "This is the tightest budget: only 230 px of non-frame height before the frame drops under 60%. It is also the one size where main's widened max-width matters.",
+    "check": "go test -count=1 -run ^TestReaderScreenFillsTheViewport$ ./internal/server"
+   },
+   {
+    "behaviour": "the report fills the first screen and the votes are in view",
+    "shape": "a 375x812 phone, signed in as a reader who has voted (three band rows: the Your-vote line and 'Take back my vote'), with a 39-character login",
+    "why": "This is the tallest band and was the tallest header (133 px measured). If span.who is not hidden, or the band wraps a fourth row, the votes or the frame share fail.",
+    "check": "go test -count=1 -run ^TestReaderPageFrameFillsScreenAndVotesStayInView$ ./internal/server"
+   },
+   {
+    "behaviour": "the votes stay in reach while reading",
+    "shape": "a report with a 60-character title at 375x844 and 1280x900, as loaded and after iframe.scrollIntoView(block start)",
+    "why": "A long title wraps the title line. If the page then overflows, the band falls below the fold at load. Only the frame's floor and the budgets keep the page inside one viewport.",
+    "check": "go test -count=1 -run ^TestReaderScreenVotesStayInReach$ ./internal/server"
+   },
+   {
+    "behaviour": "the votes stay in reach while reading and after voting",
+    "shape": "a report taller than the frame (the 61,744-byte 'long' report) at 375x844: wheel ticks over the frame, then a signed-in Thumbs down that lands on #votes",
+    "why": "This is the measured scroll trap (reading C) and the measured landing that showed 0 px of frame (reading D). The page must have no scroll range, and #votes must sit in the band.",
+    "check": "go test -count=1 -run ^TestReaderScreenVotesStayInReach$ ./internal/server"
+   },
+   {
+    "behaviour": "open and close the comments",
+    "shape": "a short phone page, 375x844 signed out, where the open pop-up covers its own opener; closed with line 3's keyDown Escape and the spike's rawKeyDown, the top Close, the end Close and an h1 click",
+    "why": "Spike constraint 1: the opener cannot be the closer there. Line 3 sends keyDown, while the spike measured rawKeyDown. Every close must restore scrollY and the frame box.",
+    "check": "go test -count=1 -run ^TestCommentsPopUpOpensAndCloses$ ./internal/server"
+   },
+   {
+    "behaviour": "land on a written comment",
+    "shape": "a fresh load of /reports/<slug>#comment-<id> for the depth-5 comment at the cap, and of #comments, as left by admin removal and by a signed-out post",
+    "why": "The target sits inside a closed popover, and the browser alone never opens it. Only the thread.js opener makes the existing 303 landings land, scrolled into view inside the pop-up.",
+    "check": "go test -count=1 -run ^TestFragmentLandingsOpenTheirPopUp$ ./internal/server"
+   },
+   {
+    "behaviour": "send private feedback",
+    "shape": "a successful send that lands on #feedback-sent while the comments pop-up was open before; and a signed-out landing on #feedback",
+    "why": "The note is a hidden element revealed by :target inside a pop-up that the script must open. Opening feedback must close comments, and the signed-out hint must be a link that returns to the report.",
+    "check": "go test -count=1 -run ^TestFeedbackPopUpOpensAndCloses$ ./internal/server"
+   },
+   {
+    "behaviour": "comments are not in the page flow",
+    "shape": "the stylesheet with a later author rule `#comments,#feedback{display:block}` appended",
+    "why": "Without the [popover]:not(:popover-open) guard, any display rule draws a closed pop-up in the flow below the report. E-016 line 3 would fail, and nothing else would report it.",
+    "check": "go test -count=1 -run ^TestClosedPopUpStaysUndrawn$ ./internal/server"
+   },
+   {
+    "behaviour": "the pop-up floats over the page",
+    "shape": "each open pop-up read with CSS.getMatchedStylesForNode, at 1280x900 and 375x844",
+    "why": "Spike constraint 5: (c) holds only while no author rule gives the pop-up a position, inset or overflow. The fitness rules forbid spelling fixed or auto, so the browser must be the only source.",
+    "check": "go test -count=1 -run ^TestPopUpPositionComesFromTheBrowser$ ./internal/server"
+   },
+   {
+    "behaviour": "the look probe still forbids bands and scrollers",
+    "shape": "a fixed h2 inside the open pop-up, a sideways scroller inside it, a sticky site header, and the band pulled up over the frame",
+    "why": "The exemption for :popover-open must not let an author-made fixed or scrolling box through. Re-planted faults prove the probe can still fail.",
+    "check": "go test -count=1 -run ^TestLookProbeSeesWhatTheDesignForbids$ ./internal/server"
+   },
+   {
+    "behaviour": "read a deep thread on a phone",
+    "shape": "a depth-5 comment with a 120-character unbroken body and a 39-character login, inside the pop-up at 360 px",
+    "why": "The pop-up replaces main's padding as the report page's gutter, and the UA's medium border and .25em padding would cost about 14 px against 4 px of slack (lesson #1021).",
+    "check": "go test -count=1 -run '^(TestThreadFitsPhoneWidth|TestEveryScreenIsDesigned)$' ./internal/server"
+   },
+   {
+    "behaviour": "post a comment and a reply",
+    "shape": "signed in at 375x844, a top-level comment then a reply to it, both written inside the pop-up",
+    "why": "Each 303 lands on #comment-<id>, which must reopen the pop-up with the new comment in view. The reply form is revealed by a Reply summary inside the pop-up, and the reply must be drawn nested.",
+    "check": "go test -count=1 -run ^TestCommentsArePostedFromThePopUp$ ./internal/server"
+   },
+   {
+    "behaviour": "nothing spills or overlaps",
+    "shape": "the open comments and feedback pop-ups in dark scheme with every details element open, at 375x844 and 1280x900",
+    "why": "Open Reply and Remove forms, unbroken bodies and the end Close all sit inside a scrolling pop-up. E-016 line 7 checks that the box fits the viewport and that nothing sticks out of it or is covered.",
+    "check": "go test -count=1 -run ^TestNothingSpillsFromTheReadingScreen$ ./internal/server"
+   },
+   {
+    "behaviour": "the home page draws the same reading screen",
+    "shape": "/ for a signed-in reader compared with /reports/<newest>",
+    "why": "The new markup must not add anything page-dependent for signed-in viewers. Sign-in links, the only per-page bytes, appear only signed out (lesson #950).",
+    "check": "go test -count=1 -run ^TestReaderPagesShareOneLayout$ ./internal/server"
+   }
+  ],
+  "code_claims": [
+   {
+    "path": "internal/server/templates/report.html",
+    "symbol": "report-frame",
+    "claim": "The report is drawn in iframe.report-frame sandboxed 'allow-popups allow-popups-to-escape-sandbox', with src /raw/{{.Report.Slug}} and a height=\"800\" attribute."
+   },
+   {
+    "path": "internal/server/templates/report.html",
+    "symbol": "comment-count",
+    "claim": "The visible-comment count is a plain <p class=\"comment-count\"> inside section.votes, not a control."
+   },
+   {
+    "path": "internal/server/templates/report.html",
+    "symbol": "vote-hint",
+    "claim": "A signed-out reader sees <p class=\"vote-hint\">Sign in to vote.</p>, text with no link."
+   },
+   {
+    "path": "internal/server/templates/report.html",
+    "symbol": "rail",
+    "claim": "section.votes#votes and the feedback template both sit inside div.rail, which follows div.sheet inside div.stage."
+   },
+   {
+    "path": "internal/server/templates/report.html",
+    "symbol": "template \"comments\"",
+    "claim": "The comments template is called after the stage closes, so the thread is an in-flow section below the frame."
+   },
+   {
+    "path": "internal/server/templates/comments.html",
+    "symbol": "comment-hint",
+    "claim": "A signed-out reader sees 'Sign in to comment.' as plain text with no link."
+   },
+   {
+    "path": "internal/server/templates/comments.html",
+    "symbol": "continue this thread",
+    "claim": "A comment cut at the depth cap links to /reports/{{.Slug}}/comments/{{.ID}}."
+   },
+   {
+    "path": "internal/server/templates/feedback.html",
+    "symbol": "feedback-sent",
+    "claim": "'Sent to the author.' is a p#feedback-sent with the hidden attribute, inside the signed-in non-owner branch."
+   },
+   {
+    "path": "internal/server/templates/feedback.html",
+    "symbol": "feedback-hint",
+    "claim": "A signed-out reader sees the plain-text hint 'Sign in to send the author private feedback.' with no link."
+   },
+   {
+    "path": "internal/server/templates/layout.html",
+    "symbol": "Signed in as",
+    "claim": "The shared header shows 'Signed in as @login' in span.who for a signed-in viewer."
+   },
+   {
+    "path": "internal/server/templates/layout.html",
+    "symbol": "SignInNext",
+    "claim": "The header's sign-in anchor goes to /auth/github/login?next={{.SignInNext}}."
+   },
+   {
+    "path": "internal/server/reader.go",
+    "symbol": "ThreadScript",
+    "claim": "readerData.ThreadScript returns d.HasReport, so thread.js loads on every found home and report page."
+   },
+   {
+    "path": "internal/server/static/thread.js",
+    "symbol": "flip",
+    "claim": "thread.js only flips the reply toggles' hidden, aria-expanded and text; it opens nothing, builds no markup and makes no request."
+   },
+   {
+    "path": "internal/server/static/site.css",
+    "symbol": ".report-frame",
+    "claim": "The frame's height is max(24rem, 100vh - 15rem) with min-height 24rem, independent of anything else on the page."
+   },
+   {
+    "path": "internal/server/static/site.css",
+    "symbol": ".stage",
+    "claim": ".stage is a wrapping flex row in which .sheet (flex 999 1 0, min-inline-size 62%) grows next to .rail (flex 1 1 var(--rail))."
+   },
+   {
+    "path": "internal/server/static/site.css",
+    "symbol": "[hidden]:not(:target)",
+    "claim": "A guard rule sets display: none !important on every [hidden] element the fragment does not target."
+   },
+   {
+    "path": "internal/server/static/site.css",
+    "symbol": "--page",
+    "claim": "--page is max(76rem, 100% - 12rem), and main is centred by 'max-width: var(--page); margin: 0 auto;'."
+   },
+   {
+    "path": "internal/server/static/site.css",
+    "symbol": "main.reader > .comments",
+    "claim": "The reader page's comments section gets max-width var(--measure) and a top margin from this rule."
+   },
+   {
+    "path": "internal/server/testdata/look/probe.js",
+    "symbol": "a band over the page covers the target of a fragment",
+    "claim": "The probe flags every drawn box whose computed position is fixed or sticky, with no exception."
+   },
+   {
+    "path": "internal/server/testdata/look/probe.js",
+    "symbol": "rails",
+    "claim": "The probe flags any box of .rail or its descendants that overlaps a visible iframe by more than 2x2 px."
+   },
+   {
+    "path": "internal/server/look_test.go",
+    "symbol": "coverageKinds",
+    "claim": "The 'comment composer' kind (.comments > form textarea) must be first drawn above captureTop on the states that draw it, as the page loads."
+   },
+   {
+    "path": "internal/server/look_test.go",
+    "symbol": "a rail over the report frame",
+    "claim": "TestLookProbeSeesWhatTheDesignForbids plants '.rail { position: relative; margin-left: -24rem; }' on the reader report state and expects an overlap."
+   },
+   {
+    "path": "internal/server/wrap_test.go",
+    "symbol": "wrapProblems",
+    "claim": "wrapProblems calls stackProblems on '.stage > .sheet, .stage > .rail', requiring a stack at the narrow viewports and side by side at the wide one."
+   },
+   {
+    "path": "internal/server/phone_test.go",
+    "symbol": "boxOf",
+    "claim": "boxOf fails the test on a width, min-width, inline-size, min-inline-size, position or float declaration on a box that wraps a comment, main included."
+   },
+   {
+    "path": "internal/server/vote_test.go",
+    "symbol": "Sign in to vote.",
+    "claim": "A test pins the exact markup class=\"vote-hint\">Sign in to vote.</p> for the anonymous reader page."
+   },
+   {
+    "path": "internal/server/remove_test.go",
+    "symbol": "countRE",
+    "claim": "Tests read the count with the regexp <p class=\"comment-count\">(\\d+) (comments?)</p>."
+   },
+   {
+    "path": "internal/testutil/seeded/main_test.go",
+    "symbol": "comment-count",
+    "claim": "The staging-seed test reads the count with the regexp class=\"comment-count\">([0-9]+ comments?)<."
+   },
+   {
+    "path": "internal/server/comment_test.go",
+    "symbol": "Sign in to comment.",
+    "claim": "A test requires the anonymous reader page to contain 'Sign in to comment.' and no '<form' and no '<textarea'."
+   },
+   {
+    "path": "internal/testutil/program/thread.go",
+    "symbol": "DeepThread",
+    "claim": "DeepThread publishes e004-look titled 'Look Notes' with a body holding only <h1>Look Notes</h1>."
+   },
+   {
+    "path": "tests/acceptance/e004_2_deep_threads_and_toggle/e004_2_deep_threads_and_toggle_test.go",
+    "symbol": "TestE004FoldAndFitInBrowser",
+    "claim": "It navigates to /reports/<a> with no fragment, on the statement tagged ported:E42-437."
+   }
+  ],
+  "outside_claims": [
+   {
+    "claim": "In Chrome 158, an open popover=\"auto\" gets computed position fixed and overflow-x/y auto from the user-agent [popover] rule alone, and is display none while closed.",
+    "evidence": "measured",
+    "source": "spike 214 (popover-auto-open-close-ua-cascade-chrome158), readings (a) and (c), CSS.getMatchedStylesForNode, 4/4 cases",
+    "if_wrong": "The pop-up would need position or overflow spelled in site.css, against two fitness rules and the probe; the pop-up contract would be re-designed."
+   },
+   {
+    "claim": "A trusted click on a popovertarget button opens the popover without scrolling the page or moving the frame; a trusted rawKeyDown Escape, a popovertargetaction=hide button and a click on h1 text outside it each close it and restore scroll.",
+    "evidence": "measured",
+    "source": "spike 214 readings (b), (d), (f), (g), (h), 4/4 cases",
+    "if_wrong": "The closing contract and E-016 line 3 fail."
+   },
+   {
+    "claim": "CDP Input.dispatchKeyEvent with type 'keyDown' and no text (E-016 line 3's recipe) is delivered as a trusted Escape keydown that closes an open popover, just as the 'rawKeyDown' the spike sent did.",
+    "evidence": "recalled",
+    "source": "memory",
+    "if_wrong": "E-016 line 3 cannot pass under this stack, which forbids script that closes pop-ups. TestCommentsPopUpOpensAndCloses sends both recipes and would show it first; the finish test, not the design, would then be the engine's or a person's to settle."
+   },
+   {
+    "claim": "A click inside the sandboxed cross-origin /raw frame does not light-dismiss a popover in the top document.",
+    "evidence": "measured",
+    "source": "spike 214 r1, 4/4 cases, 0 pointerdowns seen by the top document",
+    "if_wrong": "Nothing breaks; the h1 point would simply not be the only pointer way out."
+   },
+   {
+    "claim": "Opening a second popover=\"auto\" closes the first when they are not nested.",
+    "evidence": "measured",
+    "source": "spike 214 r2 (C1 only; C2-C4 undecided)",
+    "if_wrong": "Both pop-ups could be open together. TestFeedbackPopUpOpensAndCloses checks it on the shipped markup."
+   },
+   {
+    "claim": "The UA [popover] rule also sets inset 0, margin auto, width and height fit-content, a medium solid border and .25em padding, and any author declaration overrides them.",
+    "evidence": "recalled",
+    "source": "memory (WHATWG HTML rendering section)",
+    "if_wrong": "Pop-up geometry would need other properties. The thread-width model would mis-count the gutter; the 360 probe pass catches it."
+   },
+   {
+    "claim": "In a column flex container, an item with auto cross-axis margins is not stretched and is sized fit-content, clamped by max-width.",
+    "evidence": "recalled",
+    "source": "memory (CSS Flexbox, auto margins)",
+    "if_wrong": "inline-size: 100% on main would be unnecessary but harmless."
+   },
+   {
+    "claim": "A replaced element (the iframe) used as a flex item can take an automatic minimum size from its intrinsic height (height=\"800\") unless min-height is set explicitly.",
+    "evidence": "recalled",
+    "source": "memory (CSS Flexbox automatic minimum size)",
+    "if_wrong": "The explicit floor is redundant but harmless. If it is omitted while the claim holds, the page overflows; the scrollHeight assertion catches that."
+   },
+   {
+    "claim": "HTML has no declarative way for a fragment navigation (:target) to open a popover, and the browser does not open a closed popover holding the target.",
+    "evidence": "recalled",
+    "source": "memory; investigation reading E3 found no opener today",
+    "if_wrong": "The thread.js opener would be redundant but harmless."
+   },
+   {
+    "claim": "Headless Chrome's mobile emulation has no dynamic toolbar, so svh equals vh there; on real phones svh is the viewport with the toolbar shown.",
+    "evidence": "recalled",
+    "source": "memory; investigation note N-507",
+    "if_wrong": "On real phones the band could sit under the toolbar. This is a known limit already on the backlog (N-505, N-507, N-509)."
+   }
+  ],
+  "prior_art": [
+   {
+    "pattern": "Put the thumbs up/down row where the reader finishes reading, at the end of the report, and keep private feedback visibly distinct from voting.",
+    "where": "https://github.com/PostHog/posthog/pull/73709",
+    "authority": "oss",
+    "basis": "cited",
+    "source_date": "2026-07-26"
+   },
+   {
+    "pattern": "Open the discussion in a panel beside or over the article from one button, instead of a separate page or a section below.",
+    "where": "https://news.ycombinator.com/item?id=49090607",
+    "authority": "community",
+    "basis": "cited"
+   },
+   {
+    "pattern": "Click-to-Show comment presentation reduces scrolling on first reading compared with comments at the end of the text, with no loss of accuracy.",
+    "where": "https://arxiv.org/html/2512.06408v4",
+    "authority": "community",
+    "basis": "cited",
+    "source_date": "2026-11-04"
+   },
+   {
+    "pattern": "popover=\"auto\" with popovertarget and popovertargetaction: top layer, light dismiss, Escape to close, one auto popover at a time; UA rendering gives fixed and auto overflow.",
+    "where": "WHATWG HTML popover API / MDN",
+    "authority": "official",
+    "basis": "recalled"
+   },
+   {
+    "pattern": "Small-viewport units (svh) for full-height layouts on mobile, because 100vh includes the collapsible toolbar.",
+    "where": "CSS Values and Units Level 4",
+    "authority": "official",
+    "basis": "recalled"
+   },
+   {
+    "pattern": "A viewer app shell: toolbars plus a document pane that fills the remaining viewport, with secondary panes as overlays.",
+    "where": "Mozilla PDF.js viewer (web/viewer.html, viewer.css)",
+    "authority": "oss",
+    "basis": "recalled"
+   },
+   {
+    "pattern": "A screen that never scrolls: fixed chrome, one elastic pane that alone scrolls, floating windows over it closed with Escape.",
+    "where": "vim / neovim statusline and floating windows, tmux",
+    "authority": "oss",
+    "basis": "recalled"
+   }
+  ],
+  "cross_domain_transfer": {
+   "source_domain": "Embedded document viewers (PDF.js) and full-screen terminal UIs (vim/tmux), from the two proposals",
+   "pattern": "The viewport-fit viewer. The page itself never scrolls; the document pane takes every pixel the chrome does not use and owns all scrolling; actions sit on a toolbar at the pane's edge; secondary panes are overlays drawn over the pane, closed with Escape and opened by deep links that name what they hold.",
+   "transfer_found": true,
+   "rationale": "hband's frame is a document pane that cannot be sized to its content: no script is allowed in it (C-004), and Q-051 records that its height comes from the window. Viewers and terminal UIs solve 'controls in view while the document scrolls inside its pane' by removing the outer scroll, not by sticky bars. That is the one route open here, because fixed and sticky positioning are banned by probe.js and the fitness rules. The overlay half maps onto top-layer popovers, as measured in spike 214.",
+   "invariants": [
+    {
+     "precondition": "The pane's height comes from the viewport, not from its content.",
+     "status": "holds",
+     "evidence": "Q-051's answer and site.css .report-frame; the sandboxed frame cannot resize itself."
+    },
+    {
+     "precondition": "Overlays stay out of flow, and closing one restores the pane exactly.",
+     "status": "holds",
+     "evidence": "Spike 214 readings (b) and (h): scrollY and the frame rect were unchanged to 0.01 px, 4/4 cases."
+    },
+    {
+     "precondition": "Overlay position and scrolling come from the platform, so the site's no-fixed and no-scroll rules stand.",
+     "status": "holds",
+     "evidence": "Spike 214 (c): only user-agent-origin rules declared position fixed and overflow auto."
+    },
+    {
+     "precondition": "The pane gets the full column width once body becomes a column flex container.",
+     "status": "must-verify",
+     "evidence": "It fails as-is, because main's auto margins make it shrink to fit. Fixed by inline-size 100% under the reading-screen hook; TestReaderScreenFillsTheViewport asserts frame width equals main's content width."
+    },
+    {
+     "precondition": "The iframe takes the remainder, not its height=800 attribute as an automatic minimum.",
+     "status": "must-verify",
+     "evidence": "An explicit min-height floor of min(24rem, 50svh); the scrollHeight <= innerHeight+1 assertion at every size."
+    },
+    {
+     "precondition": "The chrome fits its height budget at the narrowest and the shortest screens (230 px at 1536x640, 290 at 375x844, 316 at 1280x900).",
+     "status": "must-verify",
+     "evidence": "Arithmetic only: about 160-200 px at 1536x640 and about 240-260 px at 375x844 for an unvoted reader. Measured in the build."
+    },
+    {
+     "precondition": "A click anywhere outside the overlay dismisses it.",
+     "status": "fails",
+     "evidence": "Spike 214 r1: clicks inside the sandboxed frame never reach the top document. Countered by pinning the dismiss point to the h1's first text line, kept uncovered, plus the Close buttons."
+    },
+    {
+     "precondition": "A deep link (fragment) opens the overlay holding its target.",
+     "status": "must-verify",
+     "evidence": "There is no declarative mechanism, so a few lines in thread.js do it. TestFragmentLandingsOpenTheirPopUp settles it; without the script, a landing leaves the pop-up closed and one click opens it."
+    }
+   ]
+  },
+  "taste_disagreements": [
+   "Where the vote band sits: under the frame as today's .rail (practice, selected) or in a head row above the frame shared with the title (crossdomain). Both fit the height budgets on paper; the selection rests on matching the pinned markup and on the scrollIntoView-clamping argument, not on a measurement.",
+   "The phone pop-up: full viewport height (practice) or bottom-anchored, leaving the header and title line uncovered (crossdomain). Settled as a behaviour contract (the h1 first line stays uncovered); how it looks is the frontend designer's.",
+   "Keep the .rail class as the band (practice, selected) or retire it with its wrap pin (crossdomain).",
+   "The feedback opener's label: 'Feedback' or 'Private feedback'. Either matches line 5's revealer regex; the frontend designer's choice.",
+   "The viewport unit for the one-screen height: svh (practice, selected) or vh then dvh (crossdomain).",
+   "Test shape: tests built around the spike's readings (practice) or literal mirrors of the finish lines (crossdomain). Both are kept, merged where they overlap."
+  ],
+  "whats_reused": [
+   "Spike 214's measured popover behaviour, and its CDP click, Escape and trusted-input recipes and h1 click point",
+   "thread.js and its ThreadScript gate; the reply toggles work unchanged inside the pop-up",
+   "Every write handler and its 303 Location (vote.go, feedback.go, comment.go landing(), admin.go), unedited",
+   "The [hidden]:not(:target) guard and #feedback-sent:target for the sent note",
+   "The per-comment \"comment\" define and the branch page's in-flow thread",
+   "site.css tokens (light-dark()), the button-role rules, and the fitness rules banning fixed or sticky and overflow auto/scroll/hidden",
+   "The pinned classes and ids .stage, .sheet, .rail, .votes#votes, .comment-count, .vote-hint, .comment-hint, #feedback, #comments",
+   "The look rig (probe.js, TestEveryScreenIsDesigned, the planted-fault harness), extended with fragment states",
+   "wrap_test's stackProblems and phone_test's boxOf, pointed at the new behaviour",
+   "headless.Open, Tab.Call, Viewport, Eval, Submit and the in-process harness (newHarness, seedLook, mintUser, mustUpload)",
+   "The repro reader_layout_sl024_test.go as the slice's acceptance command",
+   "internal/testutil/program helpers the finish lines already call (Say, Mark, Visible, Count, Dislikes, Find, Vote, DeepThread)"
+  ],
+  "whats_new": [
+   "A one-viewport reading screen on found reader pages: the frame takes the leftover height with an explicit floor, and main takes the full width (inline-size 100%, max(var(--page), 100% - 4rem))",
+   "The band under the frame (.rail stacked): likes, the comment count as the comments opener, a feedback opener, and the vote controls or a sign-in link",
+   "popover=\"auto\" on section#comments and section#feedback, each with Close buttons at the top and the end, geometry by margin and size only",
+   "The site.css guard [popover]:not(:popover-open){display:none !important}",
+   "A fragment opener in thread.js: showPopover on the pop-up holding the hash's target, then scrollIntoView",
+   "span.who not drawn in the header of found reader pages",
+   "Sign-in links in the vote, comment and feedback hints, with a probe role for them",
+   "A probe.js exemption limited to :popover-open while it does not scroll sideways, with overlap probed inside the open pop-up",
+   "Look rig fragment states (#comments for each viewer, /#comments, #feedback) and re-planted faults",
+   "Wrap and phone models rewritten: stacked at every width, and the pop-up's padding counted as the report page's gutter",
+   "A real report body for DeepThread's e004-look",
+   "New tests in internal/server/reader_screen_test.go: TestReaderScreenFillsTheViewport, TestReaderScreenVotesStayInReach, TestCommentsPopUpOpensAndCloses, TestFragmentLandingsOpenTheirPopUp, TestFeedbackPopUpOpensAndCloses, TestClosedPopUpStaysUndrawn, TestPopUpPositionComesFromTheBrowser, TestCommentsArePostedFromThePopUp, TestVotesAndFeedbackFromTheReadingScreen, TestNothingSpillsFromTheReadingScreen",
+   "Pin rewrites: vote_test's vote-hint markup, the countRE and printedCount regexps, the seeded countRE if needed, and the e004_2 load of #comments",
+   "The fitness rule on pop-up modes widened with (?i) and a dialog ban, plus a rule that site script only opens pop-ups",
+   "Assumptions forced by the title-only bug report: 'most of the screen' means E-016 line 1's 60% elementFromPoint bar (50% for a voted reader, the repro's bar), and 'within reach' means wholly in view and uncovered with no pop-up open, as E-016 line 2 defines it"
+  ],
+  "reason": "Composed from both proposals against the measured tree and spike 214. Practice's band under the frame keeps the existing .stage, .sheet, .rail markup and probe guards. Crossdomain supplies the width and height mechanics (inline-size 100%, the widened max-width, the explicit frame floor), the measured h1 dismiss point, the staging report content and the finish-line mirror tests."
+ }
+}

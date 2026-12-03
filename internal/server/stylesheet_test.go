@@ -32,6 +32,7 @@ var nonColourTokens = map[string]bool{
 	"--space-8": true, "--space-section": true, "--space-head": true,
 	"--panel-pad": true, "--radius-sm": true, "--radius": true, "--control-h": true, "--disclosure-h": true,
 	"--page": true, "--measure": true, "--rail": true,
+	"--reading": true, "--popup": true, "--band-h": true, "--space-screen": true, "--text-title": true,
 }
 
 // decorativeTokens are colour tokens that carry no text and no control edge, so no

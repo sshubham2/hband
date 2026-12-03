@@ -119,8 +119,10 @@ func TestVoteSignedInFlow(t *testing.T) {
 	if got := likesLine(t, anon.Body); got != "1 like" {
 		t.Errorf("anonymous like line = %q", got)
 	}
-	if !strings.Contains(anon.Body, `class="vote-hint">Sign in to vote.</p>`) || strings.Contains(anon.Body, "<form method=\"post\" action=\"/reports/") {
-		t.Errorf("anonymous visitors are offered a vote form, or no hint:\n%s", anon.Body)
+	// The prompt is a link that signs in and comes back to this report (SC-010), and
+	// there is no vote form.
+	if !regexp.MustCompile(`<a class="vote-hint" href="/auth/github/login\?next=%2freports%2fx">Sign in to vote\.</a>`).MatchString(anon.Body) || strings.Contains(anon.Body, "<form method=\"post\" action=\"/reports/") {
+		t.Errorf("anonymous visitors are offered a vote form, or no sign-in link back to the report:\n%s", anon.Body)
 	}
 	tally := h.serve("GET", "/admin/reports/x", h.withSID(owner))
 	if !strings.Contains(tally.Body, `<p class="tally">1 like</p>`) || !strings.Contains(tally.Body, `<p class="tally">1 dislike</p>`) {

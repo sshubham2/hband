@@ -1,0 +1,87 @@
+{
+ "schema": "slice-detail@1",
+ "slice": "SL-024",
+ "stage": "critique-review",
+ "attempt": 1,
+ "at": "2026-12-03T12:55:02.746Z",
+ "head": "0365d8462ee772cf281e38573d17abdb0264583f",
+ "run_id": 12733,
+ "summary": "All ten first-review findings hold at the severity filed. None is inflated, and none is answered elsewhere in the design. Two more items were found.\n\n**Approach.** The approach is sound. A one-screen layout with the frame taking the leftover height, plus native `popover=\"auto\"` pop-ups, follows directly from what was measured. Reading C showed the frame takes every wheel tick, and both no-go spikes kept a fixed frame height. A sticky dock would be neither simpler nor safer.\n\n**Missed item 1: unquoted readings of the finish tests.** The design depends on three readings of finish-test bodies that nobody quoted:\n- Line 2's \"page scrolled so the frame's top meets the viewport's top\" step. The dock sits above the frame and survives this only because the step does nothing on a page that cannot scroll.\n- Line 1's signed-in viewer having no vote.\n- Line 3's pointer-close point. If that point lands over the sandboxed frame, light dismiss never fires.\n\nThe critique said it could not check line 2. The design stage should have recorded these readings.\n\n**Missed item 2: the admin page and the shared comments template.** The design adds `popover` to the shared \"comments\" template section, but limits the layout change with a CSS hook. A CSS hook does not limit a markup attribute. The design never says whether `/admin/reports/<slug>` draws that template. That page has its own `#comments` landing (`admin.go:313-315`), and the design does not say whether `thread.js` loads there.",
+ "payload": {
+  "status": "complete",
+  "verdict": "extend",
+  "summary": "All ten first-review findings hold at the severity filed. None is inflated, and none is answered elsewhere in the design. Two more items were found.\n\n**Approach.** The approach is sound. A one-screen layout with the frame taking the leftover height, plus native `popover=\"auto\"` pop-ups, follows directly from what was measured. Reading C showed the frame takes every wheel tick, and both no-go spikes kept a fixed frame height. A sticky dock would be neither simpler nor safer.\n\n**Missed item 1: unquoted readings of the finish tests.** The design depends on three readings of finish-test bodies that nobody quoted:\n- Line 2's \"page scrolled so the frame's top meets the viewport's top\" step. The dock sits above the frame and survives this only because the step does nothing on a page that cannot scroll.\n- Line 1's signed-in viewer having no vote.\n- Line 3's pointer-close point. If that point lands over the sandboxed frame, light dismiss never fires.\n\nThe critique said it could not check line 2. The design stage should have recorded these readings.\n\n**Missed item 2: the admin page and the shared comments template.** The design adds `popover` to the shared \"comments\" template section, but limits the layout change with a CSS hook. A CSS hook does not limit a markup attribute. The design never says whether `/admin/reports/<slug>` draws that template. That page has its own `#comments` landing (`admin.go:313-315`), and the design does not say whether `thread.js` loads there.",
+  "assessments": [
+   {
+    "finding": "M1",
+    "classification": "valid",
+    "note": "The design cites #1027 to excuse a blank frame. The reviewer quotes the lesson as meaning the engine marks such a region 'shows nothing', which can never pass. SL-022 is where both the 47.6% blank-frame screen and the lesson came from, so a validate halt is a realistic lap. A note in the contract cannot change a mechanical measurement. Major fits."
+   },
+   {
+    "finding": "M2",
+    "classification": "valid",
+    "note": "Today, with the dock still in the rail, the frame already starts at y 191.5 at 1536x640. Re-deriving: the 60% grid allows about 190 px of chrome, and the design sets 183. A compacted stack would be about 57 px header, 16 px padding, 50 px title and byline, 40-56 px dock, gaps and 16 px bottom padding, roughly 200-210 px. That is still over. Only an identity line and dock sharing one row (about 150 px) fits. The design lists the screen top to bottom and allows edge-to-edge only below 560 px, so the tightest finish-line size has no named lever. Major fits."
+   },
+   {
+    "finding": "M3",
+    "classification": "valid",
+    "note": "The measured frame left edge, 40.5 px at 1280, matches main as a 1216 px column centred with auto margins inside a 1265 px body (a 15 px scrollbar), plus 1rem padding. So main does use auto inline margins. In the column flex body the design specifies, auto cross-axis margins turn off stretch, and main shrinks to its max-content width. The iframe's percentage width counts only as its 300 px default there. The frame would then be far narrower than the 1184 and 1312 px the budgets were solved for, and line 1 fails at desktop. The fallback the design names (height:100dvh) does not touch width. It is a one-line fix, but as written it fails a finish line, so major fits."
+   },
+   {
+    "finding": "m1",
+    "classification": "valid",
+    "note": "CC-001 applies, and the finding covers its variants: casing, invalid values defaulting to Manual, and writes from script. A value set through a template action, popover=\"{{...}}\", is another variant. The suggested structural check (IDL el.popover === 'auto' on the rendered pages) catches it too. The finish test still checks the behaviour, so minor is right."
+   },
+   {
+    "finding": "m2",
+    "classification": "valid",
+    "note": "The design states the invariant in prose only: 'only a :popover-open selector may set its display'. The one-line !important guard follows the existing [hidden] rule in site.css and makes the mistake impossible to write. Minor."
+   },
+   {
+    "finding": "m3",
+    "classification": "valid",
+    "note": "The design moves 'capped' only from the as-loaded report and home states. The #feedback-sent state (look_test.go:513) stays capped, but in it the comments pop-up is display:none. atCap then counts 0 and the state fails at 375. This is concrete and cheap to fix. Minor."
+   },
+   {
+    "finding": "m4",
+    "classification": "valid",
+    "note": "In part the design already answers this. outside_claims[8] names CDP Input.dispatchKeyEvent, not an Escape dispatched from page script. The rest still matters. A hand-written keyDown without windowsVirtualKeyCode 27 is a known way for close handling not to fire. Disagreement 1 is would_force_resynthesis=true, so a harness slip would trigger a resynthesis. The fix (exact key fields plus a trusted-key control that records isTrusted and keyCode) is cheap and worth it. Minor."
+   },
+   {
+    "finding": "m5",
+    "classification": "valid",
+    "note": "Light dismiss does let the click through to whatever is under it, and the design accepts that in its error_cases. On a one-screen page, the only page outside the pop-up that is not frame is the header and the dock, so a 'strip of page' close would land on a vote button or Sign out. Requiring the Close at the thread's end removes the hazard. Minor."
+   },
+   {
+    "finding": "m6",
+    "classification": "valid",
+    "note": "The in-slice mirrors cover finish lines 1-5 only. The look rig's phone viewport is 375x812, not 375x844. No in-slice check shows a line-7 failure before the epic check. Minor."
+   },
+   {
+    "finding": "m7",
+    "classification": "valid",
+    "note": "The prompts keep classes that site.css:127 styles as muted hint text, now on anchors. No probe role binds them, which is the shape lesson #1030 describes. Minor."
+   }
+  ],
+  "missed": [
+   {
+    "dimension": "unfounded-assumptions",
+    "severity": "major",
+    "route": "premortem",
+    "claim": "The approach rests on three readings of finish-test bodies that the design states but never quotes, and no stage has checked them. (1) Line 2: the dock sits above the frame and stays in view only because 'page scrolled so the frame's top meets the viewport's top' does nothing on a page that cannot scroll. If e016_2 checks that the scroll happened (the frame's top near 0, or scrollY changed) before measuring, every case fails. No dock position above the frame can pass that check, so it would force a resynthesis. (2) Line 1: the design budgets 60% only for 'signed in without a vote' and holds a voted reader to 50%. If e016_1's signed-in viewer has voted, as seedLook's reader has, the extra dock row can push 375x844 below 60%. (3) Line 3: 'closes ... with a pointer'. The design itself concedes that a click over the sandboxed frame never light-dismisses. If e016_3 closes by clicking a point outside the pop-up and that point is the frame, which is over 60% of the screen by design, line 3 fails. The design's mirrors do not copy the finish test's own scroll call, viewer seed or click point.",
+    "evidence": "The critique recorded: 'whether line 2's \"scrolled to the frame's top\" step tolerates a page that cannot scroll is not verified here'. Design component 'Reading screen': \"'scrolled to the frame's top' and 'as loaded' are the same screen\". Contract 'Reading screen': '...signed out and signed in without a vote...'. Contract 'Comments pop-up' error_cases: 'A click inside the report frame does not close it'. The design does quote other body details (the aim regex for lines 3/4/7, line 5's revealers), so the bodies were available to the design stage, which should have recorded these three.",
+    "fix": "In the design, quote from the ledger (epics.finish, E-016) the exact step of each: line 2's scroll call and any check made after it, line 1's signed-in seed (its vote state), and line 3's pointer-close action and target point. Make TestReaderScreenVotesStayInReach, TestReaderScreenFrameCoversTheScreen and TestCommentsPopUpOpensAndCloses repeat those steps literally. If line 2 checks the frame's top, the design returns to synthesis. If line 3 clicks a point over the frame, the pop-up's geometry must keep that point inside the pop-up or on non-frame page."
+   },
+   {
+    "dimension": "contract-gaps",
+    "severity": "major",
+    "route": "re-derivation",
+    "claim": "The design adds popover=\"auto\" to the section in the shared 'comments' template, which is markup, but limits every layout change with a CSS hook on the reading screen. A CSS hook cannot limit a markup attribute. The design checks that the branch page draws its own section. It never says which template draws the #comments target on /admin/reports/<slug>, the landing for an owner's removal and for unpublished reports (admin.go:313-315). If the admin report page calls the shared template, its moderation thread becomes a closed pop-up. That page has no dock opener, and nothing says thread.js loads there (ThreadScript is a readerData field). The removal landing would then show nothing. remove_test reads HTML bytes, so it would not notice.",
+    "evidence": "Design component 'Comments pop-up': 'The existing section from the \"comments\" define gets popover=\"auto\"'. Component 'Reading screen': '...the admin preview and every other page keep today's layout', achieved by a ':has(.report-frame)' hook. The 'Write landings' contract requires each target to be 'either in the dock or inside a pop-up that reveal() opens', and the admin page has neither as designed. Survey: admin.go:310-315 → /admin/reports/<slug>#comments. code_claims cover branch.html's own section but make no claim about the admin report template. Spike comments-details-popup-fragment-open: edits to report.html and site.css alone changed 'owner admin report | phone 375' to 6134 px, which shows the admin page shares rendering with those files.",
+    "fix": "Add a code claim naming the template that draws /admin/reports/<slug>'s #comments. If that is the 'comments' template, emit the popover attribute (and its Close controls) only when the template is rendered for the reader page, through a field passed by renderReader. Then add a case: after an owner's removal that lands on /admin/reports/<slug>#comments, the thread is in normal flow and the target is in view. Change the 'Write landings' wording so admin targets are in flow."
+   }
+  ],
+  "frame_challenged": false,
+  "notes": "**First reviewer, on this slice**\n- All ten findings were filed at the right severity. Each majors has a concrete mechanism behind it: a lesson quote (M1), measured rectangles (M2), the flexbox spec plus geometry consistent with the measured left edge of 40.5 px (M3).\n- The minors are specific and cheap. The only partial overlap is m4: outside_claims[8] already names CDP dispatchKeyEvent, so the untrusted-Escape framing is moot, but the key-code and control fix still adds value.\n- The reviewer's gap was at the boundary of what it could read. It noted it could not read the finish-test bodies and then filed nothing about that, though the whole dock-above-frame choice depends on line 2's scroll step doing nothing.\n- It examined the synthesis seams that are in CSS (header trim, column, wrap pins). It did not examine the seam where a markup change in a shared template is limited only by a CSS hook.\n\n**Checks run.** CC-001 was applied to m1's regex and is already covered there. CC-002 does not apply: no handler changes.\n\n**Calibration.** At 1536x640 the frame is about 1312 px wide, so the 60% grid allows about 190 px of chrome. The design's 183 is a conservative grid margin, not an error.\n\n**What would settle missed item 1.** No stage that can read the ledger recorded the e016_1, e016_2 and e016_3 procedures. The design stage could read them, since it quotes other body details. The quickest route back is a design amendment quoting them."
+ }
+}
