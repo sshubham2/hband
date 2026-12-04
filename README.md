@@ -6,6 +6,9 @@ Anyone can read a published report. A reader who signs in with GitHub can give a
 comment and reply (in plain text, to any depth) and send the owner private feedback.
 The owner can reply to feedback, remove any comment, and block a GitHub account.
 A public "All reports" page lists every published report with its likes, visible comments and times opened.
+A report page is built around the report: the report's frame takes the height of the window that the header and a
+one-line title leave, a band under it carries the likes and the vote buttons, and the comments and the private feedback
+box open as pop-ups over the page from two buttons in that band.
 Every page (reader pages, admin pages, Blocked users and the "Not allowed" page) is drawn from one shared layout and
 one stylesheet, which is light or dark according to the visitor's own browser setting.
 
@@ -83,22 +86,28 @@ system's temporary folder, start it on a loopback port with a throwaway data fol
 (`internal/testutil/fakegithub`), and talk to it over HTTP. They need no network, no GitHub account and none of the
 `HBAND_*` settings below, and they leave nothing in the repository.
 
-Known failure under load: in two full runs of that command on a Windows machine with `CHROME_BIN` set (about 80 seconds
-each), every package passed except `internal/votes`, whose `TestConcurrentVotesNoBusy` (50 voters and 10 sign-ins
-against one database at the same moment) failed with `database is locked (5) (SQLITE_BUSY)`. The same package passed
-when run alone, twice, and the whole suite passed when the packages were run one at a time:
+The latest full run of that command here (Windows, `CHROME_BIN` set to Chrome) passed in every package and took about
+170 seconds, most of it `internal/server` (about 160 seconds).
+
+Known failure under load: in two earlier full runs on a Windows machine, every package passed except `internal/votes`,
+whose `TestConcurrentVotesNoBusy` (50 voters and 10 sign-ins against one database at the same moment) failed with
+`database is locked (5) (SQLITE_BUSY)`. The same package passed when run alone, and the whole suite passed when the
+packages were run one at a time:
 
 ```
 go test -count=1 -p 1 ./...
 ```
 
-That took about 205 seconds here, all passing. The cause of the failure under load was not established.
+That is slower (about 205 seconds in the earlier run). The cause of the failure under load was not established, and it
+did not happen in the latest run.
 
 Some tests drive a real browser: in `internal/server`, `TestReportScriptsNeverRun`, `TestEveryScreenIsDesigned` (it
 measures every screen in light and dark, at several widths) and the three look and avatar probe tests beside it
 (`TestLookProbeSeesTheStylesheetBeforeTheDesign`, `TestAvatarProbeSeesABrokenImageGlyph`,
-`TestALoadedAvatarIsLeftAlone`); and `TestE004FoldAndFitInBrowser` in
-`tests/acceptance/e004_2_deep_threads_and_toggle`. The browser is the one named by `CHROME_BIN`, and only that:
+`TestALoadedAvatarIsLeftAlone`), and the reading-screen tests in `reader_layout_sl024_test.go`, `reader_screen_test.go`
+and `reader_screen_popup_test.go` (the frame filling the window, the votes staying in reach, the pop-ups opening and
+closing); and `TestE004FoldAndFitInBrowser` in `tests/acceptance/e004_2_deep_threads_and_toggle`. The browser is the
+one named by `CHROME_BIN`, and only that:
 set it to the path of a Chrome executable, for example
 
 ```powershell
@@ -125,10 +134,10 @@ go run ./internal/testutil/seeded -port 8081
 
 `-port` is required: a decimal number from 1 to 65535. The helper builds the real program, seeds a throwaway data
 folder and serves it on `http://127.0.0.1:<port>/`. The seed is one published report (`e004-look`) carrying a
-nine-level comment thread; a draft report (`e004-draft`); a private message from a reader (`octocat`) with the author's
-reply; and an account (`noisy-reader`) that commented, had a comment removed, sent a private message and was then
-blocked. It prints `serving http://127.0.0.1:<port>/` once the site answers, then runs until Ctrl-C, which stops the
-program and removes its folders.
+nine-level comment thread; a draft report (`e004-draft`); two private messages from a reader (`octocat`), the first
+with the author's reply and the second, longer, not yet answered; and an account (`noisy-reader`) that commented, had
+a comment removed, sent a private message and was then blocked. It prints `serving http://127.0.0.1:<port>/` once the
+site answers, then runs until Ctrl-C, which stops the program and removes its folders.
 
 Sign-in on that site goes to a stand-in for GitHub, not to GitHub. The stand-in shows a page with two links instead of
 approving at once: "Continue as the owner" (the account the program pins as owner, so `/admin` opens) and "Continue as
@@ -185,15 +194,41 @@ Public pages (no sign-in):
 |---|---|
 | `GET /` | The newest published report, laid out like its own page ("No reports yet." when there is none). |
 | `GET /reports` | The "All reports" page: every published report, newest first, with likes, visible comments and times opened. |
-| `GET /reports/<slug>` | A published report, with its likes, comments and feedback box. Under the title is a byline with the owner's GitHub login and avatar (as of the owner's last sign-in; left out if the owner has never signed in) and the first publish date. The report itself is shown in an iframe loaded from `/raw/<slug>`. |
-| `GET /reports/<slug>/comments/<id>` | One branch of a deep comment thread on its own page (the "continue this thread" link; a page draws five levels). |
+| `GET /reports/<slug>` | A published report: see [The report page](#the-report-page) below. The report itself is shown in an iframe loaded from `/raw/<slug>`. |
+| `GET /reports/<slug>/comments/<id>` | One branch of a deep comment thread on its own page, drawn directly and not in a pop-up (the "continue this thread" link; a page draws five levels). |
 | `GET /raw/<slug>` | The report's bytes, served only while published, with a policy that blocks all scripts. |
 | `GET /healthz` | Health check (see above). |
 | `GET /static/...` | The site's stylesheet (`site.css`) and its one script (`thread.js`, loaded only on pages that draw a report's thread). |
 
+### The report page
+
+Top to bottom: the site header, the report's title with a one-line byline under it, the report's frame, and a band
+under the frame. The byline holds the owner's GitHub login and avatar (as of the owner's last sign-in; left out if the
+owner has never signed in), the first publish date and a "Link to this report" link. The frame takes the window height
+that the header, the title and the band leave, but never less than 24rem or half the window, whichever is smaller. The
+band is one line of controls: the like count, the "Thumbs up" and "Thumbs down" buttons ("Take back my vote" and
+"Your vote: …" once the reader has voted; a "Sign in to vote." link for a visitor who is not signed in), and, at the
+far end, two buttons: "<n> comment(s)" and "Private feedback".
+
+The comments and the private feedback are pop-ups made with the browser's own `popover` attribute (`popover="auto"`),
+so the two buttons open them without script. A pop-up closes with Escape, a click on the page outside it, or either of
+its two Close buttons. The comments pop-up holds the comment form (or a "Sign in to comment." link) and the thread.
+The feedback pop-up holds a "Sign in to send the author private feedback." link for a visitor who is not signed in; a
+note and a form, then the reader's own earlier messages with the author's replies, for a signed-in reader; and a
+pointer to the report's admin page for the owner. Every sign-in link goes to `/auth/github/login` with `?next=` set to
+the page, so the visitor comes back to it.
+
+`thread.js` does two things on a page that draws a thread: it shows the collapse/expand button on every comment that has
+replies, and it opens the pop-up that the page address points into (`#comments`, `#comment-<id>`, `#feedback`,
+`#feedback-sent`), scrolling the target into view. It never closes a pop-up. Without the script the collapse buttons
+stay hidden, every thread stays open, and a page address with such a fragment leaves the pop-up closed until its button
+is pressed.
+
 Actions that need a signed-in reader (a visitor who is not signed in is sent back to the report and nothing is stored):
 `POST /reports/<slug>/vote` (field `vote`: `up`, `down` or `none`), `POST /reports/<slug>/comments` (fields `body`, and
-`parent` for a reply), `POST /reports/<slug>/feedback` (field `body`). Sign-in and sign-out are
+`parent` for a reply), `POST /reports/<slug>/feedback` (field `body`). After a comment the reader is sent to
+`/reports/<slug>#comment-<id>` (to the branch page with that fragment when the reply is deeper than the report page
+draws); after feedback, to `/reports/<slug>#feedback-sent`, which shows "Sent to the author.". Sign-in and sign-out are
 `GET /auth/github/login` (optional `?next=` local path to return to), `GET /auth/github/callback` and `POST /auth/logout`.
 A comment or feedback body is plain text of 1 to 5000 characters (after trimming white space at both ends); control
 characters other than newline and tab are refused. Anything else typed is shown as typed, never as markup.
